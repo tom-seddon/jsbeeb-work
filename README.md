@@ -5,7 +5,7 @@ jsbeeb, and PRs for upstream generated from that.
 
 Claude's notes follow.
 
-----
+---
 
 # jsbeeb-work
 
@@ -24,10 +24,25 @@ Tools for working on [jsbeeb](https://github.com/mattgodbolt/jsbeeb), starting w
 
 ## Setting up
 
+This repo is [tom-seddon/jsbeeb-work](https://github.com/tom-seddon/jsbeeb-work). A clone leaves `jsbeeb/` detached
+at the commit this repo records, fetching over https with no `upstream` remote. To work in it, put it on the branch
+the notes name, give it the upstream repo, and push to the fork over SSH:
+
 ```sh
-git clone --recurse-submodules <this repo> jsbeeb-work
-cd jsbeeb-work/jsbeeb && npm ci
+git clone --recurse-submodules https://github.com/tom-seddon/jsbeeb-work.git jsbeeb-work
+cd jsbeeb-work/jsbeeb
+git remote add upstream https://github.com/mattgodbolt/jsbeeb.git
+git remote set-url --push origin git@github.com:tom-seddon/jsbeeb.git
+git checkout claude/master-compact-model
+npm ci
 ```
+
+Check that the branch's tip is the commit this repo records (`git -C .. submodule status` shows it), and read
+`notes/` for where each piece of work stands before starting.
+
+`tools/agentbox-run.sh` needs `ssh agentbox`, which only the user's Mac laptop has. Elsewhere, run jsbeeb's suite in
+the checkout itself (`npm run ci-checks && npm test`, which needs Chrome for the e2e and shader tests); see
+`jsbeeb/README.md` for what each platform needs.
 
 ## agentbox
 

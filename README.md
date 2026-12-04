@@ -1,3 +1,12 @@
+A place for Claude to work on jsbeeb from my laptop.
+
+Changes are made in `jsbeeb/`, a submodule referring to my fork of
+jsbeeb, and PRs for upstream generated from that.
+
+Claude's notes follow.
+
+----
+
 # jsbeeb-work
 
 Tools for working on [jsbeeb](https://github.com/mattgodbolt/jsbeeb), starting with the Master Compact model

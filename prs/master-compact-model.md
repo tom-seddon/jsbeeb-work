@@ -1,4 +1,4 @@
-feat: a Master Compact model, running MOS 5.10 with a WD1772
+feat: a Master Compact model, running MOS 5.10 with a WD1772 and its PCD8572 EEPROM
 
 Part of #1228. Adds the BBC Master Compact as a model (`?model=MasterCompact`, and the Base model menu), the first step towards the rest of what the issue lists.
 
@@ -6,10 +6,14 @@ Part of #1228. Adds the BBC Master Compact as a model (`?model=MasterCompact`, a
 - **Disc controller:** a model can name its `WdFdcVariant`, which `NoiseAwareWdFdc` passes on, so the Compact gets the 1772's step rates and settle. Every other model still gets the 1770.
 - **Idle address:** MOS 5.10 waits for a key at &E916, not the Master 128's &E7E6.
 - **Hostname:** a host starting `mastercompact` picks the Compact rather than the Master 128.
+- **EEPROM:** `src/pcd8572.js` is the Compact's 128-byte PCD8572, which MOS 5.10 bit-bangs as I2C on system VIA PB5 (clock) and PB4 (data) and uses as the Master 128's CMOS bytes 14 onwards. It answers at &A0 and &A1, takes word addresses modulo 128 (so the MOS's size query, OSBYTE &A1 with X=&FF, gives 127, its answer for 128 bytes), and reads and writes in sequence. A model's `hasEeprom` picks it over the clock chip, which the Compact does not have on port A; on the Compact PB4 and PB5 read the bus, not the joystick fire buttons. The system VIA panel names PB4 and PB5 as the EEPROM's lines on the Compact, with no clock chip lines, and `inspectHardware("cmos")` gives the EEPROM's own fields (`scl`, `sda`, `sdaOut`, `phase`, `address`, `bytes`).
+  - A new chip holds MOS 5.10's own defaults table (&9E54 in UTILS), whose byte 11 already selects NODIR, and byte 127 as the MOS's options reset leaves it, &B0. A fitted Econet's station number goes in byte 0.
+  - The page keeps its bytes under `compactEeprom` in local storage, apart from the Master 128's `cmosRam`. As with the clock chip, nothing a replay or shared session writes is kept, and snapshots carry the chip and how far through a transfer it is (`docs/snapshot-format.md`).
+  - Not modelled from the datasheet: the erase/write cycle during which the chip does not answer, and its limit on bytes per write; each byte is stored as it is acknowledged rather than at the STOP. MOS 5.10 writes one byte at a time and then waits &A0 × 256 turns of a DEX/BNE loop (`L9E99` in UTILS, about 102 ms at 2MHz), longer than the datasheet's longest erase/write cycle of 100 ms, so none of this shows to it. A hard reset part way through an EEPROM access leaves the chip where it was on the bus, so its first access after may go wrong; a real power cycle would clear it, and a later PR can idle the chip on a hard reset.
 
-With no EEPROM answering on system VIA PB4 and PB5, MOS 5.10 uses its built-in defaults, so `*CONFIGURE` settings are not kept yet. The Master's CMOS is still wired to port A; in a boot to BASIC, MOS 5.10 never raises PB6 to enable it.
+With `*CONFIGURE DIR` and no disc in drive 0, ADFS waits for one and boots when it goes in, as a Master 128 with a 5.25" drive was seen to do; jsbeeb's empty drive gives no index pulses, so the controller never finishes spinning up. Whether the Compact's 3.5" drive pulses with no disc is for the 3.5" drive work. With NODIR, the default, the boot does not wait for a disc.
 
-Not yet done, and coming in later PRs against #1228: the PCD8572 EEPROM, fire buttons off PB4 and PB5, no ADC or Tube (and the co-processor option), the digital joystick, `@` as SHIFT+0, the 3.5" drive, the audio filter, and b-em snapshot import, which still restores a b-em Compact as a Master 128.
+Not yet done, and coming in later PRs against #1228: no ADC or Tube (and the co-processor option), the digital joystick, `@` as SHIFT+0, the 3.5" drive, the audio filter, and b-em snapshot import, which still restores a b-em Compact as a Master 128.
 
 ## Testing
 
@@ -17,5 +21,8 @@ Not yet done, and coming in later PRs against #1228: the PCD8572 EEPROM, fire bu
 - A Master 128's controller steps one track at rate 2 in 20 ms and the Compact's in 2 ms (`tests/unit/test-wd-fdc.js`).
 - The Compact catalogues a blank 640K ADFS disc, saves a BASIC program to it and loads it back (`tests/integration/mos-models.js`). `TestMachine.loadDiscData` takes a file name for this, so the image's format can be given.
 - BASIC's `readWait` tests run on the Compact too (`tests/integration/basic-state.js`), and its mode change touches no VideoNuLA (`tests/integration/mos-models.js`).
+- The PCD8572 on its own (`tests/unit/test-pcd8572.js`): which device addresses it answers, a sequential read of all 128 defaults, writes wrapping at 128, a read carrying on from the last byte sent (the address moving on only for an acknowledged byte), its own storage key, refusing a stored value of the wrong size, loading and saving what is kept, the Econet station, replays and sessions keeping nothing, and snapshots part way through a read, driven by an I2C master in `tests/helpers/i2c-master.js`.
+- The same master through the system VIA's DDRB reads and writes the chip, and fire buttons do not show on PB4 and PB5 (`tests/unit/test-via.js`). The page gives a Master and a Compact their own stored settings (`tests/unit/test-web-machine.js`), and the system VIA panel names the Compact's lines (`tests/unit/test-sysvia-panel.js`).
+- On the Compact, MOS 5.10 sizes the chip at 128 bytes and a `*CONFIGURE FDRIVE 1` is there on the next machine; with DIR and no disc, the Compact and the Master 128 wait with drive 0's motor on and the controller busy, and boot once a blank ADFS disc goes in (`tests/integration/mos-models.js`).
 - `npm run ci-checks` and the full `npm test` pass.
-- In the browser, the Compact boots, and boots the Compact's Welcome disc from an `.adl` image.
+- In the browser, before the EEPROM was added, the Compact booted, and booted the Compact's Welcome disc from an `.adl` image.

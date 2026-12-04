@@ -6,8 +6,8 @@ This repo holds tools for jsbeeb work, with the fork tom-seddon/jsbeeb as the su
   changing anything there.
 - Run jsbeeb's full suite with `tools/agentbox-run.sh` rather than locally where `ssh agentbox` works (the user's
   Mac laptop): about 2.5 minutes against 22. It force-pushes a snapshot to `claude/agentbox-run` on the fork, which
-  the user has agreed to. One run at a time. On other machines run the suite locally; README's Setting up covers a
-  fresh clone.
+  the user has agreed to. One run at a time. On other machines run the suite locally (about 5 minutes on the user's
+  Linux desktop); README's Setting up covers a fresh clone.
 - Push jsbeeb branches to the fork (`origin`) over SSH. The user's `gh` token cannot open pull requests or post
   comments on mattgodbolt/jsbeeb: give them a prefilled compare link
   (`https://github.com/mattgodbolt/jsbeeb/compare/main...tom-seddon:jsbeeb:<branch>?quick_pull=1&title=...&body=...`)

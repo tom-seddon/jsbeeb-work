@@ -4,6 +4,7 @@
     tools/serve-jsbeeb.py                       # the Master Compact, at http://localhost:5173/?model=MasterCompact
     tools/serve-jsbeeb.py --model MasterADFS    # another model, by any name or synonym jsbeeb knows
     tools/serve-jsbeeb.py --model B --param disc1=elite.ssd --param autoboot
+    tools/serve-jsbeeb.py --browser firefox    # a browser other than the system's default
     tools/serve-jsbeeb.py --dry-run             # say what would happen, start nothing
 
 The server keeps running in the foreground until Ctrl+C, which stops it.
@@ -19,6 +20,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import webbrowser
 from pathlib import Path
 
 DefaultJsbeebDir = Path(__file__).resolve().parent.parent / "jsbeeb"
@@ -45,6 +47,11 @@ def parse_args(argv: list[str]) -> argparse.Namespace:
     parser.add_argument("--port", type=int, default=DefaultPort, help="fails rather than moving on if it is taken")
     parser.add_argument(
         "--timeout", type=float, default=DefaultTimeoutSecs, help="seconds to wait for the server to answer"
+    )
+    parser.add_argument(
+        "--browser",
+        help="the browser to open, by a name Python's webbrowser module knows (eg firefox, google-chrome, safari); "
+        "the system's default if not given",
     )
     parser.add_argument("--no-open", action="store_true", help="start the server but open nothing")
     parser.add_argument("--dry-run", action="store_true", help="print the command and URL, then stop")
@@ -86,9 +93,13 @@ def wait_until_serving(url: str, server: subprocess.Popen, timeout: float) -> No
         time.sleep(PollIntervalSecs)
 
 
-def open_in_browser(url: str) -> None:
-    # macOS only for now; this is the one place to grow (xdg-open, a chosen browser, webbrowser.open).
-    subprocess.run(["open", url], check=True)
+def open_in_browser(url: str, browser: str | None) -> None:
+    try:
+        opened = webbrowser.get(browser).open(url)
+    except webbrowser.Error as error:
+        raise RuntimeError(f"could not find the browser {browser or '(default)'}: {error}") from error
+    if not opened:
+        raise RuntimeError(f"the browser {browser or '(default)'} did not open {url}")
 
 
 def stop(server: subprocess.Popen) -> None:
@@ -111,7 +122,7 @@ def main(argv: list[str]) -> int:
         return 1
     if args.dry_run:
         print(f"would run in {args.jsbeeb_dir}: {shlex.join(command)}")
-        print(f"would open {url}" if not args.no_open else f"would serve {url}")
+        print(f"would open {url} in {args.browser or 'the default browser'}" if not args.no_open else f"would serve {url}")
         return 0
 
     server = subprocess.Popen(command, cwd=args.jsbeeb_dir)
@@ -121,7 +132,7 @@ def main(argv: list[str]) -> int:
             print(f"serving {url}")
         else:
             print(f"opening {url}")
-            open_in_browser(url)
+            open_in_browser(url, args.browser)
         return server.wait()
     except KeyboardInterrupt:
         return 0

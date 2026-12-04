@@ -24,8 +24,8 @@ Tools for working on [jsbeeb](https://github.com/mattgodbolt/jsbeeb), starting w
 - `tools/agentbox-run.sh`: runs jsbeeb's checks and full suite (or any command) on `agentbox` against the
   working tree as it stands, uncommitted changes included.
 - `tools/serve-jsbeeb.py`: starts jsbeeb's dev server, waits until it answers, and opens the emulator on the
-  Master Compact (`--model`, `--param` and `--help` for more). It uses `open`, so macOS only for now. Ctrl+C stops
-  the server.
+  Master Compact (`--model`, `--param` and `--help` for more), in the system's default browser or the one
+  `--browser` names (`google-chrome`, `firefox` and so on). Ctrl+C stops the server.
 
 ## Setting up
 
@@ -49,6 +49,14 @@ starting.
 `tools/agentbox-run.sh` needs `ssh agentbox`, which only the user's Mac laptop has. Elsewhere, run jsbeeb's suite in
 the checkout itself (`npm run ci-checks && npm test`, which needs Chrome for the e2e and shader tests); see
 `jsbeeb/README.md` for what each platform needs.
+
+On the user's Linux desktop (Linux Mint, 64 threads, an NVIDIA GPU), the whole suite takes about 5 minutes in the
+system Chrome. It needs:
+
+- Node 24.15 or later (`engines` in `jsbeeb/package.json`), from nvm, whose default is 24. `~/.profile` loads nvm at
+  login, so the desktop session, and every program its launcher starts, keeps the Node that was the default then: a
+  change to nvm's default reaches them only after logging out and back in.
+- Google Chrome, from Google's `.deb`. Playwright's own Chromium does not cover the shader tests.
 
 ## agentbox
 

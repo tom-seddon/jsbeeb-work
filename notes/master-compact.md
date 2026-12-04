@@ -8,6 +8,23 @@ Work on [mattgodbolt/jsbeeb#1228](https://github.com/mattgodbolt/jsbeeb/issues/1
 branch as more commits, pushed to the fork for CI, and moves from "Not yet done" into the body. Every push to an open
 PR, and the opening itself, goes through jsbeeb's local review loop (`.claude/skills/local-review`).
 
+The user starts a fresh session for each item. When one is done:
+
+- Commit it on `claude/master-compact-model` (when the user asks), run the full suite, and push to the fork; pushes
+  before the PR opens need no local review.
+- Move it from "Open items" to "Done" here, and from "Not yet done" into the body in `prs/master-compact-model.md`,
+  with what its tests show under Testing.
+- Commit this repo with the new `jsbeeb` pointer, and push it.
+- Merge `main` into the branch when it has moved on; never rebase the branch, which is pushed.
+
+## References
+
+- MOS 5.10: the Acorn MOS disassembly, the submodule `acorn_mos_disassembly/` (`src/utils.s65` for the EEPROM
+  routines and defaults table, `src/reset.s65` for the options reset, `src/configure_table_driven.s65` for
+  `*CONFIGURE`, `src/mos_workspace.s65` for the CMOS byte layout). ADFS is not in it.
+- The ROM image came from mdfs.net; its SHA1 is in the PR text.
+- The PCD8572 datasheet is linked at the top of `jsbeeb/src/pcd8572.js`.
+
 ## Done
 
 - The model (`?model=MasterCompact`): MOS 5.10 as one 64K image (`public/roms/compact/mos5.10`, SHA1

@@ -15,6 +15,18 @@ With `*CONFIGURE DIR` and no disc in drive 0, ADFS waits for one and boots when 
 
 Not yet done, and to come on this branch before the PR opens: no ADC or Tube (and the co-processor option), no 1 MHz bus (so no Music 5000, teletext adaptor or MIDI interface), the digital joystick and a mouse on the joystick port, `@` as SHIFT+0, the 3.5" drive, the audio filter, and b-em snapshot import, which still restores a b-em Compact as a Master 128.
 
+## Declined from local review
+
+- Validating every field a snapshot restores into the EEPROM: like the clock chip, a restore checks the chip's bytes
+  and its phase but not the address, bit count or bus booleans. Snapshots are the emulator's own output, and a
+  hand-edited one gives a wrong byte, not a crash.
+- A base class shared with the clock chip for keeping settings, replays and sessions: about 25 lines, at the cost of
+  coupling two chips that share no behaviour; the EEPROM points at the clock chip's comments instead of repeating them.
+- Dropping the Master 128 row of the DIR-with-no-disc test: it is the evidence that jsbeeb matches the real Master 128
+  this body cites.
+- A Compact row in `tests/integration/machine-session.js`'s inspection table: the EEPROM's fields are stated above and
+  pinned by `test-pcd8572.js` and `test-web-machine.js`.
+
 ## Testing
 
 - The Compact boots to "Acorn MOS", "Acorn ADFS", "BASIC" and the prompt, and runs a line (`tests/integration/mos-models.js`).

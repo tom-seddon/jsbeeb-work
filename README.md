@@ -14,6 +14,11 @@ Tools for working on [jsbeeb](https://github.com/mattgodbolt/jsbeeb), starting w
 
 - `jsbeeb/`: the fork, [tom-seddon/jsbeeb](https://github.com/tom-seddon/jsbeeb), as a submodule. Work on jsbeeb
   happens here, on a branch, following `jsbeeb/CLAUDE.md`.
+- `acorn_mos_disassembly/`: the user's fork of the Acorn MOS disassembly,
+  [tom-seddon/acorn_mos_disassembly](https://github.com/tom-seddon/acorn_mos_disassembly), as a submodule following
+  its `wip/master` branch: the source of the Master series' MOSes (3.20 to 5.11, the non-Acorn versions and the
+  refreshed builds; its `docs/versions.md` lists them). Read it; work on it happens elsewhere.
+  `git submodule update --remote acorn_mos_disassembly` brings it up to date with that branch.
 - `notes/`: each line of work's status and open items, `notes/master-compact.md` for the Master Compact.
 - `prs/`: the title and body of each PR, as they will be posted.
 - `tools/agentbox-run.sh`: runs jsbeeb's checks and full suite (or any command) on `agentbox` against the
@@ -37,8 +42,9 @@ git checkout claude/master-compact-model
 npm ci
 ```
 
-Check that the branch's tip is the commit this repo records (`git -C .. submodule status` shows it), and read
-`notes/` for where each piece of work stands before starting.
+The clone fetches `acorn_mos_disassembly/` too, ready to read. Check that the jsbeeb branch's tip is the commit this
+repo records (`git -C .. submodule status` shows it), and read `notes/` for where each piece of work stands before
+starting.
 
 `tools/agentbox-run.sh` needs `ssh agentbox`, which only the user's Mac laptop has. Elsewhere, run jsbeeb's suite in
 the checkout itself (`npm run ci-checks && npm test`, which needs Chrome for the e2e and shader tests); see

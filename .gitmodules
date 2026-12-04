@@ -1,3 +1,7 @@
 [submodule "jsbeeb"]
 	path = jsbeeb
 	url = https://github.com/tom-seddon/jsbeeb.git
+[submodule "acorn_mos_disassembly"]
+	path = acorn_mos_disassembly
+	url = https://github.com/tom-seddon/acorn_mos_disassembly.git
+	branch = wip/master

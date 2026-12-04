@@ -11,9 +11,12 @@ This repo holds tools for jsbeeb work, with the fork tom-seddon/jsbeeb as the su
 - Push jsbeeb branches to the fork (`origin`) over SSH. The user's `gh` token cannot open pull requests or post
   comments on mattgodbolt/jsbeeb: give them a prefilled compare link
   (`https://github.com/mattgodbolt/jsbeeb/compare/main...tom-seddon:jsbeeb:<branch>?quick_pull=1&title=...&body=...`)
-  and draft any comments for them to post.
+  and draft any comments for them to post. End each drafted comment, on its own line after a blank line, with
+  `🤖 Generated with [Claude Code](https://claude.com/claude-code)`.
 - Commit in `jsbeeb/` only when the user asks. When a jsbeeb commit is wanted here too, commit the new submodule
   pointer in this repo as well.
+- `acorn_mos_disassembly/` is a submodule for reference (the MOS's source): read it, but make no changes or commits
+  there from this repo.
 - Each line of work keeps its status and open items in `notes/`, so an agent on another machine can pick it up: the
   Master Compact's are in `notes/master-compact.md`. Read the one for the work in hand first, and keep it current
   as items are done or found.

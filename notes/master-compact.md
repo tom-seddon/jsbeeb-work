@@ -74,8 +74,10 @@ Roughly in the order they are worth doing.
      are the position and ADVAL(9) the buttons (%rml, set if pressed); it also answers the AMX OSWORD 64. Real Compact
      mouse software would be a better test, if any can be found.
 3. **Keyboard.** `@` is SHIFT+0 on the Compact; check its layout for other differences.
-4. **The 3.5" drive.** At present the Compact uses jsbeeb's 5.25" drive: it needs its own sounds and `.ads` images
-   (80 tracks).
+4. **The 3.5" drive.** At present the Compact uses jsbeeb's 5.25" drive: it needs the 3.5" drive's own sounds.
+   - **Disc image formats need discussing with the user before this starts.** Which formats the 3.5" drive takes,
+     and under which extensions, is not settled. Note that `.ads` is the usual extension for sector dumps of ADFS S
+     discs, which are 40 tracks, so it does not simply mean a 3.5" disc.
    - With no disc, jsbeeb's drive holds the index line asserted, so it gives no index pulses
      (`src/disc-drive.js`, `indexPulse`). With `*CONFIGURE DIR` and no disc, ADFS then waits for ever: the 1772's
      spin-up never sees six pulses, and ADFS's wait loop (&BCDD in ADFS 2.10, &BCE5 in the Master's 2.03) has no

@@ -7,6 +7,9 @@ Tools for working on [jsbeeb](https://github.com/mattgodbolt/jsbeeb), starting w
   happens here, on a branch, following `jsbeeb/CLAUDE.md`.
 - `tools/agentbox-run.sh`: runs jsbeeb's checks and full suite (or any command) on `agentbox` against the
   working tree as it stands, uncommitted changes included.
+- `tools/serve-jsbeeb.py`: starts jsbeeb's dev server, waits until it answers, and opens the emulator on the
+  Master Compact (`--model`, `--param` and `--help` for more). It uses `open`, so macOS only for now. Ctrl+C stops
+  the server.
 
 ## Setting up
 

@@ -39,13 +39,28 @@ The user starts a fresh session for each item. When one is done:
   Settings dialog greys out the rest, the microphone channel and mouse joystick included.
 - The digital joystick (`src/digital-joystick.js`): FIRE, left, down, up and right pull user VIA PB0 to PB4 low, the
   wiring MOS 5.10's `handleDigitalJoystick` gives (`src/mos.s65`). A model's `hasDigitalJoystick` fits it, and an AMX
-  mouse takes its place. The pad's D-pad or left stick and A drive it once a frame, as well as pressing their keys
-  (the Atom's AtoMMC joystick precedent); on the Compact the pad no longer sets the system VIA's FIRE buttons. Its
-  lines are host inputs like the FIRE buttons: recorded for replay (`digitalJoystick`), and held released in a shared
-  session. The user VIA panel names the lines. The accessibility switches (a user port device) do not reach the
-  Compact.
+  mouse takes its place. The pad's left stick drives it once a frame, as it drives the analogue port on the other
+  BBC models: a direction once the stick is past halfway (`JoystickSwitchDeflection`, 0.5, as a resting stick can sit
+  0.2 off centre), and FIRE from clicking it (the BBC's FIRE1). The D-pad and A only press their keys, as on the other
+  BBC models (the user's decision, after the Linux test; the Atom's AtoMMC joystick, which takes the D-pad and A, is
+  left as it is). On the Compact the pad does not set the system VIA's FIRE buttons. Its lines are host inputs like
+  the FIRE buttons: recorded for replay (`digitalJoystick`), and held released in a shared session. The user VIA
+  panel names the lines. The accessibility switches (a user port device) do not reach the Compact.
 - Checked by hand: in Firefox and Chrome on macOS, the Compact boots, boots the Welcome disc (`.adl`) with
   SHIFT+BREAK, and keeps a `*CONFIGURE` setting across a reload.
+- Checked by hand, 2026-12-04: gamepads on Linux (Mint 22.3), with a wired Xbox 360 pad (045e:028e), in Chrome 158
+  and Firefox 161, both of which give it the `standard` mapping. The page was driven and read by a probe script
+  (Playwright for Chrome, WebDriver BiDi for the stock Firefox) while the user pressed the pad; it is not kept in this
+  repo.
+  - The first design (D-pad or left stick, and A, all driving the Compact's joystick with the 0.15 dead zone the key
+    mappings use) read correctly in ADVAL(0) to ADVAL(2) (switched mode, `*FX190,32`: left &10, down &20, up &40,
+    right &80, FIRE &01) in both browsers, but in Chrome the left stick came to rest at about +0.2, holding DOWN for
+    about 35 seconds, and pushes that strayed 0.2 off their axis read as diagonals. That led to the present design.
+  - The present design, in Chrome: each direction and diagonal reads as it should, a push straying up to 0.49 off its
+    axis reads as one direction, the stick's click gives FIRE (&41 with up), the stick settles at under 0.11 and
+    holds nothing, and the D-pad, A, B, X, Y, Start and the right stick leave the joystick alone.
+  - On the Model B (Chrome), the sticks drive ADVAL(1) to ADVAL(4), clicking them sets ADVAL(0) bits 0 and 1, and A
+    is RETURN alone.
 
 ## Open items
 
@@ -116,7 +131,8 @@ From the user, so these stay offered on the Compact:
 
 ## Still to check
 
-- **Gamepads on Windows:** the user is testing the gamepad support there (the BBC's, and the Compact's joystick)
-  before the mouse item starts.
-- **Windows:** the suite and the browser checks have only been run on macOS so far. The user will test on Windows
-  once the Compact work is done, not before.
+- **Gamepads on Windows:** the gamepad support (the BBC's, and the Compact's joystick) is checked on Linux (see Done);
+  Windows remains a longer-term goal.
+- **Windows:** the suite and the browser checks have been run on macOS and Linux (the full suite passes on Linux in
+  about 5 minutes; README's Setting up says what that machine needs). The user will test on Windows once the
+  Compact work is done, not before.

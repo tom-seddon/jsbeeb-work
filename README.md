@@ -26,6 +26,13 @@ Tools for working on [jsbeeb](https://github.com/mattgodbolt/jsbeeb), starting w
 - `tools/serve-jsbeeb.py`: starts jsbeeb's dev server, waits until it answers, and opens the emulator on the
   Master Compact (`--model`, `--param` and `--help` for more), in the system's default browser or the one
   `--browser` names (`google-chrome`, `firefox` and so on). Ctrl+C stops the server.
+- `tools/gamepad-probe.mjs`: for checking a real gamepad by hand. It starts jsbeeb's dev server, opens a model (the
+  Master Compact by default) in the installed Chrome or Firefox (`--browser`) running a BASIC program that shows
+  ADVAL(0) to ADVAL(4) and INKEY, and logs on each change the pad's buttons and axes as the browser reports them next
+  to the Compact's joystick lines and those readings. Run it with `node`, after `npm ci` in `jsbeeb/` (Chrome is
+  driven by jsbeeb's Playwright; Firefox, which Playwright cannot drive, over WebDriver BiDi). Written to work on
+  Windows and macOS as well, but tried only on Linux; `--firefox` gives Firefox's path if it is not where it usually
+  is. `--help` for more.
 
 ## Setting up
 

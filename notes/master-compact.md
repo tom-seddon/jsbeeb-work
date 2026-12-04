@@ -50,8 +50,8 @@ The user starts a fresh session for each item. When one is done:
   SHIFT+BREAK, and keeps a `*CONFIGURE` setting across a reload.
 - Checked by hand, 2026-12-04: gamepads on Linux (Mint 22.3), with a wired Xbox 360 pad (045e:028e), in Chrome 158
   and Firefox 161, both of which give it the `standard` mapping. The page was driven and read by a probe script
-  (Playwright for Chrome, WebDriver BiDi for the stock Firefox) while the user pressed the pad; it is not kept in this
-  repo.
+  (Playwright for Chrome, WebDriver BiDi for the stock Firefox) while the user pressed the pad, now
+  `tools/gamepad-probe.mjs`, for the Windows check.
   - The first design (D-pad or left stick, and A, all driving the Compact's joystick with the 0.15 dead zone the key
     mappings use) read correctly in ADVAL(0) to ADVAL(2) (switched mode, `*FX190,32`: left &10, down &20, up &40,
     right &80, FIRE &01) in both browsers, but in Chrome the left stick came to rest at about +0.2, holding DOWN for
@@ -132,7 +132,7 @@ From the user, so these stay offered on the Compact:
 ## Still to check
 
 - **Gamepads on Windows:** the gamepad support (the BBC's, and the Compact's joystick) is checked on Linux (see Done);
-  Windows remains a longer-term goal.
+  Windows remains a longer-term goal. `tools/gamepad-probe.mjs` was written to run there but has not yet been.
 - **Windows:** the suite and the browser checks have been run on macOS and Linux (the full suite passes on Linux in
   about 5 minutes; README's Setting up says what that machine needs). The user will test on Windows once the
   Compact work is done, not before.

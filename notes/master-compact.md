@@ -31,7 +31,12 @@ The user starts a fresh session for each item. When one is done:
   094ab37b0b6437c4f1653eaa0602ef102737adb6), a WD1772, idle address &E916, the `mastercompact` hostname.
 - The PCD8572 EEPROM (`src/pcd8572.js`) on system VIA PB4 and PB5, its defaults MOS 5.10's own table, kept in local
   storage under `compactEeprom`. The system VIA panel names its lines.
-- `main` merged in after mattgodbolt/jsbeeb#1972 to #1975 landed.
+- `main` merged in after mattgodbolt/jsbeeb#1972 to #1975 landed, and again up to mattgodbolt/jsbeeb#1997.
+- No ADC, Tube or 1 MHz bus: models say `hasAdc`, `takesCoProcessor` and `has1MHzBus`, all false on the Compact
+  (and the Atom). Nothing answers at &FE18 to &FE1F on the Compact; MOS 5.10 has no ADC or Tube code anyway
+  (`version>=500` in `src/mos.s65`, `includeTubeSupport` false). The CPU refuses a co-processor or a 1 MHz bus
+  fitting the model cannot take; the page fits only what it can (`fittingsFor` in `src/web/machine.js`), and the
+  Settings dialog greys out the rest, the microphone channel and mouse joystick included.
 - Checked by hand: in Firefox and Chrome on macOS, the Compact boots, boots the Welcome disc (`.adl`) with
   SHIFT+BREAK, and keeps a `*CONFIGURE` setting across a reload.
 
@@ -39,15 +44,9 @@ The user starts a fresh session for each item. When one is done:
 
 Roughly in the order they are worth doing.
 
-1. **No ADC, no Tube, no 1 MHz bus.** The Compact model still has the Master 128's ADC, and jsbeeb still offers a co-processor on
-   it. The real machine has neither, so software that probes for them sees the wrong answer. The co-processor setting
-   should be refused or hidden for the Compact.
-   - **No 1 MHz bus** either: the Compact's cartridge port gives a 2 MHz bus, which is not the same, so the Music 5000,
-     the teletext adaptor and the 6850 MIDI interface do not apply to it (the user's note). jsbeeb already turns MIDI
-     off by model for the Atom (`findModel(model).isAtom` in `src/web/parameters.js`, `src/web/config.js` and
-     `src/web/machine.js`); a model property saying whether it has a 1 MHz bus could serve all three settings.
-2. **Digital joystick on the user VIA.** The fire buttons no longer read on PB4 and PB5 (those are the EEPROM's), so
-   for now the Compact has no joystick input at all.
+1. **Digital joystick on the user VIA.** The fire buttons no longer read on PB4 and PB5 (those are the EEPROM's), so
+   for now the Compact has no joystick input at all. A gamepad feeds the ADC, which the Compact does not decode, so it
+   should feed this joystick instead.
    - **A mouse on the joystick port.** The Compact supports a three-button quadrature mouse there (the user's note),
      the same kind of thing as the AMX mouse though probably wired differently. jsbeeb's AMX mouse
      (`src/amx-mouse.js`) is a user-port peripheral on the user VIA, where the joystick port is too, so it can
@@ -73,8 +72,8 @@ Roughly in the order they are worth doing.
      mouse driver), and `MouseTest`, a BASIC program showing the readings. After `*MOUSE ON`, ADVAL(7) and ADVAL(8)
      are the position and ADVAL(9) the buttons (%rml, set if pressed); it also answers the AMX OSWORD 64. Real Compact
      mouse software would be a better test, if any can be found.
-3. **Keyboard.** `@` is SHIFT+0 on the Compact; check its layout for other differences.
-4. **The 3.5" drive.** At present the Compact uses jsbeeb's 5.25" drive: it needs the 3.5" drive's own sounds.
+2. **Keyboard.** `@` is SHIFT+0 on the Compact; check its layout for other differences.
+3. **The 3.5" drive.** At present the Compact uses jsbeeb's 5.25" drive: it needs the 3.5" drive's own sounds.
    - **Disc image formats need discussing with the user before this starts.** Which formats the 3.5" drive takes,
      and under which extensions, is not settled. Note that `.ads` is the usual extension for sector dumps of ADFS S
      discs, which are 40 tracks, so it does not simply mean a 3.5" disc.
@@ -85,14 +84,14 @@ Roughly in the order they are worth doing.
      and `tests/integration/mos-models.js` pins that for both models. NODIR, the default, does not wait.
    - Whether a 3.5" drive gives index pulses with no disc is not known: it takes its index from the spindle motor.
      The user has no drive for their Compact; a 3.5" drive on a Master 128's disc port could answer it.
-5. **The audio filter** the Compact's sound output has.
-6. **b-em snapshot import** still restores a b-em Compact as a Master 128.
-7. **EEPROM after a hard reset.** A hard reset part way through an EEPROM access leaves the chip where it was on the
+4. **The audio filter** the Compact's sound output has.
+5. **b-em snapshot import** still restores a b-em Compact as a Master 128.
+6. **EEPROM after a hard reset.** A hard reset part way through an EEPROM access leaves the chip where it was on the
    bus, so the first access after may go wrong (a real power cycle clears it). The fix is to idle the chip on a hard
    reset, which means passing `hard` through `Cpu6502.resetPeripherals` to the system VIA. Found by local review;
    stated in the PR body.
-8. **The date.** MOS 5.10 has no clock chip and fakes a date; Y2K behaviour was left for later.
-9. **Other Compact variants**, if wanted.
+7. **The date.** MOS 5.10 has no clock chip and fakes a date; Y2K behaviour was left for later.
+8. **Other Compact variants**, if wanted.
 
 ## Settings that do apply to the Compact
 

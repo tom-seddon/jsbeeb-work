@@ -37,6 +37,13 @@ The user starts a fresh session for each item. When one is done:
   (`version>=500` in `src/mos.s65`, `includeTubeSupport` false). The CPU refuses a co-processor or a 1 MHz bus
   fitting the model cannot take; the page fits only what it can (`fittingsFor` in `src/web/machine.js`), and the
   Settings dialog greys out the rest, the microphone channel and mouse joystick included.
+- The digital joystick (`src/digital-joystick.js`): FIRE, left, down, up and right pull user VIA PB0 to PB4 low, the
+  wiring MOS 5.10's `handleDigitalJoystick` gives (`src/mos.s65`). A model's `hasDigitalJoystick` fits it, and an AMX
+  mouse takes its place. The pad's D-pad or left stick and A drive it once a frame, as well as pressing their keys
+  (the Atom's AtoMMC joystick precedent); on the Compact the pad no longer sets the system VIA's FIRE buttons. Its
+  lines are host inputs like the FIRE buttons: recorded for replay (`digitalJoystick`), and held released in a shared
+  session. The user VIA panel names the lines. The accessibility switches (a user port device) do not reach the
+  Compact.
 - Checked by hand: in Firefox and Chrome on macOS, the Compact boots, boots the Welcome disc (`.adl`) with
   SHIFT+BREAK, and keeps a `*CONFIGURE` setting across a reload.
 
@@ -44,13 +51,11 @@ The user starts a fresh session for each item. When one is done:
 
 Roughly in the order they are worth doing.
 
-1. **Digital joystick on the user VIA.** The fire buttons no longer read on PB4 and PB5 (those are the EEPROM's), so
-   for now the Compact has no joystick input at all. A gamepad feeds the ADC, which the Compact does not decode, so it
-   should feed this joystick instead.
-   - **A mouse on the joystick port.** The Compact supports a three-button quadrature mouse there (the user's note),
-     the same kind of thing as the AMX mouse though probably wired differently. jsbeeb's AMX mouse
-     (`src/amx-mouse.js`) is a user-port peripheral on the user VIA, where the joystick port is too, so it can
-     hopefully be reused with the Compact's wiring.
+1. **A mouse on the joystick port.** The Compact supports a three-button quadrature mouse there (the user's note),
+   the same kind of thing as the AMX mouse though probably wired differently. jsbeeb's AMX mouse
+   (`src/amx-mouse.js`) is a user-port peripheral on the user VIA, where the joystick port is too, so it can
+   hopefully be reused with the Compact's wiring. At present an AMX mouse fitted to the Compact takes the joystick's
+   place on the user VIA, with the AMX's wiring.
    - The wiring, from https://mdfs.net/Info/Comp/BBC/Mouse/ (J.G. Harston; **unverified**, as the page says), as the
      user VIA sees it: the same clocks as the AMX, CB1 X and CB2 Y, but different data bits.
 

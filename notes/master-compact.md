@@ -31,7 +31,7 @@ The user starts a fresh session for each item. When one is done:
   094ab37b0b6437c4f1653eaa0602ef102737adb6), a WD1772, idle address &E916, the `mastercompact` hostname.
 - The PCD8572 EEPROM (`src/pcd8572.js`) on system VIA PB4 and PB5, its defaults MOS 5.10's own table, kept in local
   storage under `compactEeprom`. The system VIA panel names its lines.
-- `main` merged in after mattgodbolt/jsbeeb#1972 to #1975 landed, and again up to mattgodbolt/jsbeeb#1997.
+- `main` merged in after mattgodbolt/jsbeeb#1972 to #1975 landed, and again up to mattgodbolt/jsbeeb#1998.
 - No ADC, Tube or 1 MHz bus: models say `hasAdc`, `takesCoProcessor` and `has1MHzBus`, all false on the Compact
   (and the Atom). Nothing answers at &FE18 to &FE1F on the Compact; MOS 5.10 has no ADC or Tube code anyway
   (`version>=500` in `src/mos.s65`, `includeTubeSupport` false). The CPU refuses a co-processor or a 1 MHz bus
@@ -116,5 +116,7 @@ From the user, so these stay offered on the Compact:
 
 ## Still to check
 
+- **Gamepads on Windows:** the user is testing the gamepad support there (the BBC's, and the Compact's joystick)
+  before the mouse item starts.
 - **Windows:** the suite and the browser checks have only been run on macOS so far. The user will test on Windows
   once the Compact work is done, not before.

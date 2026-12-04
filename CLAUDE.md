@@ -12,3 +12,6 @@ This repo holds tools for jsbeeb work, with the fork tom-seddon/jsbeeb as the su
   and draft any comments for them to post.
 - Commit in `jsbeeb/` only when the user asks. When a jsbeeb commit is wanted here too, commit the new submodule
   pointer in this repo as well.
+- Each line of work keeps its status and open items in `notes/`, so an agent on another machine can pick it up: the
+  Master Compact's are in `notes/master-compact.md`. Read the one for the work in hand first, and keep it current
+  as items are done or found.

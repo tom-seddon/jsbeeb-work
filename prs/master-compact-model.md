@@ -13,7 +13,7 @@ Part of #1228. Adds the BBC Master Compact as a model (`?model=MasterCompact`, a
 
 With `*CONFIGURE DIR` and no disc in drive 0, ADFS waits for one and boots when it goes in, as a Master 128 with a 5.25" drive was seen to do; jsbeeb's empty drive gives no index pulses, so the controller never finishes spinning up. Whether the Compact's 3.5" drive pulses with no disc is for the 3.5" drive work. With NODIR, the default, the boot does not wait for a disc.
 
-Not yet done, and coming in later PRs against #1228: no ADC or Tube (and the co-processor option), the digital joystick, `@` as SHIFT+0, the 3.5" drive, the audio filter, and b-em snapshot import, which still restores a b-em Compact as a Master 128.
+Not yet done, and to come on this branch before the PR opens: no ADC or Tube (and the co-processor option), no 1 MHz bus (so no Music 5000, teletext adaptor or MIDI interface), the digital joystick and a mouse on the joystick port, `@` as SHIFT+0, the 3.5" drive, the audio filter, and b-em snapshot import, which still restores a b-em Compact as a Master 128.
 
 ## Testing
 
@@ -25,4 +25,4 @@ Not yet done, and coming in later PRs against #1228: no ADC or Tube (and the co-
 - The same master through the system VIA's DDRB reads and writes the chip, and fire buttons do not show on PB4 and PB5 (`tests/unit/test-via.js`). The page gives a Master and a Compact their own stored settings (`tests/unit/test-web-machine.js`), and the system VIA panel names the Compact's lines (`tests/unit/test-sysvia-panel.js`).
 - On the Compact, MOS 5.10 sizes the chip at 128 bytes and a `*CONFIGURE FDRIVE 1` is there on the next machine; with DIR and no disc, the Compact and the Master 128 wait with drive 0's motor on and the controller busy, and boot once a blank ADFS disc goes in (`tests/integration/mos-models.js`).
 - `npm run ci-checks` and the full `npm test` pass.
-- In the browser, before the EEPROM was added, the Compact booted, and booted the Compact's Welcome disc from an `.adl` image.
+- In Firefox and Chrome, the Compact boots, boots the Compact's Welcome disc from an `.adl` image with SHIFT+BREAK, and keeps a `*CONFIGURE` setting across a reload.

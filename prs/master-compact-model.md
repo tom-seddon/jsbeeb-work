@@ -17,4 +17,5 @@ Not yet done, and coming in later PRs against #1228: the PCD8572 EEPROM, fire bu
 - A Master 128's controller steps one track at rate 2 in 20 ms and the Compact's in 2 ms (`tests/unit/test-wd-fdc.js`).
 - The Compact catalogues a blank 640K ADFS disc, saves a BASIC program to it and loads it back (`tests/integration/mos-models.js`). `TestMachine.loadDiscData` takes a file name for this, so the image's format can be given.
 - BASIC's `readWait` tests run on the Compact too (`tests/integration/basic-state.js`), and its mode change touches no VideoNuLA (`tests/integration/mos-models.js`).
-- `npm run ci-checks` and the full `npm test` pass. Run in Node only; not yet tried in the browser.
+- `npm run ci-checks` and the full `npm test` pass.
+- In the browser, the Compact boots, and boots the Compact's Welcome disc from an `.adl` image.

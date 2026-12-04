@@ -1,0 +1,36 @@
+# jsbeeb-work
+
+Tools for working on [jsbeeb](https://github.com/mattgodbolt/jsbeeb), starting with the Master Compact model
+([mattgodbolt/jsbeeb#1228](https://github.com/mattgodbolt/jsbeeb/issues/1228)).
+
+- `jsbeeb/`: the fork, [tom-seddon/jsbeeb](https://github.com/tom-seddon/jsbeeb), as a submodule. Work on jsbeeb
+  happens here, on a branch, following `jsbeeb/CLAUDE.md`.
+- `tools/agentbox-run.sh`: runs jsbeeb's checks and full suite (or any command) on `agentbox` against the
+  working tree as it stands, uncommitted changes included.
+
+## Setting up
+
+```sh
+git clone --recurse-submodules <this repo> jsbeeb-work
+cd jsbeeb-work/jsbeeb && npm ci
+```
+
+## agentbox
+
+`ssh agentbox` is a much faster Mac, with a clone of the fork at `~/jsbeeb`. It reaches GitHub over https only.
+`tools/agentbox-run.sh` builds a commit of the working tree in a throwaway index, force-pushes it to the
+transient branch `claude/agentbox-run` on the fork, checks it out detached on agentbox, and runs:
+
+```sh
+npm run ci-checks && E2E_PROJECT=chromium npm test
+```
+
+The whole suite takes about 2.5 minutes there, against about 22 on an Intel Mac. The e2e tests run in Playwright's
+headless Chromium because the real Chrome crashes over SSH there. `npm ci` runs only when `package-lock.json` has
+changed since the last run. Give a command to run something else:
+
+```sh
+tools/agentbox-run.sh npx vitest run tests/unit/test-basic-state.js
+```
+
+One run at a time: agentbox has the one checkout, and every run pushes to the same branch.

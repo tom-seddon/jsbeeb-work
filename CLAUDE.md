@@ -1,0 +1,14 @@
+# CLAUDE.md
+
+This repo holds tools for jsbeeb work, with the fork tom-seddon/jsbeeb as the submodule `jsbeeb/`. See README.md.
+
+- Work on jsbeeb happens in `jsbeeb/`, on a `claude/` branch, following `jsbeeb/CLAUDE.md`. Read it before
+  changing anything there.
+- Run jsbeeb's full suite with `tools/agentbox-run.sh` rather than locally: about 2.5 minutes against 22. It
+  force-pushes a snapshot to `claude/agentbox-run` on the fork, which the user has agreed to. One run at a time.
+- Push jsbeeb branches to the fork (`origin`) over SSH. The user's `gh` token cannot open pull requests or post
+  comments on mattgodbolt/jsbeeb: give them a prefilled compare link
+  (`https://github.com/mattgodbolt/jsbeeb/compare/main...tom-seddon:jsbeeb:<branch>?quick_pull=1&title=...&body=...`)
+  and draft any comments for them to post.
+- Commit in `jsbeeb/` only when the user asks. When a jsbeeb commit is wanted here too, commit the new submodule
+  pointer in this repo as well.

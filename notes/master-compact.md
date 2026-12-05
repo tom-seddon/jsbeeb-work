@@ -127,10 +127,23 @@ The user starts a fresh session for each item. When one is done:
 
 Roughly in the order they are worth doing.
 
-1. **The 3.5" drive.** At present the Compact uses jsbeeb's 5.25" drive: it needs the 3.5" drive's own sounds.
-   - **Disc image formats need discussing with the user before this starts.** Which formats the 3.5" drive takes,
-     and under which extensions, is not settled. Note that `.ads` is the usual extension for sector dumps of ADFS S
-     discs, which are 40 tracks, so it does not simply mean a 3.5" disc.
+1. **The 3.5" drive.** At present the Compact uses jsbeeb's 5.25" drive, sounds and all.
+   - **Disc image formats, discussed with the user 2026-12-05.** `.adl`, `.adm` and `.adf` need no change for the
+     Compact. 40-track images stay as they are on every model, loaded double-stepped as if the drive had a 40/80
+     switch, though a real 3.5" drive has none (the user's decision).
+   - **`.ads`** (ADFS S sector dumps) fell through to the SSD loader on every model, so an S disc read as DFS. Fixed
+     separately, for every model, on `claude/ads-disc-images` in `jsbeeb/` (from upstream `main`, not the Compact
+     branch): `.ads` loads with the ADFS loader, laid out double-spaced as a 40-track disc unless it holds more than
+     160K. Checked headless: the Compact's ADFS 2.10 formats a blank `.ads` with `*FORMAT 0 S` and saves a program to
+     it; that disc's sectors, loaded back as an `.ads`, `*CAT` and `RUN` on a Master 128 and on the Compact. Before
+     the fix the Master's `*ADFS` hangs on it.
+   - **Sounds: do without for now** (the user's decision, 2026-12-05). No 3.5" recordings of our own exist. MAME's
+     `samples/floppy/35_*.wav` (Michael Zapf, 2016; CC0, so usable; a copy is in the user's b2 checkout,
+     `etc/samples_floppy`) are the only set known, but they do not fit `DdNoise`: each seek sample is a loop at one
+     rate (2, 6, 12 or 20 ms) that MAME pitch-shifts to the actual rate (`samples/floppy.xml`), with no in and out
+     and no settle, where `DdNoise` plays 35-step runs recorded at each rate, inward and outward, ending in the
+     head's settle. The 1772 steps at 6, 12, 2 or 3 ms (`_stepRateMsFor` in `src/wd-fdc.js`), so the 2 ms loop would
+     matter. Using them would mean a second player beside `DdNoise`.
    - With no disc, jsbeeb's drive holds the index line asserted, so it gives no index pulses
      (`src/disc-drive.js`, `indexPulse`). With `*CONFIGURE DIR` and no disc, ADFS then waits for ever: the 1772's
      spin-up never sees six pulses, and ADFS's wait loop (&BCDD in ADFS 2.10, &BCE5 in the Master's 2.03) has no

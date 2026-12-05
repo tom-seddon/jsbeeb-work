@@ -123,6 +123,25 @@ The user starts a fresh session for each item. When one is done:
   - The natural layout leaves the blank key out, as it prints nothing; physical has it on the backtick key and gaming
     on `[`, where they put the BBC's `@`.
 
+- The sound (2026-12-05): the Compact's own output board, `AudioBoards.compact` in `src/audio-output.js`, picked by
+  a model's `audioBoard`, from the circuit diagram. `docs/audio-path.md` ("The Master Compact output stage") has the
+  stage table and the working; in short:
+  - **The source**: Acorn drawing 0158,000/C, "BB Main PCB Circuit Diagram", sheet 1, the Compact's board:
+    `circcompact.tif` in [bitshifters/bbc-documents](https://github.com/bitshifters/bbc-documents) (`MasterCompact/`;
+    the user has a checkout at `~/github/bbc-documents`). The audio is below IC30, left of SKT9. The service manual
+    has no circuit diagram, and its "Audio Circuitry" section, which the sound generator's description points to,
+    does not exist; its parts list agrees with every value.
+  - **The circuit**: no op-amp, mixer, peak detector or Sallen-Key. IC30 OUT, VR1 (not fitted, a track joins OUT to
+    the wiper), then an RC ladder (C3 47n, R2 27K, C4 1nF, R4 68K, C5 2n2 with R3 12K beside the LM386's 50K) into
+    IC42 at gain 20, C6 47µF into the 16R 40 mm speaker, Zobel R5 10R and C7 47nF.
+  - **The model**: the ladder's poles (32, 6861 and 10007 Hz) are exactly a 32 Hz high-pass and a low-pass at
+    8286 Hz, Q 0.491; C6 into 16R adds 212 Hz. `test-audio-output.js` checks the stages against the ladder worked out
+    from the component values, within 0.1 dB. `SoundChip`'s 3.4 Hz DC restoration stays: C3 blocks DC anyway.
+  - **The speaker output** puts the Master 128's measured speaker fit on top (the user's decision, 2026-12-05): the
+    user's Compact is not working at present, so its speaker cannot be measured.
+  - **To measure a Compact later**: `tools/audio-sweep.js reference --model MasterCompact` renders the Compact's
+    board, but the test disc it builds is DFS, and MOS 5.10 has only ADFS, so the disc would need building as ADFS.
+
 ## Open items
 
 Roughly in the order they are worth doing.
@@ -153,14 +172,13 @@ Roughly in the order they are worth doing.
      and `tests/integration/mos-models.js` pins that for both models. NODIR, the default, does not wait.
    - Whether a 3.5" drive gives index pulses with no disc is not known: it takes its index from the spindle motor.
      The user has no drive for their Compact; a 3.5" drive on a Master 128's disc port could answer it.
-2. **The audio filter** the Compact's sound output has.
-3. **b-em snapshot import** still restores a b-em Compact as a Master 128.
-4. **EEPROM after a hard reset.** A hard reset part way through an EEPROM access leaves the chip where it was on the
+2. **b-em snapshot import** still restores a b-em Compact as a Master 128.
+3. **EEPROM after a hard reset.** A hard reset part way through an EEPROM access leaves the chip where it was on the
    bus, so the first access after may go wrong (a real power cycle clears it). The fix is to idle the chip on a hard
    reset, which means passing `hard` through `Cpu6502.resetPeripherals` to the system VIA. Found by local review;
    stated in the PR body.
-5. **The date.** MOS 5.10 has no clock chip and fakes a date; Y2K behaviour was left for later.
-6. **Other Compact variants**, if wanted.
+4. **The date.** MOS 5.10 has no clock chip and fakes a date; Y2K behaviour was left for later.
+5. **Other Compact variants**, if wanted.
 
 ## Settings that do apply to the Compact
 

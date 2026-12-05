@@ -61,37 +61,41 @@ The user starts a fresh session for each item. When one is done:
     holds nothing, and the D-pad, A, B, X, Y, Start and the right stick leave the joystick alone.
   - On the Model B (Chrome), the sticks drive ADVAL(1) to ADVAL(4), clicking them sets ADVAL(0) bits 0 and 1, and A
     is RETURN alone.
+- The mouse (2026-12-04): `hasAmxMouse` fits the model's own mouse, which on the Compact is its
+  mouse in the joystick port, in the joystick's place: `AmxMouse` with `CompactMouseWiring` (buttons PB0 to PB2, X2
+  PB3, Y2 PB4; CB1 and CB2 as on the AMX). The user's decision: reuse `hasAmxMouse` rather than add a setting; an AMX
+  mouse on a Compact (through something like the Mertec Companion) is for when it is wanted.
+  - The wiring, checked 2026-12-04, from four sources that agree: https://mdfs.net/Info/Comp/BBC/Mouse/ (J.G.
+    Harston); MAME's `src/devices/bus/bbc/joyport/mouse.cpp` (`bbcmc_mouse`, citing the New Advanced User Guide, page
+    371); the pin list in MOS 5.10's `readJoystickPort` (`src/mos.s65`), matching the mdfs 9-pin diagram; and
+    Harston's driver (`ROMMouse.src`), which reads X2 on PB3, Y2 on PB4 and the buttons on PB0 to PB2, takes falling
+    edges on CB1 and CB2, and counts up for a direction line high, as on the AMX.
+  - With no driver, MOS 5.10 reads the mouse as its joystick: left button FIRE, middle left, right down, X2 up, Y2
+    right. Its `switchToKey` table has mouse buttons in ADVAL(0) bits 1 to 3, for a driver to fill in (service call
+    &2C, `*FX190,128`).
+  - Checked headless with Harston's `DFS229+Mse` (from mdfs, not in the repo) in a sideways bank: with `*MOUSE D` the
+    readings match a Master 128's with the AMX wiring and `*MOUSE ON`, and ADVAL(9) gives each button. Its `*MOUSE ON`
+    reads the AMX's lines on a Compact: it calls OSBYTE with A still &98 (just written to the user VIA's IER) where it
+    means 0, so never sees machine type 5 (seen in the ROM's bytes at &BDA5). `*MOUSE D` forces the Compact's lines.
+    MOS 5.10's centisecond joystick poll reads port B and so clears a pending CB1 or CB2 flag before the driver's
+    interrupt sees it, losing about 5% of counts (46 of 1,000 in a long move); `*FX16,0` stops the poll. A real
+    Compact would presumably do the same.
+  - Not yet checked by hand in a browser (the host-mouse input is the AMX's, unchanged).
+  - Seen while checking, not looked into: `TestMachine.type` sometimes stalls part way through a line after the
+    mouse's buttons change, on the Master 128 with the AMX wiring as well, so not the Compact's wiring.
 
 ## Open items
 
 Roughly in the order they are worth doing.
 
-1. **A mouse on the joystick port.** The Compact supports a three-button quadrature mouse there (the user's note),
-   the same kind of thing as the AMX mouse though probably wired differently. jsbeeb's AMX mouse
-   (`src/amx-mouse.js`) is a user-port peripheral on the user VIA, where the joystick port is too, so it can
-   hopefully be reused with the Compact's wiring. At present an AMX mouse fitted to the Compact takes the joystick's
-   place on the user VIA, with the AMX's wiring.
-   - The wiring, from https://mdfs.net/Info/Comp/BBC/Mouse/ (J.G. Harston; **unverified**, as the page says), as the
-     user VIA sees it: the same clocks as the AMX, CB1 X and CB2 Y, but different data bits.
-
-     | User VIA | AMX (jsbeeb's model) | Compact / Marconi |
-     | -------- | -------------------- | ----------------- |
-     | CB1      | X axis               | X axis            |
-     | CB2      | Y axis               | Y axis            |
-     | PB0      | X direction          | Left button       |
-     | PB1      |                      | Middle button     |
-     | PB2      | Y direction          | Right button      |
-     | PB3      |                      | X direction       |
-     | PB4      |                      | Y direction       |
-     | PB5      | Left button          |                   |
-     | PB6      | Middle button        |                   |
-     | PB7      | Right button         |                   |
-
-   - Software to test it with, from the same page (not yet downloaded): `Mouse.zip` (a `*MOUSE` driver, also as a
-     relocatable sideways ROM), `DFS224+Mse` and `DFS229+Mse` (DFS images for the Master and Master Compact with a
-     mouse driver), and `MouseTest`, a BASIC program showing the readings. After `*MOUSE ON`, ADVAL(7) and ADVAL(8)
-     are the position and ADVAL(9) the buttons (%rml, set if pressed); it also answers the AMX OSWORD 64. Real Compact
-     mouse software would be a better test, if any can be found.
+1. **Mouse software on the Welcome discs.** Look through the Master Compact's and the Olivetti PC 128 S's Welcome
+   discs for mouse code (a driver, or a program reading the mouse) that could test the Compact's mouse better than
+   Harston's driver, which needs `*MOUSE D` on a Compact (see the mouse under Done). The user has the discs; they are
+   not in the repo, and need not be. If a disc has something that reads the mouse, run it on the emulated Compact
+   with `hasAmxMouse=true` (headless with a scratch `TestMachine` script, as was done for Harston's driver, or in the
+   browser), and see whether it reads the mouse as it should, and whether it turns off MOS 5.10's joystick poll
+   (`*FX16,0`), which otherwise loses some counts. Whether anything from a disc can go into jsbeeb's tests is for the
+   user.
 2. **Keyboard.** `@` is SHIFT+0 on the Compact; check its layout for other differences.
 3. **The 3.5" drive.** At present the Compact uses jsbeeb's 5.25" drive: it needs the 3.5" drive's own sounds.
    - **Disc image formats need discussing with the user before this starts.** Which formats the 3.5" drive takes,

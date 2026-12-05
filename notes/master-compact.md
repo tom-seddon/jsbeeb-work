@@ -135,7 +135,8 @@ Roughly in the order they are worth doing.
      separately, for every model, in [mattgodbolt/jsbeeb#2012](https://github.com/mattgodbolt/jsbeeb/pull/2012)
      (branch `claude/ads-disc-images`, from upstream `main`, not the Compact branch; its text is in
      `prs/ads-disc-images.md`): `.ads` loads with the ADFS loader, laid out double-spaced as a 40-track disc unless it
-     holds data past 40 tracks. Once it lands, merging `main` brings it to the Compact branch. Checked headless: the Compact's ADFS 2.10 formats a blank `.ads` with `*FORMAT 0 S` and saves a program to
+     holds data past 40 tracks. Merged into the Compact branch as well (the user's decision, 2026-12-05), ahead of
+     #2012 landing, so the Compact PR's diff shows it until then; merging `main` after #2012 lands settles that. Checked headless: the Compact's ADFS 2.10 formats a blank `.ads` with `*FORMAT 0 S` and saves a program to
      it; that disc's sectors, loaded back as an `.ads`, `*CAT` and `RUN` on a Master 128 and on the Compact. Before
      the fix the Master's `*ADFS` hangs on it.
    - **Sounds: do without for now** (the user's decision, 2026-12-05). No 3.5" recordings of our own exist. MAME's

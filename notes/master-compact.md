@@ -80,7 +80,7 @@ The user starts a fresh session for each item. When one is done:
     MOS 5.10's centisecond joystick poll reads port B and so clears a pending CB1 or CB2 flag before the driver's
     interrupt sees it, losing about 5% of counts (46 of 1,000 in a long move); `*FX16,0` stops the poll. A real
     Compact would presumably do the same.
-  - Not yet checked by hand in a browser (the host-mouse input is the AMX's, unchanged).
+  - Checked by hand in the browser with the Welcome disc and PMFS (see the Welcome discs below).
   - Seen while checking, not looked into: `TestMachine.type` sometimes stalls part way through a line after the
     mouse's buttons change, on the Master 128 with the AMX wiring as well, so not the Compact's wiring. Not
     reproduced on 2026-12-05 (40 button changes each, each followed by a typed line, on the Compact and the Master 128
@@ -96,6 +96,11 @@ The user starts a fresh session for each item. When one is done:
   - **The opening screen is in joystick mode** (`*DIGITAL`), where the mouse's X2 and Y2 read as up and right: with
     the mouse fitted, the pointer goes to the top right after boot and wanders as the mouse moves, until
     Device/Colour, Mouse is chosen. As a real Compact would do; seen by the user in the browser, 2026-12-05.
+  - Checked by hand by the user, 2026-12-05: after Device/Colour, Mouse, the pointer moves as expected. With the
+    host's pointer captured (a click on the screen) it works well; uncaptured, only roughly. Uncaptured, the host's
+    pointer stays visible and goes on where the BBC's does not (PMFS's lost counts leave the BBC's behind), and
+    movement stops counting once the host's pointer leaves the screen, so the two drift apart. That is how jsbeeb's
+    mouse input works on every model, which is why the Settings hint says to click the screen to capture it.
   - **Nothing on either disc turns MOS 5.10's joystick poll off**; the Welcome menu turns it on (`*FX16,4`), as it
     reads the left button from `ADVAL(0) AND 7`. PMFS's own poll reads port B as well.
   - Checked headless with `tools/pmfs-mouse-check.mjs`: PMFS finds the Compact's wiring, every direction and button
@@ -108,14 +113,8 @@ The user starts a fresh session for each item. When one is done:
 
 Roughly in the order they are worth doing.
 
-1. **The Welcome menu with the mouse, by hand.** In the browser (`tools/serve-jsbeeb.py`), fit the mouse (Settings,
-   Mouse), load `files/CompactWelcome.adl`, SHIFT+BREAK, choose Device/Colour, Mouse, and use the menus with it: the
-   pointer should follow the host's (click the screen to capture the pointer), and the left button choose. Until
-   Mouse is chosen the pointer is the mouse's wiring read as a joystick (see the Welcome discs under Done), so it
-   sits at the top right; moving the mouse a little can free it, and the cursor keys steer it (`*FX4,3`). Whether
-   PMFS (from the user's disc) can go into jsbeeb's tests is for the user.
-2. **Keyboard.** `@` is SHIFT+0 on the Compact; check its layout for other differences.
-3. **The 3.5" drive.** At present the Compact uses jsbeeb's 5.25" drive: it needs the 3.5" drive's own sounds.
+1. **Keyboard.** `@` is SHIFT+0 on the Compact; check its layout for other differences.
+2. **The 3.5" drive.** At present the Compact uses jsbeeb's 5.25" drive: it needs the 3.5" drive's own sounds.
    - **Disc image formats need discussing with the user before this starts.** Which formats the 3.5" drive takes,
      and under which extensions, is not settled. Note that `.ads` is the usual extension for sector dumps of ADFS S
      discs, which are 40 tracks, so it does not simply mean a 3.5" disc.
@@ -126,14 +125,14 @@ Roughly in the order they are worth doing.
      and `tests/integration/mos-models.js` pins that for both models. NODIR, the default, does not wait.
    - Whether a 3.5" drive gives index pulses with no disc is not known: it takes its index from the spindle motor.
      The user has no drive for their Compact; a 3.5" drive on a Master 128's disc port could answer it.
-4. **The audio filter** the Compact's sound output has.
-5. **b-em snapshot import** still restores a b-em Compact as a Master 128.
-6. **EEPROM after a hard reset.** A hard reset part way through an EEPROM access leaves the chip where it was on the
+3. **The audio filter** the Compact's sound output has.
+4. **b-em snapshot import** still restores a b-em Compact as a Master 128.
+5. **EEPROM after a hard reset.** A hard reset part way through an EEPROM access leaves the chip where it was on the
    bus, so the first access after may go wrong (a real power cycle clears it). The fix is to idle the chip on a hard
    reset, which means passing `hard` through `Cpu6502.resetPeripherals` to the system VIA. Found by local review;
    stated in the PR body.
-7. **The date.** MOS 5.10 has no clock chip and fakes a date; Y2K behaviour was left for later.
-8. **Other Compact variants**, if wanted.
+6. **The date.** MOS 5.10 has no clock chip and fakes a date; Y2K behaviour was left for later.
+7. **Other Compact variants**, if wanted.
 
 ## Settings that do apply to the Compact
 
@@ -151,6 +150,10 @@ Ideas for future Compact work that the user has decided not to act on yet:
   may have mattered on a real Compact, and jsbeeb could offer the AMX wiring there as well as the Compact's own. Not
   now (the user's decision, 2026-12-05): fewer UI options is better, and the Compact is of minority interest. At
   present `hasAmxMouse` always gives the Compact its own mouse (see the mouse under Done).
+
+- **PMFS in jsbeeb's tests.** An integration test could load PMFS (8K, from the Compact's Welcome disc) and check
+  that it finds the Compact's wiring and, with both polls off, sees every count: the wiring checked against period
+  software rather than documents. Offered 2026-12-05; not taken up.
 
 ## Related, not Compact work
 

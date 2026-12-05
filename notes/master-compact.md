@@ -132,9 +132,10 @@ Roughly in the order they are worth doing.
      Compact. 40-track images stay as they are on every model, loaded double-stepped as if the drive had a 40/80
      switch, though a real 3.5" drive has none (the user's decision).
    - **`.ads`** (ADFS S sector dumps) fell through to the SSD loader on every model, so an S disc read as DFS. Fixed
-     separately, for every model, on `claude/ads-disc-images` in `jsbeeb/` (from upstream `main`, not the Compact
-     branch): `.ads` loads with the ADFS loader, laid out double-spaced as a 40-track disc unless it holds more than
-     160K. Checked headless: the Compact's ADFS 2.10 formats a blank `.ads` with `*FORMAT 0 S` and saves a program to
+     separately, for every model, in [mattgodbolt/jsbeeb#2012](https://github.com/mattgodbolt/jsbeeb/pull/2012)
+     (branch `claude/ads-disc-images`, from upstream `main`, not the Compact branch; its text is in
+     `prs/ads-disc-images.md`): `.ads` loads with the ADFS loader, laid out double-spaced as a 40-track disc unless it
+     holds data past 40 tracks. Once it lands, merging `main` brings it to the Compact branch. Checked headless: the Compact's ADFS 2.10 formats a blank `.ads` with `*FORMAT 0 S` and saves a program to
      it; that disc's sectors, loaded back as an `.ads`, `*CAT` and `RUN` on a Master 128 and on the Compact. Before
      the fix the Master's `*ADFS` hangs on it.
    - **Sounds: do without for now** (the user's decision, 2026-12-05). No 3.5" recordings of our own exist. MAME's

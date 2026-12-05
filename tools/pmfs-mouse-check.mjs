@@ -5,21 +5,38 @@
 // moves with MOS 5.10's joystick poll (*FX16) and PMFS's own poll (the ROM polling semaphore, *FX22/*FX23) on and off,
 // to show the counts each loses. See notes/welcome-discs.md.
 //
+// A move goes to the mouse as host mouse events would: by default a count every millisecond, as a real mouse's edges
+// come spread out; --event-hz and --counts-per-event give other rates, and --burst gives each move to the mouse at once
+// (which jsbeeb's mouse then steps through as fast as the software clears its flags).
+//
 //   node tools/pmfs-mouse-check.mjs                       # files/CompactWelcome.adl
 //   node tools/pmfs-mouse-check.mjs files/PC128SWelcome.adl
+//   node tools/pmfs-mouse-check.mjs --event-hz 60 --counts-per-event 5
 //
 // Needs `npm ci` in jsbeeb/. Takes a minute or so.
 
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { parseArgs } from "node:util";
 
 import { AmxButtons } from "../jsbeeb/src/amx-mouse.js";
 import { TestMachine } from "../jsbeeb/src/test-machine.js";
 import { screenLines } from "../jsbeeb/tests/integration/helpers.js";
 
 const RepoDir = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
-const disc = process.argv[2] ?? path.join(RepoDir, "files", "CompactWelcome.adl");
+const { values: options, positionals } = parseArgs({
+    allowPositionals: true,
+    options: {
+        "event-hz": { type: "string", default: "1000" },
+        "counts-per-event": { type: "string", default: "1" },
+        burst: { type: "boolean", default: false },
+    },
+});
+const disc = positionals[0] ?? path.join(RepoDir, "files", "CompactWelcome.adl");
+const eventHz = Number(options["event-hz"]);
+const countsPerEvent = Number(options["counts-per-event"]);
+if (!(eventHz > 0 && countsPerEvent > 0)) throw new Error("--event-hz and --counts-per-event must be positive numbers");
 
 const PmfsBank = 5;
 const PmfsWorkspace = 0x9000 - 0x8000;
@@ -59,8 +76,17 @@ async function pointer(machine) {
 }
 
 async function move(machine, dxCounts, dyCounts) {
-    machine.processor.amxMouse.move(dxCounts * StepsPerCount, dyCounts * StepsPerCount);
-    await machine.runFor(4 * machine.model.cyclesPerSecond);
+    const { amxMouse } = machine.processor;
+    const { cyclesPerSecond } = machine.model;
+    const events = options.burst ? 1 : Math.ceil(Math.max(Math.abs(dxCounts), Math.abs(dyCounts)) / countsPerEvent);
+    let [sentX, sentY] = [0, 0];
+    for (let event = 1; event <= events; event++) {
+        const [x, y] = [Math.round((dxCounts * event) / events), Math.round((dyCounts * event) / events)];
+        amxMouse.move((x - sentX) * StepsPerCount, (y - sentY) * StepsPerCount);
+        [sentX, sentY] = [x, y];
+        await machine.runFor(Math.round(cyclesPerSecond / eventHz));
+    }
+    await machine.runFor(cyclesPerSecond);
 }
 
 const polls = [
@@ -75,7 +101,8 @@ const moves = [
     [100, 100],
 ];
 
-log(`PMFS from ${disc}`);
+const pacing = options.burst ? "each move at once" : `${countsPerEvent} count(s) at ${eventHz} Hz`;
+log(`PMFS from ${disc}, moves given ${pacing}`);
 for (const { name, commands } of polls) {
     const machine = await bootWithPmfs(commands);
     const start = await pointer(machine);

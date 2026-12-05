@@ -125,18 +125,26 @@ menu turns it on.
 ## On jsbeeb's emulated Compact
 
 `tools/pmfs-mouse-check.mjs`, with the mouse (`hasAmxMouse`), loading PMFS as `$.Loader` does and running `*MOUSE`.
-Counts seen out of moves of 100 left, 50 down, and 100 up and right together:
-
-| Polls | Compact's PMFS | PC 128 S's PMFS |
-| --- | --- | --- |
-| both on (`*FX16,4`), as the Welcome menu runs | 81, 42, 160 of 200 | 92, 48, 185 of 200 |
-| the MOS's alone (`*FX16,4`, `*FX23`) | 93, 47, 190 | 96, 48, 193 |
-| PMFS's alone (`*FX16,0`) | 90, 45, 178 | 96, 49, 190 |
-| both off (`*FX16,0`, `*FX23`) | 100, 50, 200 | 100, 50, 200 |
-
 Both builds find the Compact's wiring, read every direction the right way, clamp at (0, 0) and (1276, 1020), give
 ADVAL(9) 0, and turn the left, middle and right buttons into 13, 9 and soft key 0.
 
-The losses are likely more than a real Compact's: jsbeeb's `AmxMouse` gives a host move's counts as fast as the
-software clears the flags (a step every 32 µs), so several edges can fall in one 100 Hz interrupt, where a hand on a
-real mouse spreads them out.
+Counts seen out of moves of 100 left, 50 down, and 100 up and right together, given a count a millisecond (as a real
+mouse's edges come, spread out; the tool's default), and, for the Compact's PMFS, each move at once (`--burst`):
+
+| Polls | Compact's PMFS | PC 128 S's PMFS | Compact's, `--burst` |
+| --- | --- | --- | --- |
+| both on (`*FX16,4`), as the Welcome menu runs | 82, 43, 160 of 200 | 90, 45, 186 | 81, 42, 160 |
+| the MOS's alone (`*FX16,4`, `*FX23`) | 100, 50, 189 | 100, 50, 196 | 93, 47, 190 |
+| PMFS's alone (`*FX16,0`) | 90, 45, 178 | 91, 50, 191 | 90, 45, 178 |
+| both off (`*FX16,0`, `*FX23`) | 100, 50, 200 | 100, 50, 200 | 100, 50, 200 |
+
+At 60 Hz with 5 counts an event (a browser's mousemove at a moderate speed), the Compact's PMFS loses about 6% with
+both polls on, all of it to its own poll.
+
+So how jsbeeb's `AmxMouse` paces a move (it steps through what it is given as fast as the software clears the flags,
+a step every 32 µs) makes little difference: spreading the counts out loses about as many. The loss comes from where
+the reads fall in the 100 Hz interrupt, which is the software's own timing: an edge after the interrupt starts (when
+PMFS's IRQ1V handler has already looked at the flags) and before a read of port B is lost. MOS 5.10's read comes early
+in the interrupt and loses few; PMFS's comes later. A real Compact running the Welcome menu presumably loses about as
+many, which with PMFS's pointer (an absolute position from relative counts) shows only as the pointer moving less
+than the mouse.

@@ -82,7 +82,9 @@ The user starts a fresh session for each item. When one is done:
     Compact would presumably do the same.
   - Not yet checked by hand in a browser (the host-mouse input is the AMX's, unchanged).
   - Seen while checking, not looked into: `TestMachine.type` sometimes stalls part way through a line after the
-    mouse's buttons change, on the Master 128 with the AMX wiring as well, so not the Compact's wiring.
+    mouse's buttons change, on the Master 128 with the AMX wiring as well, so not the Compact's wiring. Not
+    reproduced on 2026-12-05 (40 button changes each, each followed by a typed line, on the Compact and the Master 128
+    with no driver, and on the Compact with PMFS): it may have been Harston's driver putting keys in the buffer.
 - The Welcome discs' mouse software (2026-12-05), in full in `notes/welcome-discs.md`. The images are in `files/`,
   and `tools/` has what read them.
   - The mouse code on both discs is **PMFS** (`$.WIMPS.R.PMFS`, "PMFS 136, (C)1986 PMF"), a sideways RAM pointer
@@ -95,18 +97,18 @@ The user starts a fresh session for each item. When one is done:
     reads the left button from `ADVAL(0) AND 7`. PMFS's own poll reads port B as well.
   - Checked headless with `tools/pmfs-mouse-check.mjs`: PMFS finds the Compact's wiring, every direction and button
     reads as it should, and with both polls off every count arrives. With both on, as the Welcome menu runs, the
-    Compact's PMFS sees about 80% of the counts and the PC 128 S's about 92%.
+    Compact's PMFS sees about 80% of the counts and the PC 128 S's about 90%, whether a move's counts come at once or
+    spread out as a real mouse's do: the loss is the software's own timing, so a real Compact presumably loses as
+    many, and how `AmxMouse` paces a move needs no change.
 
 ## Open items
 
 Roughly in the order they are worth doing.
 
-1. **The Welcome menu with the mouse, by hand, and how fast the mouse steps.** Boot `files/CompactWelcome.adl` on
-   the Compact with the mouse in the browser, choose Device/Colour, Mouse, and use the menus with it. The ~20% lost
-   is likely more than a real Compact loses: `AmxMouse` gives a host move's counts as fast as the software clears
-   the flags (`StepTicks`, 32 µs a step), so several edges fall inside one 100 Hz interrupt, where a hand on a real
-   mouse spreads them out. Whether to spread a move over the frame instead is for the user. Whether PMFS (from the
-   user's disc) can go into jsbeeb's tests is also for the user.
+1. **The Welcome menu with the mouse, by hand.** In the browser (`tools/serve-jsbeeb.py`), fit the mouse (Settings,
+   Mouse), load `files/CompactWelcome.adl`, SHIFT+BREAK, choose Device/Colour, Mouse, and use the menus with it: the
+   pointer should follow the host's (click the screen to capture the pointer), and the left button choose. Whether
+   PMFS (from the user's disc) can go into jsbeeb's tests is for the user.
 2. **Keyboard.** `@` is SHIFT+0 on the Compact; check its layout for other differences.
 3. **The 3.5" drive.** At present the Compact uses jsbeeb's 5.25" drive: it needs the 3.5" drive's own sounds.
    - **Disc image formats need discussing with the user before this starts.** Which formats the 3.5" drive takes,

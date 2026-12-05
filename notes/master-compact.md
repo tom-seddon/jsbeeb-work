@@ -135,6 +135,16 @@ From the user, so these stay offered on the Compact:
 - **Econet:** the Compact supports it. The EEPROM takes the station number in byte 0, as the Master's CMOS does.
 - **RS-423:** an optional upgrade for its owner to fit, so RS-423 text-to-speech applies.
 
+## For later, not now
+
+Ideas for future Compact work that the user has decided not to act on yet:
+
+- **An AMX mouse on the Compact, as an option.** PMFS, the Welcome discs' mouse driver, finds for itself whether
+  the mouse on port B is wired as the Compact's or as the AMX's (`notes/welcome-discs.md`). So both kinds of mouse
+  may have mattered on a real Compact, and jsbeeb could offer the AMX wiring there as well as the Compact's own. Not
+  now (the user's decision, 2026-12-05): fewer UI options is better, and the Compact is of minority interest. At
+  present `hasAmxMouse` always gives the Compact its own mouse (see the mouse under Done).
+
 ## Related, not Compact work
 
 - **Auto-boot after loading a disc.** Loading a disc from the page resets the machine but may not boot it: seen with

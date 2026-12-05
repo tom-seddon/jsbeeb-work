@@ -93,6 +93,9 @@ The user starts a fresh session for each item. When one is done:
     poll.
   - **It finds the wiring by itself**, from which of port B's lines it sees low: the Compact's or the AMX's, on
     either machine, with nothing like Harston's `*MOUSE D`. It agrees with `CompactMouseWiring`.
+  - **The opening screen is in joystick mode** (`*DIGITAL`), where the mouse's X2 and Y2 read as up and right: with
+    the mouse fitted, the pointer goes to the top right after boot and wanders as the mouse moves, until
+    Device/Colour, Mouse is chosen. As a real Compact would do; seen by the user in the browser, 2026-12-05.
   - **Nothing on either disc turns MOS 5.10's joystick poll off**; the Welcome menu turns it on (`*FX16,4`), as it
     reads the left button from `ADVAL(0) AND 7`. PMFS's own poll reads port B as well.
   - Checked headless with `tools/pmfs-mouse-check.mjs`: PMFS finds the Compact's wiring, every direction and button
@@ -107,7 +110,9 @@ Roughly in the order they are worth doing.
 
 1. **The Welcome menu with the mouse, by hand.** In the browser (`tools/serve-jsbeeb.py`), fit the mouse (Settings,
    Mouse), load `files/CompactWelcome.adl`, SHIFT+BREAK, choose Device/Colour, Mouse, and use the menus with it: the
-   pointer should follow the host's (click the screen to capture the pointer), and the left button choose. Whether
+   pointer should follow the host's (click the screen to capture the pointer), and the left button choose. Until
+   Mouse is chosen the pointer is the mouse's wiring read as a joystick (see the Welcome discs under Done), so it
+   sits at the top right; moving the mouse a little can free it, and the cursor keys steer it (`*FX4,3`). Whether
    PMFS (from the user's disc) can go into jsbeeb's tests is for the user.
 2. **Keyboard.** `@` is SHIFT+0 on the Compact; check its layout for other differences.
 3. **The 3.5" drive.** At present the Compact uses jsbeeb's 5.25" drive: it needs the 3.5" drive's own sounds.

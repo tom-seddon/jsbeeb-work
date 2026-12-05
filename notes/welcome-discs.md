@@ -55,6 +55,14 @@ The Menu then does `*FX16,4` (turning MOS 5.10's joystick poll on), `*FX15,1`, a
 joystick). Its Device/Colour menu has Mouse (`*DIGITAL 0`, `*MOUSE`) and Joystick/Keys (`*MOUSE 0`, `*DIGITAL`).
 Its waiting loops bracket themselves with `*FX22` and `*FX23`, so PMFS's poll runs only while they wait.
 
+**With a mouse in the port, the opening screen's pointer is the mouse's wiring, not its movement.** The loader leaves
+PMFS in `*DIGITAL` mode, steering by ADVAL(0)'s switches, and on a Compact the mouse is on the joystick's lines: X2
+reads as up, Y2 as right, the middle button as left and the right button as down. A mouse at rest with X2 or Y2 low
+holds the pointer going up or right, and moving it flicks those on and off. jsbeeb's mouse starts with both low, so
+after boot the pointer goes to the top right (1276, 1020) and stays there. Choosing Device/Colour, Mouse
+(`*DIGITAL 0`, `*MOUSE`) puts it back at (640, 512) and it then follows the mouse. A real Compact would do the same,
+with its mouse resting wherever it last stopped.
+
 ## PMFS
 
 "PMFS 136, (C)1986 PMF", `$.WIMPS.R.PMFS`, a service ROM run from sideways RAM. The Compact's copy is 8K (the last 2K
@@ -82,8 +90,11 @@ latching off, DDRB all inputs, and IER &98 (the CB1 and CB2 interrupts). For the
 interrupts (IER &18); the PC 128 S's build enables them in every mode.
 
 Service calls: &04 (the commands), &07 (OSBYTE 163,243: the pointer's colours), &15 (the 100 Hz poll), &27 (reset).
-It keeps &9000 to &902F of its workspace in RAM (from the ROM's private workspace page + 3, offset &40), swapping it
-into the bank while its code runs, so the bank's copy is stale outside its handlers.
+Its code works on &9000 to &902F, but on each service call it sets its private workspace page (&0DF0 + its bank) to
+&91, and it swaps &9000 to &902F with (that page + 3) * 256 + &40, so &9440 to &946F of its own bank, on entry to and
+exit from each handler (10 bytes for the interrupt handler, 48 for the rest). So between calls the live values are at
+&9440 onwards, and &9000 to &902F hold whatever was there before, unchanging. The mode (&9031) and the rest above
+&902F are not swapped.
 
 ### Reading the mouse
 
@@ -91,7 +102,8 @@ The IRQ1V handler (&8825, then &8AC2) acts when IFR and IER share CB1 or CB2. Ea
 is high and down if low; each CB2 edge moves Y the same way by Y2. X stays in 0 to 1276 and Y in 0 to 1020. It reads
 port B to find X2 and Y2, which also clears the flags.
 
-**It finds the wiring by itself** (&9008: &FF not yet found, 0 the Compact's, 7 the AMX's; the tables at &8B65):
+**It finds the wiring by itself** (&9008, live at &9448: &FF not yet found, 0 the Compact's, 7 the AMX's; the
+tables at &8B65):
 
 - The interrupt handler reads X2 and Y2 on PB0 and PB2 (the AMX's) until it sees PB3 and PB4 not both high, then on
   PB3 and PB4 (the Compact's).

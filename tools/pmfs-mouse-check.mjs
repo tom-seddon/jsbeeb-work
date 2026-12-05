@@ -39,8 +39,10 @@ const countsPerEvent = Number(options["counts-per-event"]);
 if (!(eventHz > 0 && countsPerEvent > 0)) throw new Error("--event-hz and --counts-per-event must be positive numbers");
 
 const PmfsBank = 5;
-const PmfsWorkspace = 0x9000 - 0x8000;
-const WiringOffset = PmfsWorkspace + 0x08;
+// PMFS works on &9000 to &902F but keeps them at &9440 to &946F between calls (its workspace page, which it sets to
+// &91, + 3), swapping the two on each service call and interrupt: there the live wiring byte is.
+const PmfsLiveWorkspace = 0x9440 - 0x8000;
+const WiringOffset = PmfsLiveWorkspace + 0x08;
 const StepsPerCount = 4;
 const UnitsPerCount = 4;
 const Wirings = { 0: "the Compact's", 7: "the AMX's", 0xff: "not yet found" };

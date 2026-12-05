@@ -109,12 +109,25 @@ The user starts a fresh session for each item. When one is done:
     spread out as a real mouse's do: the loss is the software's own timing, so a real Compact presumably loses as
     many, and how `AmxMouse` paces a move needs no change.
 
+- The keyboard (2026-12-05): `@` is SHIFT+0, and where the BBC has `@` the Compact has a blank key. Its matrix is the
+  Master 128's; MOS 5.10 does the rest (`implementShift` in `src/mos.s65` turns SHIFT+0 into `@`, and its key table
+  gives key &47 code 1, a prefix). MAME's `bbcmc_kbd` (`src/mame/acorn/bbc_kbd.cpp`) agrees: it changes only those two
+  keys from the Master 128's, the blank one labelled □, and keeps the keypad. A model's `hasCompactKeyboard` gives it
+  `compactKeyForCharacter`, which typing, pasting, autoboot and the natural layout use; the system VIA panel labels
+  the blank key □.
+  - The blank key: pressed with SHIFT and CTRL held, the next key's character gets its top bit set (SHIFT+CTRL+blank
+    then `A` gives 193, checked headless); alone, or with SHIFT or CTRL alone, it does nothing to the next key.
+  - Checked by hand by the user in the browser, 2026-12-05: it works every time. In MODE 4, SHIFT+CTRL+blank then `D`
+    prints a delta, character &C4. In MODE 7 the character looks like a `D`, as MODE 7 shows top-bit characters as
+    the ones without, but `ASC` gives 196. `@` in the natural layout gives `@`.
+  - The natural layout leaves the blank key out, as it prints nothing; physical has it on the backtick key and gaming
+    on `[`, where they put the BBC's `@`.
+
 ## Open items
 
 Roughly in the order they are worth doing.
 
-1. **Keyboard.** `@` is SHIFT+0 on the Compact; check its layout for other differences.
-2. **The 3.5" drive.** At present the Compact uses jsbeeb's 5.25" drive: it needs the 3.5" drive's own sounds.
+1. **The 3.5" drive.** At present the Compact uses jsbeeb's 5.25" drive: it needs the 3.5" drive's own sounds.
    - **Disc image formats need discussing with the user before this starts.** Which formats the 3.5" drive takes,
      and under which extensions, is not settled. Note that `.ads` is the usual extension for sector dumps of ADFS S
      discs, which are 40 tracks, so it does not simply mean a 3.5" disc.
@@ -125,14 +138,14 @@ Roughly in the order they are worth doing.
      and `tests/integration/mos-models.js` pins that for both models. NODIR, the default, does not wait.
    - Whether a 3.5" drive gives index pulses with no disc is not known: it takes its index from the spindle motor.
      The user has no drive for their Compact; a 3.5" drive on a Master 128's disc port could answer it.
-3. **The audio filter** the Compact's sound output has.
-4. **b-em snapshot import** still restores a b-em Compact as a Master 128.
-5. **EEPROM after a hard reset.** A hard reset part way through an EEPROM access leaves the chip where it was on the
+2. **The audio filter** the Compact's sound output has.
+3. **b-em snapshot import** still restores a b-em Compact as a Master 128.
+4. **EEPROM after a hard reset.** A hard reset part way through an EEPROM access leaves the chip where it was on the
    bus, so the first access after may go wrong (a real power cycle clears it). The fix is to idle the chip on a hard
    reset, which means passing `hard` through `Cpu6502.resetPeripherals` to the system VIA. Found by local review;
    stated in the PR body.
-6. **The date.** MOS 5.10 has no clock chip and fakes a date; Y2K behaviour was left for later.
-7. **Other Compact variants**, if wanted.
+5. **The date.** MOS 5.10 has no clock chip and fakes a date; Y2K behaviour was left for later.
+6. **Other Compact variants**, if wanted.
 
 ## Settings that do apply to the Compact
 

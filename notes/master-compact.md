@@ -142,43 +142,37 @@ The user starts a fresh session for each item. When one is done:
   - **To measure a Compact later**: `tools/audio-sweep.js reference --model MasterCompact` renders the Compact's
     board, but the test disc it builds is DFS, and MOS 5.10 has only ADFS, so the disc would need building as ADFS.
 
+- The 3.5" drive (settled 2026-12-05): the Compact keeps jsbeeb's drive, with the 5.25" drive's sounds, and
+  needs nothing of its own for now.
+  - **Disc image formats** (the user's decisions, 2026-12-05). `.adl`, `.adm` and `.adf` need no change for the
+    Compact. 40-track images stay as they are on every model, loaded double-stepped as if the drive had a 40/80
+    switch, though a real 3.5" drive has none.
+  - **`.ads`** (ADFS S sector dumps) fell through to the SSD loader on every model, so an S disc read as DFS. Fixed
+    separately, for every model, in [mattgodbolt/jsbeeb#2012](https://github.com/mattgodbolt/jsbeeb/pull/2012)
+    (branch `claude/ads-disc-images`, from upstream `main`, not the Compact branch; its text is in
+    `prs/ads-disc-images.md`): `.ads` loads with the ADFS loader, laid out double-spaced as a 40-track disc unless it
+    holds data past 40 tracks. Merged into the Compact branch as well (the user's decision, 2026-12-05), ahead of
+    #2012 landing, so the Compact PR's diff shows it until then; merging `main` after #2012 lands settles that.
+    Checked headless: the Compact's ADFS 2.10 formats a blank `.ads` with `*FORMAT 0 S` and saves a program to
+    it; that disc's sectors, loaded back as an `.ads`, `*CAT` and `RUN` on a Master 128 and on the Compact. Before
+    the fix the Master's `*ADFS` hangs on it.
+  - With no disc, jsbeeb's drive holds the index line asserted, so it gives no index pulses
+    (`src/disc-drive.js`, `indexPulse`). With `*CONFIGURE DIR` and no disc, ADFS then waits for ever: the 1772's
+    spin-up never sees six pulses, and ADFS's wait loop (&BCDD in ADFS 2.10, &BCE5 in the Master's 2.03) has no
+    timeout. The user saw a real Master 128 with a 5.25" drive do the same (drive light on, boots when a disc goes in),
+    and `tests/integration/mos-models.js` pins that for both models. NODIR, the default, does not wait.
+
 ## Open items
 
 Roughly in the order they are worth doing.
 
-1. **The 3.5" drive.** At present the Compact uses jsbeeb's 5.25" drive, sounds and all.
-   - **Disc image formats, discussed with the user 2026-12-05.** `.adl`, `.adm` and `.adf` need no change for the
-     Compact. 40-track images stay as they are on every model, loaded double-stepped as if the drive had a 40/80
-     switch, though a real 3.5" drive has none (the user's decision).
-   - **`.ads`** (ADFS S sector dumps) fell through to the SSD loader on every model, so an S disc read as DFS. Fixed
-     separately, for every model, in [mattgodbolt/jsbeeb#2012](https://github.com/mattgodbolt/jsbeeb/pull/2012)
-     (branch `claude/ads-disc-images`, from upstream `main`, not the Compact branch; its text is in
-     `prs/ads-disc-images.md`): `.ads` loads with the ADFS loader, laid out double-spaced as a 40-track disc unless it
-     holds data past 40 tracks. Merged into the Compact branch as well (the user's decision, 2026-12-05), ahead of
-     #2012 landing, so the Compact PR's diff shows it until then; merging `main` after #2012 lands settles that. Checked headless: the Compact's ADFS 2.10 formats a blank `.ads` with `*FORMAT 0 S` and saves a program to
-     it; that disc's sectors, loaded back as an `.ads`, `*CAT` and `RUN` on a Master 128 and on the Compact. Before
-     the fix the Master's `*ADFS` hangs on it.
-   - **Sounds: do without for now** (the user's decision, 2026-12-05). No 3.5" recordings of our own exist. MAME's
-     `samples/floppy/35_*.wav` (Michael Zapf, 2016; CC0, so usable; a copy is in the user's b2 checkout,
-     `etc/samples_floppy`) are the only set known, but they do not fit `DdNoise`: each seek sample is a loop at one
-     rate (2, 6, 12 or 20 ms) that MAME pitch-shifts to the actual rate (`samples/floppy.xml`), with no in and out
-     and no settle, where `DdNoise` plays 35-step runs recorded at each rate, inward and outward, ending in the
-     head's settle. The 1772 steps at 6, 12, 2 or 3 ms (`_stepRateMsFor` in `src/wd-fdc.js`), so the 2 ms loop would
-     matter. Using them would mean a second player beside `DdNoise`.
-   - With no disc, jsbeeb's drive holds the index line asserted, so it gives no index pulses
-     (`src/disc-drive.js`, `indexPulse`). With `*CONFIGURE DIR` and no disc, ADFS then waits for ever: the 1772's
-     spin-up never sees six pulses, and ADFS's wait loop (&BCDD in ADFS 2.10, &BCE5 in the Master's 2.03) has no
-     timeout. The user saw a real Master 128 with a 5.25" drive do the same (drive light on, boots when a disc goes in),
-     and `tests/integration/mos-models.js` pins that for both models. NODIR, the default, does not wait.
-   - Whether a 3.5" drive gives index pulses with no disc is not known: it takes its index from the spindle motor.
-     The user has no drive for their Compact; a 3.5" drive on a Master 128's disc port could answer it.
-2. **b-em snapshot import** still restores a b-em Compact as a Master 128.
-3. **EEPROM after a hard reset.** A hard reset part way through an EEPROM access leaves the chip where it was on the
+1. **b-em snapshot import** still restores a b-em Compact as a Master 128.
+2. **EEPROM after a hard reset.** A hard reset part way through an EEPROM access leaves the chip where it was on the
    bus, so the first access after may go wrong (a real power cycle clears it). The fix is to idle the chip on a hard
    reset, which means passing `hard` through `Cpu6502.resetPeripherals` to the system VIA. Found by local review;
    stated in the PR body.
-4. **The date.** MOS 5.10 has no clock chip and fakes a date; Y2K behaviour was left for later.
-5. **Other Compact variants**, if wanted.
+3. **The date.** MOS 5.10 has no clock chip and fakes a date; Y2K behaviour was left for later.
+4. **Other Compact variants**, if wanted.
 
 ## Settings that do apply to the Compact
 
@@ -190,6 +184,14 @@ From the user, so these stay offered on the Compact:
 ## For later, not now
 
 Ideas for future Compact work that the user has decided not to act on yet:
+
+- **3.5" drive sounds**: do without for now (the user's decision, 2026-12-05). No 3.5" recordings of our own exist. MAME's
+  `samples/floppy/35_*.wav` (Michael Zapf, 2016; CC0, so usable; a copy is in the user's b2 checkout,
+  `etc/samples_floppy`) are the only set known, but they do not fit `DdNoise`: each seek sample is a loop at one
+  rate (2, 6, 12 or 20 ms) that MAME pitch-shifts to the actual rate (`samples/floppy.xml`), with no in and out
+  and no settle, where `DdNoise` plays 35-step runs recorded at each rate, inward and outward, ending in the
+  head's settle. The 1772 steps at 6, 12, 2 or 3 ms (`_stepRateMsFor` in `src/wd-fdc.js`), so the 2 ms loop would
+  matter. Using them would mean a second player beside `DdNoise`.
 
 - **An AMX mouse on the Compact, as an option.** PMFS, the Welcome discs' mouse driver, finds for itself whether
   the mouse on port B is wired as the Compact's or as the AMX's (`notes/welcome-discs.md`). So both kinds of mouse
@@ -212,6 +214,9 @@ Ideas for future Compact work that the user has decided not to act on yet:
 
 ## Still to check
 
+- **A 3.5" drive's index with no disc:** whether it gives index pulses with no disc is not known, as it takes its
+  index from the spindle motor (jsbeeb's drive gives none, see the 3.5" drive under Done). The user has no drive for
+  their Compact; a 3.5" drive on a Master 128's disc port could answer it.
 - **Gamepads on Windows:** the gamepad support (the BBC's, and the Compact's joystick) is checked on Linux (see Done);
   Windows remains a longer-term goal. `tools/gamepad-probe.mjs` was written to run there but has not yet been.
 - **Windows:** the suite and the browser checks have been run on macOS and Linux (the full suite passes on Linux in

@@ -83,19 +83,30 @@ The user starts a fresh session for each item. When one is done:
   - Not yet checked by hand in a browser (the host-mouse input is the AMX's, unchanged).
   - Seen while checking, not looked into: `TestMachine.type` sometimes stalls part way through a line after the
     mouse's buttons change, on the Master 128 with the AMX wiring as well, so not the Compact's wiring.
+- The Welcome discs' mouse software (2026-12-05), in full in `notes/welcome-discs.md`. The images are in `files/`,
+  and `tools/` has what read them.
+  - The mouse code on both discs is **PMFS** (`$.WIMPS.R.PMFS`, "PMFS 136, (C)1986 PMF"), a sideways RAM pointer
+    driver, which the Welcome menu's Device/Colour, Mouse turns on with `*MOUSE`. It counts CB1 and CB2 edges on its
+    IRQ1V handler, gives the pointer in ADVAL(7) and ADVAL(8), and turns the buttons into keypresses on its 100 Hz
+    poll.
+  - **It finds the wiring by itself**, from which of port B's lines it sees low: the Compact's or the AMX's, on
+    either machine, with nothing like Harston's `*MOUSE D`. It agrees with `CompactMouseWiring`.
+  - **Nothing on either disc turns MOS 5.10's joystick poll off**; the Welcome menu turns it on (`*FX16,4`), as it
+    reads the left button from `ADVAL(0) AND 7`. PMFS's own poll reads port B as well.
+  - Checked headless with `tools/pmfs-mouse-check.mjs`: PMFS finds the Compact's wiring, every direction and button
+    reads as it should, and with both polls off every count arrives. With both on, as the Welcome menu runs, the
+    Compact's PMFS sees about 80% of the counts and the PC 128 S's about 92%.
 
 ## Open items
 
 Roughly in the order they are worth doing.
 
-1. **Mouse software on the Welcome discs.** Look through the Master Compact's and the Olivetti PC 128 S's Welcome
-   discs for mouse code (a driver, or a program reading the mouse) that could test the Compact's mouse better than
-   Harston's driver, which needs `*MOUSE D` on a Compact (see the mouse under Done). The user has the discs; they are
-   not in the repo, and need not be. If a disc has something that reads the mouse, run it on the emulated Compact
-   with `hasAmxMouse=true` (headless with a scratch `TestMachine` script, as was done for Harston's driver, or in the
-   browser), and see whether it reads the mouse as it should, and whether it turns off MOS 5.10's joystick poll
-   (`*FX16,0`), which otherwise loses some counts. Whether anything from a disc can go into jsbeeb's tests is for the
-   user.
+1. **The Welcome menu with the mouse, by hand, and how fast the mouse steps.** Boot `files/CompactWelcome.adl` on
+   the Compact with the mouse in the browser, choose Device/Colour, Mouse, and use the menus with it. The ~20% lost
+   is likely more than a real Compact loses: `AmxMouse` gives a host move's counts as fast as the software clears
+   the flags (`StepTicks`, 32 µs a step), so several edges fall inside one 100 Hz interrupt, where a hand on a real
+   mouse spreads them out. Whether to spread a move over the frame instead is for the user. Whether PMFS (from the
+   user's disc) can go into jsbeeb's tests is also for the user.
 2. **Keyboard.** `@` is SHIFT+0 on the Compact; check its layout for other differences.
 3. **The 3.5" drive.** At present the Compact uses jsbeeb's 5.25" drive: it needs the 3.5" drive's own sounds.
    - **Disc image formats need discussing with the user before this starts.** Which formats the 3.5" drive takes,

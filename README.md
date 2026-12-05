@@ -19,7 +19,10 @@ Tools for working on [jsbeeb](https://github.com/mattgodbolt/jsbeeb), starting w
   its `wip/master` branch: the source of the Master series' MOSes (3.20 to 5.11, the non-Acorn versions and the
   refreshed builds; its `docs/versions.md` lists them). Read it; work on it happens elsewhere.
   `git submodule update --remote acorn_mos_disassembly` brings it up to date with that branch.
-- `notes/`: each line of work's status and open items, `notes/master-compact.md` for the Master Compact.
+- `notes/`: each line of work's status and open items, `notes/master-compact.md` for the Master Compact, and
+  reference notes such as `notes/welcome-discs.md` (what is on the Welcome discs, and their mouse driver).
+- `files/`: disc images the work refers to: the Master Compact's and the Olivetti PC 128 S's Welcome discs
+  (`CompactWelcome.adl`, `PC128SWelcome.adl`).
 - `prs/`: the title and body of each PR, as they will be posted.
 - `tools/agentbox-run.sh`: runs jsbeeb's checks and full suite (or any command) on `agentbox` against the
   working tree as it stands, uncommitted changes included.
@@ -33,6 +36,12 @@ Tools for working on [jsbeeb](https://github.com/mattgodbolt/jsbeeb), starting w
   driven by jsbeeb's Playwright; Firefox, which Playwright cannot drive, over WebDriver BiDi). Written to work on
   Windows and macOS as well, but tried only on Linux; `--firefox` gives Firefox's path if it is not where it usually
   is. `--help` for more.
+- For looking into BBC software, written for the Welcome discs (`notes/welcome-discs.md` has examples), kept for
+  reference: `tools/adfs-extract.py` lists an old-map ADFS image (`.adl`, `.adm`, `.ads`) and extracts its files with
+  `.inf`s; `tools/basic-detokenise.py` lists a BASIC program; `tools/disassemble.mjs` disassembles a file as 65C12
+  code with jsbeeb's disassembler; `tools/pmfs-mouse-check.mjs` runs the Welcome disc's mouse driver on jsbeeb's
+  emulated Compact, headless, and reports what it reads (after `npm ci` in `jsbeeb/`). Run the Python ones with
+  `python3 -I`.
 
 ## Setting up
 

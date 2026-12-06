@@ -197,12 +197,18 @@ The user starts a fresh session for each item. When one is done:
     The datasheet starts the erase/write at the STOP, so a cut-off write stores nothing, unless the lines rising as
     the VIA resets happen to make a STOP. Reasoning, not tested; the datasheet does not settle who wins on SDA.
 
+- The date (done 2026-12-06, the user's decision): nothing to do. MOS 5.10's OSWORD 14 (`src/rtc.s65`) offers a
+  clock read to the sideways ROMs (service call 8), for an add-on clock, and with none claiming it gives the fixed
+  BCD bytes at `L986C`: Friday 31st December 1999, 23:59:59, which `*TIME` shows (seen by the user in jsbeeb). OSWORD
+  15 goes only to the ROMs. The date never moves, so there is no Y2K behaviour to check; a real Compact with no clock
+  ROM shows the same. A ROM claiming OSWORD 14 with the host's time would go beyond the hardware: for after the PR,
+  if wanted.
+
 ## Open items
 
 Roughly in the order they are worth doing.
 
-1. **The date.** MOS 5.10 has no clock chip and fakes a date; Y2K behaviour was left for later.
-2. **Auto-boot after loading a disc** (put on this list by the user, 2026-12-06): with the Compact's ADFS, loading a
+1. **Auto-boot after loading a disc** (put on this list by the user, 2026-12-06): with the Compact's ADFS, loading a
    disc from the page resets the machine but does not boot it, seen with the Welcome disc. Reported on a Model B too,
    so the cause may not be the Compact's; if it is shared, the fix may go separately from `main`, as the `.ads` fix
    did. SHIFT+BREAK by hand boots it, and jsbeeb's headless `MachineSession.autoboot` boots the Compact (it needs SHIFT

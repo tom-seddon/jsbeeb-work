@@ -246,8 +246,8 @@ mattgodbolt/jsbeeb, though how they split into issues is left until then. The de
   DIR` waits for a disc on a real Compact as on jsbeeb's (Still to check, below; the 3.5" drive under Done).
 - **Measuring a real Compact's sound**, once one works: the speaker output uses the Master 128's fit, and
   `tools/audio-sweep.js` builds a DFS test disc, which MOS 5.10 cannot read (the sound under Done).
-- Not Compact work, but found along the way (Related, below): **b-em's kbdips byte**, raised now rather than after
-  the merge (the user's decision, 2026-12-06).
+- Not Compact work, but found along the way (Related, below): **b-em's kbdips byte**, raised already as
+  [mattgodbolt/jsbeeb#2013](https://github.com/mattgodbolt/jsbeeb/issues/2013).
 
 ## Settings that do apply to the Compact
 
@@ -295,7 +295,8 @@ Ideas for future Compact work that the user has decided not to act on yet:
   garble the name, refusing the co-processor. A fix for every model, from `main`. Found 2026-12-05; on 2026-12-06
   the user chose to raise it now, as it is not Compact work. Checked on `main` (320a60b4): DIP byte &00 and &7F
   import, &80 gives "names no co-processor", &C5 and &FF "Unsupported b-em co-processor" with &8D before the name.
-  No b-em release writes the byte (the newest GitHub pre-release is from January 2024). The issue's text is in
+  No b-em release writes the byte (the newest GitHub pre-release is from January 2024). Raised by the user as
+  [mattgodbolt/jsbeeb#2013](https://github.com/mattgodbolt/jsbeeb/issues/2013); its text is in
   `issues/b-em-kbdips-byte.md`.
 
 ## Still to check

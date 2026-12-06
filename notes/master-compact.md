@@ -2,18 +2,19 @@
 
 Work on [mattgodbolt/jsbeeb#1228](https://github.com/mattgodbolt/jsbeeb/issues/1228), on the branch
 `claude/master-compact-model` in `jsbeeb/` (pushed to the fork, tom-seddon/jsbeeb). The PR's title and body are in
-`prs/master-compact-model.md`; its "Not yet done" list is the short public form of the open items below.
+`prs/master-compact-model.md`.
 
-**The PR is opened only once every open item is done** (the user's decision): until then each item lands on the
-branch as more commits, pushed to the fork for CI, and moves from "Not yet done" into the body. Every push to an open
-PR, and the opening itself, goes through jsbeeb's local review loop (`.claude/skills/local-review`).
+**Opened as [mattgodbolt/jsbeeb#2015](https://github.com/mattgodbolt/jsbeeb/pull/2015)** (2026-12-06), after two
+rounds of local review. Every push to it goes through jsbeeb's local review loop (`.claude/skills/local-review`),
+seeded from the PR's threads and its "Declined from local review" section. Another agent is testing the Compact
+through jsbeeb-mcp; the user opens a new session for anything that turns up.
 
 The user starts a fresh session for each item. When one is done:
 
-- Commit it on `claude/master-compact-model` (when the user asks), run the full suite, and push to the fork; pushes
-  before the PR opens need no local review.
-- Move it from "Open items" to "Done" here, and from "Not yet done" into the body in `prs/master-compact-model.md`,
-  with what its tests show under Testing.
+- Commit it on `claude/master-compact-model` (when the user asks), run the full suite, run the local review loop,
+  and push to the fork.
+- Move it from "Open items" to "Done" here, and update the body in `prs/master-compact-model.md`, with what its tests
+  show under Testing; the user updates the PR's description from it.
 - Commit this repo with the new `jsbeeb` pointer, and push it.
 - Merge `main` into the branch when it has moved on; never rebase the branch, which is pushed.
 
@@ -242,7 +243,7 @@ The user starts a fresh session for each item. When one is done:
 
 ## Open items
 
-None: the PR can be opened from the prefilled compare link.
+None: anything from #2015's review or testing comes in as a new item here.
 
 - The Compact's sound by ear (2026-12-06): the user heard the default beep in the browser, quiet. MOS 5.10's defaults
   are QUIET: its table (`src/default_nvram_contents.s65`, `defaults3`) leaves `loudMask` clear for version 500 on,

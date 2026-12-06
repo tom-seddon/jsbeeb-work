@@ -275,9 +275,10 @@ Ideas for future Compact work that the user has decided not to act on yet:
   PC 128 S's Welcome discs (a service ROM image the disc loads into sideways RAM, not one of the machine's ROMs),
   detects for itself whether the mouse on port B is wired as the Compact's or as the AMX's, and keeps which it found
   at &9448 (`notes/welcome-discs.md`, "It finds the wiring by itself"). A driver Acorn shipped with the Compact
-  allowing for both ("(C)1986 PMF", not Acorn's own) suggests AMX mice were used on Compacts, so jsbeeb could offer the AMX wiring there as well as the Compact's own. Not
-  now (the user's decision, 2026-12-05): fewer UI options is better, and the Compact is of minority interest. At
-  present `hasAmxMouse` always gives the Compact its own mouse (see the mouse under Done).
+  allowing for both ("(C)1986 PMF", not Acorn's own) suggests AMX mice were used on Compacts, so jsbeeb could offer
+  the AMX wiring there as well as the Compact's own. Not now (the user's decision, 2026-12-05): fewer UI options is
+  better, and the Compact is of minority interest. At present `hasAmxMouse` always gives the Compact its own mouse
+  (see the mouse under Done).
 
 - **PMFS in jsbeeb's tests.** An integration test could load PMFS (8K, from the Compact's Welcome disc) and check
   that it finds the Compact's wiring and, with both polls off, sees every count: the wiring checked against period

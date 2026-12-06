@@ -181,16 +181,28 @@ The user starts a fresh session for each item. When one is done:
     that machine's own, and `*CONFIGURE` working after. Before the fix the same file imported as "Master". Not
     checked with a snapshot from a real b-em: there is no b-em build on the laptop.
 
+- The EEPROM and reset (2026-12-06; dropped as an open item, the user's decision, as it does not show in jsbeeb).
+  - **No reset line**: IC24, the PCD8572, has no reset pin (circuit diagram; the datasheet, in the user's
+    bbc-documents checkout under `ICs/PCD8572 EEPROM (128 x 8)/`, has no reset pin and says nothing of power-up or
+    interrupted transfers). Its RC pin has R1 12K and C2 2n2, about the datasheet's 10K and 2500 pF, for an
+    erase/write cycle of 20 to 100 ms (30 typical), which MOS 5.10's 102 ms wait covers.
+  - **A BREAK part way through an access** leaves the chip where it was, on the real Compact as in jsbeeb; jsbeeb's
+    hard reset does the same, though a real power cycle would clear it. MOS 5.10 begins every access by making PB4 and
+    PB5 outputs and sending a START (`i2cStartDataTransfer` in `src/utils.s65`), which the chip takes from any state.
+    Checked headless (scratch script, not kept): stopped part way through a read with the chip holding SDA low, and
+    part way through a written byte, then a hard or a soft reset; each time the boot read the settings correctly and
+    the cut-off write stored nothing.
+  - **On the real Compact** it may still show: a chip holding SDA low would fight the VIA driving it high, so may
+    miss that START, though it lets go within nine clocks, and MOS 5.10 uses the default for a byte whose read fails.
+    The datasheet starts the erase/write at the STOP, so a cut-off write stores nothing, unless the lines rising as
+    the VIA resets happen to make a STOP. Reasoning, not tested; the datasheet does not settle who wins on SDA.
+
 ## Open items
 
 Roughly in the order they are worth doing.
 
-1. **EEPROM after a hard reset.** A hard reset part way through an EEPROM access leaves the chip where it was on the
-   bus, so the first access after may go wrong (a real power cycle clears it). The fix is to idle the chip on a hard
-   reset, which means passing `hard` through `Cpu6502.resetPeripherals` to the system VIA. Found by local review;
-   stated in the PR body.
-2. **The date.** MOS 5.10 has no clock chip and fakes a date; Y2K behaviour was left for later.
-3. **Auto-boot after loading a disc** (put on this list by the user, 2026-12-06): with the Compact's ADFS, loading a
+1. **The date.** MOS 5.10 has no clock chip and fakes a date; Y2K behaviour was left for later.
+2. **Auto-boot after loading a disc** (put on this list by the user, 2026-12-06): with the Compact's ADFS, loading a
    disc from the page resets the machine but does not boot it, seen with the Welcome disc. Reported on a Model B too,
    so the cause may not be the Compact's; if it is shared, the fix may go separately from `main`, as the `.ads` fix
    did. SHIFT+BREAK by hand boots it, and jsbeeb's headless `MachineSession.autoboot` boots the Compact (it needs SHIFT

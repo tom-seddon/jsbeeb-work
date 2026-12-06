@@ -190,6 +190,13 @@ Roughly in the order they are worth doing.
    reset, which means passing `hard` through `Cpu6502.resetPeripherals` to the system VIA. Found by local review;
    stated in the PR body.
 2. **The date.** MOS 5.10 has no clock chip and fakes a date; Y2K behaviour was left for later.
+3. **Auto-boot after loading a disc** (put on this list by the user, 2026-12-06): with the Compact's ADFS, loading a
+   disc from the page resets the machine but does not boot it, seen with the Welcome disc. Reported on a Model B too,
+   so the cause may not be the Compact's; if it is shared, the fix may go separately from `main`, as the `.ads` fix
+   did. SHIFT+BREAK by hand boots it, and jsbeeb's headless `MachineSession.autoboot` boots the Compact (it needs SHIFT
+   held 10 to 20 frames; the page holds it about 1,050 ms). So the suspect is the page's path from a load to holding
+   SHIFT, perhaps the typist abandoning the held SHIFT when `processor.resetsAndLoads` changes (`src/typist.js`), or a
+   disc opened from the user's own files taking a different path from the built-in list. Not started.
 
 ## Settings that do apply to the Compact
 
@@ -232,13 +239,6 @@ Ideas for future Compact work that the user has decided not to act on yet:
   import, but a DIP byte with bit 7 set (`kbdips` in b-em's config; 0 by default) would end the length early and
   garble the name, refusing the co-processor. A fix for every model, from `main`, if wanted; found 2026-12-05, not
   acted on.
-
-- **Auto-boot after loading a disc.** Loading a disc from the page resets the machine but may not boot it: seen with
-  the Welcome disc on the Compact, and reported on a Model B too. SHIFT+BREAK by hand boots it, and jsbeeb's headless
-  `MachineSession.autoboot` boots the Compact (it needs SHIFT held 10 to 20 frames; the page holds it about 1,050 ms).
-  So the suspect is the page's path from a load to holding SHIFT, perhaps the typist abandoning the held SHIFT when
-  `processor.resetsAndLoads` changes (`src/typist.js`), or a disc opened from the user's own files taking a different
-  path from the built-in list. Proposed as a separate investigation; not started.
 
 ## Still to check
 

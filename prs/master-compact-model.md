@@ -20,6 +20,8 @@ Part of #1228. Adds the BBC Master Compact as a model (`?model=MasterCompact`, a
 
 With `*CONFIGURE DIR` and no disc in drive 0, ADFS waits for one and boots when it goes in, as a Master 128 with a 5.25" drive was seen to do; jsbeeb's empty drive gives no index pulses, so the controller never finishes spinning up. Whether the Compact's 3.5" drive pulses with no disc is not known. With NODIR, the default, the boot does not wait for a disc.
 
+Not yet done, and to come before the PR opens: loading a disc from the page resets the Compact but does not boot it, though SHIFT+BREAK does.
+
 ## Declined from local review
 
 - Validating every field a snapshot restores into the EEPROM: like the clock chip, a restore checks the chip's bytes

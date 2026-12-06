@@ -274,8 +274,8 @@ Ideas for future Compact work that the user has decided not to act on yet:
 - **An AMX mouse on the Compact, as an option.** The justification: PMFS, the mouse driver on the Compact's and the
   PC 128 S's Welcome discs (a service ROM image the disc loads into sideways RAM, not one of the machine's ROMs),
   detects for itself whether the mouse on port B is wired as the Compact's or as the AMX's, and keeps which it found
-  at &9448 (`notes/welcome-discs.md`, "It finds the wiring by itself"). Acorn's own software allowing for both
-  suggests AMX mice were used on Compacts, so jsbeeb could offer the AMX wiring there as well as the Compact's own. Not
+  at &9448 (`notes/welcome-discs.md`, "It finds the wiring by itself"). A driver Acorn shipped with the Compact
+  allowing for both ("(C)1986 PMF", not Acorn's own) suggests AMX mice were used on Compacts, so jsbeeb could offer the AMX wiring there as well as the Compact's own. Not
   now (the user's decision, 2026-12-05): fewer UI options is better, and the Compact is of minority interest. At
   present `hasAmxMouse` always gives the Compact its own mouse (see the mouse under Done).
 

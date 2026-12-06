@@ -227,9 +227,34 @@ The user starts a fresh session for each item. When one is done:
   - Checked by hand by the user in the browser, 2026-12-06: `MasterWelcome.adl` opened from the page now boots on
     the Compact.
 
+- Local review before opening (2026-12-06), two rounds; the second had nothing blocking. Taken, each its own commit:
+  the page gives the microphone and mouse joystick nothing on a model with no ADC (`AnalogueInputs`); the touch
+  keyboard prints the Compact's caps (`layersFor`: □ on the `@` key, `@` over 0, the pad's legends too);
+  `inspectHardware()` has no `adc` on the Compact, and the inspection table a Compact row; README says Alt-1 to Alt-8
+  and the mouse joystick are not on the Compact; the user VIA panel puts PB5 to PB7 off the joystick port with a mouse
+  too; `AutobootMaxFrames`'s comment has measured figures (soft boots 1 to 5 frames; power-on B 15, Master 35, Compact
+  60, so 150 is two and a half times); a test pins `TIME$`'s fixed date. The PR title now covers the whole branch, and
+  the body names #2012.
+  - Left as notes: the page's auto-boot hold is in peripheral cycles while MOS 5.10's RAM clear runs on the CPU's, so
+    with `cpuMultiplier` below about 0.77 the Compact's page auto-boot lets go of SHIFT too soon (the Master's below
+    about 0.69, so not new). No `machine-session.autoboot.js` row for the Compact, which would need an ADFS boot
+    disc in the repo; checked headless with `MasterWelcome.adl` instead.
+
 ## Open items
 
-None: every item is done or set aside (below). The PR can be opened, through the local review loop.
+None: the PR can be opened from the prefilled compare link.
+
+- The Compact's sound by ear (2026-12-06): the user heard the default beep in the browser, quiet. MOS 5.10's defaults
+  are QUIET: its table (`src/default_nvram_contents.s65`, `defaults3`) leaves `loudMask` clear for version 500 on,
+  where 3.20's sets it, and `reset.s65` then sets the bell to &F0. The user's decision: jsbeeb's starting defaults
+  need not be the MOS's table, which is a sensible place to start but can take tweaks for jsbeeb (as with NODIR);
+  an options reset giving the MOS's own is the user's own doing. So `defaultEeprom` sets LOUD (`Defaults3`,
+  `LoudBit` in `src/pcd8572.js`), as jsbeeb's Master 128 CMOS has it (&A6 at &1E).
+  - The rest of the table checked against jsbeeb's Master 128 CMOS: the differences are the Compact's own (ROMs,
+    FDRIVE for the 1772, CAPS, serial, key repeat) and stay. `*TV` is 255 in MOS 5.x's table, 0 in 3.20's and
+    jsbeeb's Master (R7 one less on the Compact, so its picture sits about a row lower). Kept at 255 (the user's
+    decision, 2026-12-06): it was typically the better setting at the time, and the B and Master default was always
+    wrong; software that cares sets it.
 
 ## Issues to raise once the PR is merged
 

@@ -257,6 +257,41 @@ None: anything from #2015's review or testing comes in as a new item here.
     decision, 2026-12-06): it was typically the better setting at the time, and the B and Master default was always
     wrong; software that cares sets it.
 
+## Other open upstream PRs (checked 2026-12-06)
+
+Each open PR on mattgodbolt/jsbeeb test-merged into `claude/master-compact-model` (e5b34d93). Nothing done about
+them: #2015 stays as it is (the user's decision); this is warning for when one lands and `main` is merged in.
+
+- **No trouble**: #2010 (Atom snapshots drop the key matrix; shares only `docs/snapshot-format.md`), #2011 (unnamed
+  disc downloads), #1981 (release-please), #1999 (layer 1 of the options stack: `KeyLayout`, `DisplayMode`,
+  `MidiInterrupt` enums; shares `keymap.js`, `machine-spec.js`, `parameters.js`). Merged together with `main`
+  (057f4e06) onto the branch, all clean, and the unit suite passed (5649).
+- **#2012** (`.ads`) is in the branch already. If its review changes it, merge the new head too.
+- **The `buildMachine` options stack, #2001 to #2009** (Matt's, layers 2 to 8 of #1956, each based on the one
+  before): conflicts from #2001 on, in `src/web/machine.js` and `tests/unit/test-web-machine.js`, and from #2006 in
+  `src/web/build-machine.js` and `src/web/analogue-inputs.js` too. It replaces the `settings` and `parsedQuery` that
+  the Compact's code reads with grouped options (`fittings`, `input`, `sound`, `cmos`, ...) and moves the site's
+  part into a new `src/web/machine-options.js`. Merging it means, beyond the marked conflicts:
+  - **The EEPROM's storage (silent: the new file merges clean).** #2007 has `Machine` take `cmos` as a ready
+    `{ load, save }` and build `new Cmos(cmos, model.cmosOverride, econet)`; `machineOptions` makes it with
+    `localStoragePersistence(storage, onFail)`, so key `cmosRam`. The Compact needs `cmosFor` (a `Pcd8572`) and
+    `EepromStorageFormat` (key `compactEeprom`), so `machineOptions` would need the model, or the persistence picked
+    per model inside `Machine`/`buildMachine`. Done wrong, the Compact either has no EEPROM or writes over the
+    Master's `cmosRam`. The test "gives a Master and a Compact each their own settings" should catch it.
+  - **Fitting only what the model takes (silent).** `fittingsFor` filters the settings' co-processor, Music 5000,
+    teletext adaptor and MIDI by `takesCoProcessor` and `has1MHzBus`. After #2007 `machineOptions` passes
+    `settings.coProcessor` etc. straight through, and #2001 has MIDI as `!!midi && !model.isAtom`. A stored setting
+    from another model would then reach the CPU, which throws on the Compact, so the page fails to build. The filter
+    belongs in `buildMachine` or `buildEmulationConfig` from the `fittings` group, for embedders too; `audioBoard`
+    and the filtered `hasMusic5000` must survive in the `AudioHandler` options.
+  - **Analogue inputs**: #2006 drops `settings` from `AnalogueInputs`; take its `this.microphoneChannel === undefined`
+    check (the Compact's line in `updateAdcSources` already clears it), and rewrite the "machine with no ADC" test,
+    which reads `deps.settings`.
+  - **#2000** (an Atom can be given a co-processor), found in reviewing #2001, is fixed by #2015's
+    `takesCoProcessor`; #2015 does not say so.
+  - Whichever lands second takes the merge. If #2015 goes first, the stack's rebase does it (Matt's); if the stack
+    goes first, merging `main` into the branch does.
+
 ## Issues to raise once the PR is merged
 
 Topics not to forget once the Compact PR has landed (the user's decision, 2026-12-06): each wants raising on

@@ -241,6 +241,8 @@ mattgodbolt/jsbeeb, though how they split into issues is left until then. The de
 - **3.5" drive sounds** (For later, below).
 - **An AMX mouse on the Compact, as an option** (For later, below).
 - **PMFS in jsbeeb's tests** (For later, below).
+- **A 3.5" drive's index with no disc**: whether it gives index pulses, which decides whether ADFS with `*CONFIGURE
+  DIR` waits for a disc on a real Compact as on jsbeeb's (Still to check, below; the 3.5" drive under Done).
 - **Measuring a real Compact's sound**, once one works: the speaker output uses the Master 128's fit, and
   `tools/audio-sweep.js` builds a DFS test disc, which MOS 5.10 cannot read (the sound under Done).
 - Not Compact work, but found along the way (Related, below): **auto-boot on a Model B**, and **b-em's kbdips byte**.
@@ -292,9 +294,9 @@ Ideas for future Compact work that the user has decided not to act on yet:
 
 ## Still to check
 
-- **A 3.5" drive's index with no disc:** whether it gives index pulses with no disc is not known, as it takes its
-  index from the spindle motor (jsbeeb's drive gives none, see the 3.5" drive under Done). The user has no drive for
-  their Compact; a 3.5" drive on a Master 128's disc port could answer it.
+- **A 3.5" drive's index with no disc** (also to raise as an issue, above): whether it gives index pulses with no
+  disc is not known, as it takes its index from the spindle motor (jsbeeb's drive gives none, see the 3.5" drive
+  under Done). The user has no drive for their Compact; a 3.5" drive on a Master 128's disc port could answer it.
 - **Gamepads on Windows:** the gamepad support (the BBC's, and the Compact's joystick) is checked on Linux (see Done);
   Windows remains a longer-term goal. `tools/gamepad-probe.mjs` was written to run there but has not yet been.
 - **Windows:** the suite and the browser checks have been run on macOS and Linux (the full suite passes on Linux in

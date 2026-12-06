@@ -51,7 +51,7 @@ The user starts a fresh session for each item. When one is done:
 - Checked by hand, 2026-12-04: gamepads on Linux (Mint 22.3), with a wired Xbox 360 pad (045e:028e), in Chrome 158
   and Firefox 161, both of which give it the `standard` mapping. The page was driven and read by a probe script
   (Playwright for Chrome, WebDriver BiDi for the stock Firefox) while the user pressed the pad, now
-  `tools/gamepad-probe.mjs`, for the Windows check.
+  `tools/gamepad-probe.mjs`.
   - The first design (D-pad or left stick, and A, all driving the Compact's joystick with the 0.15 dead zone the key
     mappings use) read correctly in ADVAL(0) to ADVAL(2) (switched mode, `*FX190,32`: left &10, down &20, up &40,
     right &80, FIRE &01) in both browsers, but in Chrome the left stick came to rest at about +0.2, holding DOWN for
@@ -294,8 +294,8 @@ Ideas for future Compact work that the user has decided not to act on yet:
 - **A 3.5" drive's index with no disc** (also to raise as an issue, above): whether it gives index pulses with no
   disc is not known, as it takes its index from the spindle motor (jsbeeb's drive gives none, see the 3.5" drive
   under Done). The user has no drive for their Compact; a 3.5" drive on a Master 128's disc port could answer it.
-- **Gamepads on Windows:** the gamepad support (the BBC's, and the Compact's joystick) is checked on Linux (see Done);
-  Windows remains a longer-term goal. `tools/gamepad-probe.mjs` was written to run there but has not yet been.
-- **Windows:** the suite and the browser checks have been run on macOS and Linux (the full suite passes on Linux in
-  about 5 minutes; README's Setting up says what that machine needs). The user will test on Windows once the
-  Compact work is done, not before.
+
+Windows is out of this work (the user's decision, 2026-12-06): the gamepads are taken as checked by the Linux test,
+and the user will look at Windows separately. The suite and the browser checks have run on macOS and Linux (the full
+suite on Linux in about 5 minutes; README's Setting up says what that machine needs), and
+`tools/gamepad-probe.mjs` was written to run on Windows too.

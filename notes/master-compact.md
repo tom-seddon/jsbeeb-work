@@ -245,7 +245,7 @@ mattgodbolt/jsbeeb, though how they split into issues is left until then. The de
   DIR` waits for a disc on a real Compact as on jsbeeb's (Still to check, below; the 3.5" drive under Done).
 - **Measuring a real Compact's sound**, once one works: the speaker output uses the Master 128's fit, and
   `tools/audio-sweep.js` builds a DFS test disc, which MOS 5.10 cannot read (the sound under Done).
-- Not Compact work, but found along the way (Related, below): **auto-boot on a Model B**, and **b-em's kbdips byte**.
+- Not Compact work, but found along the way (Related, below): **b-em's kbdips byte**.
 
 ## Settings that do apply to the Compact
 
@@ -281,9 +281,6 @@ Ideas for future Compact work that the user has decided not to act on yet:
   software rather than documents. Offered 2026-12-05; not taken up.
 
 ## Related, not Compact work
-
-- **Auto-boot on a Model B**: the report of a disc loaded from the page not booting on a Model B is not this
-  Compact's cause, as the B's boot check comes well within the second. Not reproduced or looked into.
 
 - **b-em's kbdips byte.** Since stardot/b-em ab86484 (2025-04-22) b-em's model section has its tube byte as &80 OR
   the old 0, 1 or 2, then a keyboard DIP byte, then the tube's name. jsbeeb's `readBemModel` reads the name from the

@@ -231,6 +231,22 @@ The user starts a fresh session for each item. When one is done:
 
 None: every item is done or set aside (below). The PR can be opened, through the local review loop.
 
+## Issues to raise once the PR is merged
+
+Topics not to forget once the Compact PR has landed (the user's decision, 2026-12-06): each wants raising on
+mattgodbolt/jsbeeb, though how they split into issues is left until then. The details are where each points.
+
+- **Other Compact variants**, and with them any other MOS that wipes sideways RAM at power-on, such as a Master with
+  MOS 3.50, which wants `autobootShiftMs` set (For later, below; the auto-boot under Done).
+- **3.5" drive sounds** (For later, below).
+- **An AMX mouse on the Compact, as an option** (For later, below).
+- **PMFS in jsbeeb's tests** (For later, below).
+- **A clock for the Compact**: a ROM claiming OSWORD 14 with the host's time, beyond what the hardware had (the date
+  under Done).
+- **Measuring a real Compact's sound**, once one works: the speaker output uses the Master 128's fit, and
+  `tools/audio-sweep.js` builds a DFS test disc, which MOS 5.10 cannot read (the sound under Done).
+- Not Compact work, but found along the way (Related, below): **auto-boot on a Model B**, and **b-em's kbdips byte**.
+
 ## Settings that do apply to the Compact
 
 From the user, so these stay offered on the Compact:

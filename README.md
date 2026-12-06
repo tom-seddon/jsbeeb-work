@@ -24,6 +24,7 @@ Tools for working on [jsbeeb](https://github.com/mattgodbolt/jsbeeb), starting w
 - `files/`: disc images the work refers to: the Master Compact's and the Olivetti PC 128 S's Welcome discs
   (`CompactWelcome.adl`, `PC128SWelcome.adl`).
 - `prs/`: the title and body of each PR, as they will be posted.
+- `issues/`: the title and body of each issue drafted for mattgodbolt/jsbeeb, likewise.
 - `tools/agentbox-run.sh`: runs jsbeeb's checks and full suite (or any command) on `agentbox` against the
   working tree as it stands, uncommitted changes included.
 - `tools/serve-jsbeeb.py`: starts jsbeeb's dev server, waits until it answers, and opens the emulator on the

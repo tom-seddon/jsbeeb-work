@@ -204,17 +204,32 @@ The user starts a fresh session for each item. When one is done:
   ROM shows the same. A ROM claiming OSWORD 14 with the host's time would go beyond the hardware: for after the PR,
   if wanted.
 
+- Auto-boot after loading a disc (2026-12-06; put on the list by the user). The user's test: opening b2's
+  `etc/discs/MasterWelcome.adl` from the page booted on the Master 128 (ADFS) and not on the Compact, which ended at
+  the BASIC prompt; SHIFT+F12 (SHIFT+BREAK) then booted it.
+  - **Cause**: the page (`MediaWindow.loaded` in `src/web/media-window.js`) hard-resets and then `Autoboot.boot`
+    (`src/web/autoboot.js`) held SHIFT for a fixed 1,000 ms (1,050 with the typist's first gap), in emulated time
+    through the machine typist. On a power-on reset MOS 5.10 clears main and shadow RAM as MOS 3.20 does, then
+    sideways RAM banks 4 to 7 as well (`LF8B4` with X=7, called at &8045 in UTILS), so it makes the auto-boot
+    service call (3) at about 1,160 ms, after SHIFT was up, and passed Y=8: no boot. The Master 128 makes it at about
+    690 ms. A real Compact's power-on takes as long. `MachineSession.autoboot` holds SHIFT until the drive starts,
+    which is why it booted the Compact. SHIFT+BREAK is a soft reset, which clears no RAM.
+  - **Fix** (the user's choice of a per-model timed hold over releasing SHIFT on the service call): a model's
+    `autobootShiftMs`, 1,000 by default and 1,500 on the Compact, which `Autoboot.boot` holds SHIFT for. Headless,
+    the Compact then gets Y=0 and drive 0 starts at about 1,200 ms. `tests/integration/autoboot.js` checks every
+    selectable BBC model that boots through a filing system ROM; at 1,000 ms only the Compact fails.
+  - The URL's start-up boot (`?autoboot` with a disc) goes through the same `Autoboot.boot`, so gets the longer
+    hold too; not checked on its own.
+  - **Other MOSes**: the sideways RAM wipe at power-on is in MOS 3.29, 3.50, 4.00, 5.00, 5.10, 5.11 and the PC 128 S's
+    (`clearSidewaysRAMLoop` in `src/reset.s65`; the refreshed builds skip it with `*CONFIGURE NOSRWIPE`), not 3.20.
+    jsbeeb has no model with any of those but the Compact; one added later wants `autobootShiftMs` set likewise
+    (the user's point, 2026-12-06).
+  - Checked by hand by the user in the browser, 2026-12-06: `MasterWelcome.adl` opened from the page now boots on
+    the Compact.
+
 ## Open items
 
-Roughly in the order they are worth doing.
-
-1. **Auto-boot after loading a disc** (put on this list by the user, 2026-12-06): with the Compact's ADFS, loading a
-   disc from the page resets the machine but does not boot it, seen with the Welcome disc. Reported on a Model B too,
-   so the cause may not be the Compact's; if it is shared, the fix may go separately from `main`, as the `.ads` fix
-   did. SHIFT+BREAK by hand boots it, and jsbeeb's headless `MachineSession.autoboot` boots the Compact (it needs SHIFT
-   held 10 to 20 frames; the page holds it about 1,050 ms). So the suspect is the page's path from a load to holding
-   SHIFT, perhaps the typist abandoning the held SHIFT when `processor.resetsAndLoads` changes (`src/typist.js`), or a
-   disc opened from the user's own files taking a different path from the built-in list. Not started.
+None: every item is done or set aside (below). The PR can be opened, through the local review loop.
 
 ## Settings that do apply to the Compact
 
@@ -250,6 +265,9 @@ Ideas for future Compact work that the user has decided not to act on yet:
   software rather than documents. Offered 2026-12-05; not taken up.
 
 ## Related, not Compact work
+
+- **Auto-boot on a Model B**: the report of a disc loaded from the page not booting on a Model B is not this
+  Compact's cause, as the B's boot check comes well within the second. Not reproduced or looked into.
 
 - **b-em's kbdips byte.** Since stardot/b-em ab86484 (2025-04-22) b-em's model section has its tube byte as &80 OR
   the old 0, 1 or 2, then a keyboard DIP byte, then the tube's name. jsbeeb's `readBemModel` reads the name from the

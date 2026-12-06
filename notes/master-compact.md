@@ -239,9 +239,9 @@ mattgodbolt/jsbeeb, though how they split into issues is left until then. The de
 - **Other Compact variants**, and with them any other MOS that wipes sideways RAM at power-on, such as a Master with
   MOS 3.50, which wants `autobootShiftMs` set (For later, below; the auto-boot under Done).
 - **3.5" drive sounds** (For later, below).
-- **An AMX mouse on the Compact, as an option**: the Welcome discs' own mouse driver detects either wiring, which
-  suggests AMX mice were used on Compacts (For later, below).
-- **PMFS in jsbeeb's tests** (For later, below).
+- **An AMX mouse on the Compact, as an option, and PMFS in jsbeeb's tests**: the Welcome discs' own mouse driver
+  detects either wiring, which suggests AMX mice were used on Compacts; a test running it would check the Compact's
+  own wiring now, and the AMX's on a Compact if the option comes (For later, below).
 - **A 3.5" drive's index with no disc**: whether it gives index pulses, which decides whether ADFS with `*CONFIGURE
   DIR` waits for a disc on a real Compact as on jsbeeb's (Still to check, below; the 3.5" drive under Done).
 - **Measuring a real Compact's sound**, once one works: the speaker output uses the Master 128's fit, and
@@ -279,10 +279,11 @@ Ideas for future Compact work that the user has decided not to act on yet:
   the AMX wiring there as well as the Compact's own. Not now (the user's decision, 2026-12-05): fewer UI options is
   better, and the Compact is of minority interest. At present `hasAmxMouse` always gives the Compact its own mouse
   (see the mouse under Done).
-
-- **PMFS in jsbeeb's tests.** An integration test could load PMFS (8K, from the Compact's Welcome disc) and check
-  that it finds the Compact's wiring and, with both polls off, sees every count: the wiring checked against period
-  software rather than documents. Offered 2026-12-05; not taken up.
+  - **PMFS in jsbeeb's tests**, with it (folded in at the user's suggestion, 2026-12-06): an integration test could
+    load PMFS (8K, from the Compact's Welcome disc) and check that it finds the Compact's wiring and, with both polls
+    off, sees every count: the wiring checked against period software rather than documents. Worth having for the
+    Compact's own mouse even if the AMX option is turned down; with the option, the same test would check PMFS
+    finds the AMX's wiring on a Compact. PMFS would go into jsbeeb's repo for it. Offered 2026-12-05; not taken up.
 
 ## Related, not Compact work
 

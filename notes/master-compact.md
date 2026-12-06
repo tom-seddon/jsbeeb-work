@@ -190,7 +190,6 @@ Roughly in the order they are worth doing.
    reset, which means passing `hard` through `Cpu6502.resetPeripherals` to the system VIA. Found by local review;
    stated in the PR body.
 2. **The date.** MOS 5.10 has no clock chip and fakes a date; Y2K behaviour was left for later.
-3. **Other Compact variants**, if wanted.
 
 ## Settings that do apply to the Compact
 
@@ -202,6 +201,10 @@ From the user, so these stay offered on the Compact:
 ## For later, not now
 
 Ideas for future Compact work that the user has decided not to act on yet:
+
+- **Other Compact variants** (MOS 5.00, the international 5.11i, the Olivetti PC 128 S and so on; the disassembly's
+  `docs/versions.md` lists their MOSes): not in this PR (the user's decision, 2026-12-06), to revisit once it is
+  merged and settled.
 
 - **3.5" drive sounds**: do without for now (the user's decision, 2026-12-05). No 3.5" recordings of our own exist. MAME's
   `samples/floppy/35_*.wav` (Michael Zapf, 2016; CC0, so usable; a copy is in the user's b2 checkout,

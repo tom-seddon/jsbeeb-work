@@ -201,8 +201,8 @@ The user starts a fresh session for each item. When one is done:
   clock read to the sideways ROMs (service call 8), for an add-on clock, and with none claiming it gives the fixed
   BCD bytes at `L986C`: Friday 31st December 1999, 23:59:59, which `*TIME` shows (seen by the user in jsbeeb). OSWORD
   15 goes only to the ROMs. The date never moves, so there is no Y2K behaviour to check; a real Compact with no clock
-  ROM shows the same. A ROM claiming OSWORD 14 with the host's time would go beyond the hardware: for after the PR,
-  if wanted.
+  ROM shows the same. A ROM claiming OSWORD 14 with the host's time would go beyond the hardware: not to be raised
+  (the user's decision, 2026-12-06), unless someone else asks for it.
 
 - Auto-boot after loading a disc (2026-12-06; put on the list by the user). The user's test: opening b2's
   `etc/discs/MasterWelcome.adl` from the page booted on the Master 128 (ADFS) and not on the Compact, which ended at
@@ -241,8 +241,6 @@ mattgodbolt/jsbeeb, though how they split into issues is left until then. The de
 - **3.5" drive sounds** (For later, below).
 - **An AMX mouse on the Compact, as an option** (For later, below).
 - **PMFS in jsbeeb's tests** (For later, below).
-- **A clock for the Compact**: a ROM claiming OSWORD 14 with the host's time, beyond what the hardware had (the date
-  under Done).
 - **Measuring a real Compact's sound**, once one works: the speaker output uses the Master 128's fit, and
   `tools/audio-sweep.js` builds a DFS test disc, which MOS 5.10 cannot read (the sound under Done).
 - Not Compact work, but found along the way (Related, below): **auto-boot on a Model B**, and **b-em's kbdips byte**.

@@ -239,7 +239,8 @@ mattgodbolt/jsbeeb, though how they split into issues is left until then. The de
 - **Other Compact variants**, and with them any other MOS that wipes sideways RAM at power-on, such as a Master with
   MOS 3.50, which wants `autobootShiftMs` set (For later, below; the auto-boot under Done).
 - **3.5" drive sounds** (For later, below).
-- **An AMX mouse on the Compact, as an option** (For later, below).
+- **An AMX mouse on the Compact, as an option**: the Welcome discs' own mouse driver detects either wiring, which
+  suggests AMX mice were used on Compacts (For later, below).
 - **PMFS in jsbeeb's tests** (For later, below).
 - **A 3.5" drive's index with no disc**: whether it gives index pulses, which decides whether ADFS with `*CONFIGURE
   DIR` waits for a disc on a real Compact as on jsbeeb's (Still to check, below; the 3.5" drive under Done).
@@ -270,9 +271,11 @@ Ideas for future Compact work that the user has decided not to act on yet:
   head's settle. The 1772 steps at 6, 12, 2 or 3 ms (`_stepRateMsFor` in `src/wd-fdc.js`), so the 2 ms loop would
   matter. Using them would mean a second player beside `DdNoise`.
 
-- **An AMX mouse on the Compact, as an option.** PMFS, the Welcome discs' mouse driver, finds for itself whether
-  the mouse on port B is wired as the Compact's or as the AMX's (`notes/welcome-discs.md`). So both kinds of mouse
-  may have mattered on a real Compact, and jsbeeb could offer the AMX wiring there as well as the Compact's own. Not
+- **An AMX mouse on the Compact, as an option.** The justification: PMFS, the mouse driver on the Compact's and the
+  PC 128 S's Welcome discs (a service ROM image the disc loads into sideways RAM, not one of the machine's ROMs),
+  detects for itself whether the mouse on port B is wired as the Compact's or as the AMX's, and keeps which it found
+  at &9448 (`notes/welcome-discs.md`, "It finds the wiring by itself"). Acorn's own software allowing for both
+  suggests AMX mice were used on Compacts, so jsbeeb could offer the AMX wiring there as well as the Compact's own. Not
   now (the user's decision, 2026-12-05): fewer UI options is better, and the Compact is of minority interest. At
   present `hasAmxMouse` always gives the Compact its own mouse (see the mouse under Done).
 

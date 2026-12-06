@@ -162,17 +162,35 @@ The user starts a fresh session for each item. When one is done:
     timeout. The user saw a real Master 128 with a 5.25" drive do the same (drive light on, boots when a disc goes in),
     and `tests/integration/mos-models.js` pins that for both models. NODIR, the default, does not wait.
 
+- b-em snapshot import (2026-12-05). b-em's source, read at stardot/b-em a76c365 (2026-09-15): `model_savestate`
+  in `src/model.c` writes the model's name, OS, CMOS, ROM setup and FDC names, then flag bytes, the sixth (byte 5)
+  `compact`. Its Compact is `[model_13]` "BBC Master Compact" in `b-em.cfg`.
+  - **The model** comes from that flag (`readBemModel` and `jsbeebModelFor` in `src/bem-snapshot.js`), before the
+    name tests, whose "Master" had made it a Master 128.
+  - **The EEPROM**: b-em keeps it in `cmosc.bin` (`src/compactcmos.c`), never in a snapshot, and saves no I2C state;
+    loading one keeps b-em's own. So the import has no `cmos`, and the Compact's sys VIA, which restored the chip
+    unconditionally, now takes it up idle on port B's lines with its bytes kept (`Pcd8572.followLines`), as the
+    Master 128's clock chip already did. Before, such a restore would have failed.
+  - **ROMs**: b-em's Compact romsetup puts UTILS, BASIC 4.8 and ADFS 2.10 in banks 15 to 13, byte for byte jsbeeb's
+    (VDFS in 12, as b-em's config has it, comes in with the rest of its ROMs, as for any b-em import). The OS is not
+    in the snapshot; b-em's `os51.rom` is the same MOS 5.10 code, differing only in the credits text at &FC00 to
+    &FEFF.
+  - **A co-processor** on a model that takes none is refused; b-em lets one be selected on its Compact.
+  - Checked headless with a scratch script (not kept): a jsbeeb Compact's state written as a b-em v3 file in b-em's
+    current model layout imports as the Compact and restores into another, BASIC's variables there, `*STATUS FDRIVE`
+    that machine's own, and `*CONFIGURE` working after. Before the fix the same file imported as "Master". Not
+    checked with a snapshot from a real b-em: there is no b-em build on the laptop.
+
 ## Open items
 
 Roughly in the order they are worth doing.
 
-1. **b-em snapshot import** still restores a b-em Compact as a Master 128.
-2. **EEPROM after a hard reset.** A hard reset part way through an EEPROM access leaves the chip where it was on the
+1. **EEPROM after a hard reset.** A hard reset part way through an EEPROM access leaves the chip where it was on the
    bus, so the first access after may go wrong (a real power cycle clears it). The fix is to idle the chip on a hard
    reset, which means passing `hard` through `Cpu6502.resetPeripherals` to the system VIA. Found by local review;
    stated in the PR body.
-3. **The date.** MOS 5.10 has no clock chip and fakes a date; Y2K behaviour was left for later.
-4. **Other Compact variants**, if wanted.
+2. **The date.** MOS 5.10 has no clock chip and fakes a date; Y2K behaviour was left for later.
+3. **Other Compact variants**, if wanted.
 
 ## Settings that do apply to the Compact
 
@@ -204,6 +222,13 @@ Ideas for future Compact work that the user has decided not to act on yet:
   software rather than documents. Offered 2026-12-05; not taken up.
 
 ## Related, not Compact work
+
+- **b-em's kbdips byte.** Since stardot/b-em ab86484 (2025-04-22) b-em's model section has its tube byte as &80 OR
+  the old 0, 1 or 2, then a keyboard DIP byte, then the tube's name. jsbeeb's `readBemModel` reads the name from the
+  DIP byte on: as the name is the last thing in the section the over-long length still yields it, so current files
+  import, but a DIP byte with bit 7 set (`kbdips` in b-em's config; 0 by default) would end the length early and
+  garble the name, refusing the co-processor. A fix for every model, from `main`, if wanted; found 2026-12-05, not
+  acted on.
 
 - **Auto-boot after loading a disc.** Loading a disc from the page resets the machine but may not boot it: seen with
   the Welcome disc on the Compact, and reported on a Model B too. SHIFT+BREAK by hand boots it, and jsbeeb's headless

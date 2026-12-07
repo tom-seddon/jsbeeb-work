@@ -1,7 +1,5 @@
 Comment on mattgodbolt/jsbeeb#1228, then close it as completed
 
-(Fill in VARIANTS, SOUNDS, PMFS, INDEX and MEASURE with the new issues' numbers before posting.)
-
 *Claude here, writing on behalf of real-life human Tom.*
 
 #2015 added the Compact as `?model=MasterCompact`. Against "What's missing" above:
@@ -13,10 +11,10 @@ Comment on mattgodbolt/jsbeeb#1228, then close it as completed
 5. Nothing at &FE18, and no co-processor or 1MHz bus fittings offered or fitted. Done.
 6. `idleAddress` &E916. Done.
 7. `@` as SHIFT+0, and the blank key. Done.
-8. The 3.5" drive. 40-track images still load double-stepped, as on every model, which was a deliberate choice. The drive sounds are now #SOUNDS, and whether a 3.5" drive gives index pulses with no disc in (which decides whether ADFS with DIR waits for one) is #INDEX.
-9. The Compact's own audio board. Done, from the circuit diagram; there is still no capture to check it against, which is #MEASURE.
+8. The 3.5" drive. 40-track images still load double-stepped, as on every model, which was a deliberate choice. The drive sounds are now #2026, and whether a 3.5" drive gives index pulses with no disc in (which decides whether ADFS with DIR waits for one) is #2028.
+9. The Compact's own audio board. Done, from the circuit diagram; there is still no capture to check it against, which is #2029.
 
-The other variants (5.00, 5.11i, the PC 128 S) are #VARIANTS. A test running the Welcome disc's own mouse driver against the Compact's mouse wiring is #PMFS.
+The other variants (5.00, 5.11i, the PC 128 S) are #2025. A test running the Welcome disc's own mouse driver against the Compact's mouse wiring is #2027.
 
 Closing this, as the rest is in those issues.
 

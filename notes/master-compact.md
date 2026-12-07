@@ -311,8 +311,14 @@ issues, and #1228 commented on and closed). In `issues/`: `compact-variants.md`,
 `pmfs-mouse-test.md` (centred on the test; the AMX option only a line), `35-drive-index-no-disc.md`,
 `compact-sound-measurement.md`; and the comments `comment-2000-fixed.md` and `comment-1228-close.md` (its
 placeholders take the new issues' numbers). Not raised, by recommendation: the auto-boot hold with `cpuMultiplier`
-below about 0.77 (under Done, local review), a URL-only setting where the Master already has it below 0.69. Record
-the numbers here once posted.
+below about 0.77 (under Done, local review), a URL-only setting where the Master already has it below 0.69.
+
+**Posted by the user, 2026-12-07**: [#2025](https://github.com/mattgodbolt/jsbeeb/issues/2025) the variants,
+[#2026](https://github.com/mattgodbolt/jsbeeb/issues/2026) 3.5" drive sounds,
+[#2027](https://github.com/mattgodbolt/jsbeeb/issues/2027) the PMFS test,
+[#2028](https://github.com/mattgodbolt/jsbeeb/issues/2028) the 3.5" index with no disc,
+[#2029](https://github.com/mattgodbolt/jsbeeb/issues/2029) measuring a real Compact's sound. The #1228 comment has
+their numbers filled in.
 
 Topics not to forget once the Compact PR has landed (the user's decision, 2026-12-06): each wants raising on
 mattgodbolt/jsbeeb, though how they split into issues is left until then. The details are where each points.

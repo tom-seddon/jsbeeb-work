@@ -108,16 +108,25 @@ here, the issues' "Done when" cases with `file:` URLs into `acorn_mos_disassembl
 
 ## In progress
 
-- PR 1 (jsbeeb, OS image and idle address): on `claude/os-image` in `jsbeeb/`, from
-  upstream `main` at 5aee0068, three commits (029a0fea, 11d02b90, 37f41cd3), pushed to the fork; the user approved the
-  PR text (2026-12-07). Local review done: round 2 had nothing blocking; one finding declined (a type check on `os`),
-  recorded in the PR text, `prs/os-image.md`. Full suite passed on agentbox after the last change. `MachineSession`
-  takes `os` (any ROM reference; the CPU's `loadOs` now loads the OS through the ROM resolver, and refuses an image
-  with more ROMs than the model has sockets) and `idleAddress`; `findIdleAddress` is in `src/models.js`; `TestMachine`
-  keeps its own idle and vsync addresses (vsync unknown for a given OS); the Atom refuses `os`. Snapshots and save
-  files still leave the OS out (documented); refusing a restore into another OS is left to jsbeeb-mcp's PR, through
-  its fittings check. Known limit, in the PR text: with a 16K OS, a fitting's ROM (ANFS with Econet) takes bank 15
-  before `bankRoms`, unless the fitting's ROM is named for another bank. Opened as
+- PR 1 (jsbeeb, OS image and idle address): on `claude/os-image` in `jsbeeb/`, from upstream `main` at 5aee0068, three
+  commits (029a0fea, 11d02b90, 37f41cd3), pushed to the fork; the user approved the PR text (2026-12-07). Local review
+  done: round 2 had nothing blocking; one finding declined (a type check on `os`), recorded in the PR text,
+  `prs/os-image.md`. Full suite passed on agentbox after the last change. `MachineSession` takes `os` (any ROM
+  reference; the CPU's `loadOs` now loads the OS through the ROM resolver, and refuses an image with more ROMs than
+  the model has sockets) and `idleAddress`; `findIdleAddress` is in `src/models.js`; `TestMachine` keeps its own idle
+  and vsync addresses (vsync unknown for a given OS); the Atom refuses `os`. Snapshots and save files still leave the
+  OS out (documented); refusing a restore into another OS is left to jsbeeb-mcp's PR, through its fittings check.
+  Known limit, in the PR text: with a 16K OS, a fitting's ROM (ANFS with Econet) takes bank 15 before `bankRoms`,
+  unless the fitting's ROM is named for another bank. Opened as
   [mattgodbolt/jsbeeb#2080](https://github.com/mattgodbolt/jsbeeb/pull/2080), which then conflicted with upstream's
-  #2049 and #2058, and the user closed it (2026-12-07) to open all the PRs together later. Upstream `main` (9389a9a4, with #2049's `cmos`
-  and #2058) merged into the branch, conflicts resolved by keeping both sides; the full suite passed on agentbox.
+  #2049 and #2058, and the user closed it (2026-12-07) to open all the PRs together later. Upstream `main` (9389a9a4,
+  with #2049's `cmos` and #2058) merged into the branch, conflicts resolved by keeping both sides; the full suite
+  passed on agentbox.
+- PR 3 (jsbeeb-mcp, create a machine without waiting for the prompt): 5486a8f on `claude/create-without-prompt` in
+  `jsbeeb-mcp/`, from upstream `main` at aa3d324 (4.9.0; the fork's `main` is still 4.8.1), not pushed. After
+  `npm ci` there, jsbeeb was relinked to `../jsbeeb` (at `claude/os-image`, which has upstream's 2.30.0 merged in, as
+  4.9.0 needs). `create_machine` takes `wait_for_prompt` (default true); with false it returns at power-on with no
+  `boot_output`; a failed wait says so and points at it. README paragraph after the tool table (a longer table row
+  re-pads every row). `npm test`: 277 passed; waiting regardless fails two of the five new checks and stops the run
+  at a third. PR text in `prs/create-without-prompt.md`. Next: the review loop just
+  before opening, with the rest.

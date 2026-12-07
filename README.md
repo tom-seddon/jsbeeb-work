@@ -14,17 +14,22 @@ Tools for working on [jsbeeb](https://github.com/mattgodbolt/jsbeeb), starting w
 
 - `jsbeeb/`: the fork, [tom-seddon/jsbeeb](https://github.com/tom-seddon/jsbeeb), as a submodule. Work on jsbeeb
   happens here, on a branch, following `jsbeeb/CLAUDE.md`.
+- `jsbeeb-mcp/`: the user's fork of [jsbeeb-mcp](https://github.com/mattgodbolt/jsbeeb-mcp),
+  [tom-seddon/jsbeeb-mcp](https://github.com/tom-seddon/jsbeeb-mcp), as a submodule, set up to run on `jsbeeb/` rather
+  than jsbeeb from npm (see "jsbeeb-mcp" below). `.mcp.json` makes it this repo's `jsbeeb` MCP server, so sessions
+  here drive the emulator as it stands in `jsbeeb/`.
 - `acorn_mos_disassembly/`: the user's fork of the Acorn MOS disassembly,
   [tom-seddon/acorn_mos_disassembly](https://github.com/tom-seddon/acorn_mos_disassembly), as a submodule following
   its `wip/master` branch: the source of the Master series' MOSes (3.20 to 5.11, the non-Acorn versions and the
   refreshed builds; its `docs/versions.md` lists them). Read it; work on it happens elsewhere.
   `git submodule update --remote acorn_mos_disassembly` brings it up to date with that branch.
-- `notes/`: each line of work's status and open items, `notes/master-compact.md` for the Master Compact, and
+- `notes/`: each line of work's status and open items, `notes/master-compact.md` for the Master Compact,
+  `notes/jsbeeb-mcp.md` for jsbeeb-mcp, and
   reference notes such as `notes/welcome-discs.md` (what is on the Welcome discs, and their mouse driver).
 - `files/`: disc images the work refers to: the Master Compact's and the Olivetti PC 128 S's Welcome discs
   (`CompactWelcome.adl`, `PC128SWelcome.adl`).
 - `prs/`: the title and body of each PR, as they will be posted.
-- `issues/`: the title and body of each issue drafted for mattgodbolt/jsbeeb, likewise.
+- `issues/`: the title and body of each issue drafted for mattgodbolt/jsbeeb or mattgodbolt/jsbeeb-mcp, likewise.
 - `tools/agentbox-run.sh`: runs jsbeeb's checks and full suite (or any command) on `agentbox` against the
   working tree as it stands, uncommitted changes included.
 - `tools/serve-jsbeeb.py`: starts jsbeeb's dev server, waits until it answers, and opens the emulator on the
@@ -75,6 +80,29 @@ system Chrome. It needs:
   login, so the desktop session, and every program its launcher starts, keeps the Node that was the default then: a
   change to nvm's default reaches them only after logging out and back in.
 - Google Chrome, from Google's `.deb`. Playwright's own Chromium does not cover the shader tests.
+
+## jsbeeb-mcp
+
+`jsbeeb-mcp/` imports `jsbeeb` as a package. Linking it to `jsbeeb/` makes it run on this repo's copy, uncommitted
+changes included, with no build step (jsbeeb's package is its `src/`). After cloning, with `npm ci` already run in
+`jsbeeb/`:
+
+```sh
+cd jsbeeb-mcp
+git remote add upstream https://github.com/mattgodbolt/jsbeeb-mcp.git
+git remote set-url --push origin git@github.com:tom-seddon/jsbeeb-mcp.git
+npm ci
+npm install --no-save ../jsbeeb
+```
+
+The last line makes `node_modules/jsbeeb` a link to `../../jsbeeb` and leaves `package.json` and the lockfile
+alone. Any later `npm ci` or `npm install` puts npm's jsbeeb back, so run it again after one;
+`ls -l node_modules/jsbeeb` shows which is in place. `npm test` runs jsbeeb-mcp's tests (`test-mcp-client.js`, about
+40 seconds on the Intel Mac).
+
+`.mcp.json` starts the server as `node jsbeeb-mcp/server.js`. Claude Code asks before using a project's MCP server
+the first time, and starts it when a session starts, so a session sees changes to either checkout only after a
+restart.
 
 ## agentbox
 

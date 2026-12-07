@@ -5,3 +5,6 @@
 	path = acorn_mos_disassembly
 	url = https://github.com/tom-seddon/acorn_mos_disassembly.git
 	branch = wip/master
+[submodule "jsbeeb-mcp"]
+	path = jsbeeb-mcp
+	url = https://github.com/tom-seddon/jsbeeb-mcp.git

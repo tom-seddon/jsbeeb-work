@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "jsbeeb": {
+      "command": "node",
+      "args": ["jsbeeb-mcp/server.js"]
+    }
+  }
+}

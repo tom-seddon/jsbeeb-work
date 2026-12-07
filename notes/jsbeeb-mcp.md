@@ -24,7 +24,10 @@ to BASIC.
 The goal is PRs against upstream (the user, 2026-12-07), in no set order. Both issues need jsbeeb first, as they
 say: models are frozen, and the OS, the idle address and the CMOS defaults all come from the model. Five PRs, each
 on its own `claude/` branch from upstream `main`, each through the local review loop (`.claude/skills/local-review`)
-before it is opened, its title and body in `prs/`:
+before it is opened, its title and body in `prs/`. All of them are built first and opened together once the whole
+feature works, so that nothing found later has to go onto a PR already open (the user, 2026-12-07, after #2080
+conflicted with upstream within hours of opening and was closed). Before opening them, bring each branch up to
+date with upstream `main` again, run the suite and the review loop.
 
 - **jsbeeb, OS image and idle address** (#83's jsbeeb part). `MachineSession` options (its constructor's `opts`,
   `src/machine-session.js`) for an OS image, 16K or the whole 128K / 64K layout, and an idle address, given or
@@ -40,6 +43,11 @@ before it is opened, its title and body in `prs/`:
 - **jsbeeb-mcp, `os` and `idle_address`** (closes #83). `create_machine` parameters, `save_state` /
   `restore_state` and `reset` on such a machine, tests in `test-mcp-client.js`, the README.
 - **jsbeeb-mcp, `cmos`** (closes #84). Likewise.
+
+Matt did #84's two PRs himself on 2026-12-07: jsbeeb's `cmos: { initial }` on `buildMachine`, `MachineSession` and
+`TestMachine` (mattgodbolt/jsbeeb#2049, in 2.30.0), and jsbeeb-mcp's `create_machine` `cmos`, a list of
+`{ byte, value }` (mattgodbolt/jsbeeb-mcp#86, in 4.9.0). So the CMOS PRs above are not needed. #84 is still open;
+its one "done when" left, MOS 5.11 on the Compact given &B2 in the last EEPROM byte, needs #83's OS loading.
 
 The last two need a jsbeeb release with the options, and the `jsbeeb` dependency raised to it: until then they are
 built and tested here through the link, and their PRs wait. A release is Matt's (release-please); say in the jsbeeb
@@ -100,8 +108,7 @@ here, the issues' "Done when" cases with `file:` URLs into `acorn_mos_disassembl
 
 ## In progress
 
-- PR 1 (jsbeeb, OS image and idle address),
-  [mattgodbolt/jsbeeb#2080](https://github.com/mattgodbolt/jsbeeb/pull/2080): on `claude/os-image` in `jsbeeb/`, from
+- PR 1 (jsbeeb, OS image and idle address): on `claude/os-image` in `jsbeeb/`, from
   upstream `main` at 5aee0068, three commits (029a0fea, 11d02b90, 37f41cd3), pushed to the fork; the user approved the
   PR text (2026-12-07). Local review done: round 2 had nothing blocking; one finding declined (a type check on `os`),
   recorded in the PR text, `prs/os-image.md`. Full suite passed on agentbox after the last change. `MachineSession`
@@ -110,5 +117,7 @@ here, the issues' "Done when" cases with `file:` URLs into `acorn_mos_disassembl
   keeps its own idle and vsync addresses (vsync unknown for a given OS); the Atom refuses `os`. Snapshots and save
   files still leave the OS out (documented); refusing a restore into another OS is left to jsbeeb-mcp's PR, through
   its fittings check. Known limit, in the PR text: with a 16K OS, a fitting's ROM (ANFS with Econet) takes bank 15
-  before `bankRoms`, unless the fitting's ROM is named for another bank. Opened by the user as #2080, awaiting review.
-  Next: PR 2 or 3.
+  before `bankRoms`, unless the fitting's ROM is named for another bank. Opened as
+  [mattgodbolt/jsbeeb#2080](https://github.com/mattgodbolt/jsbeeb/pull/2080), which then conflicted with upstream's
+  #2049 and #2058, and the user closed it (2026-12-07) to open all the PRs together later. Upstream `main` (9389a9a4, with #2049's `cmos`
+  and #2058) merged into the branch, conflicts resolved by keeping both sides; the full suite passed on agentbox.

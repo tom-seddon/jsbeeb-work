@@ -4,19 +4,14 @@ Work on [mattgodbolt/jsbeeb#1228](https://github.com/mattgodbolt/jsbeeb/issues/1
 `claude/master-compact-model` in `jsbeeb/` (pushed to the fork, tom-seddon/jsbeeb). The PR's title and body are in
 `prs/master-compact-model.md`.
 
-**Opened as [mattgodbolt/jsbeeb#2015](https://github.com/mattgodbolt/jsbeeb/pull/2015)** (2026-12-06), after two
-rounds of local review. Every push to it goes through jsbeeb's local review loop (`.claude/skills/local-review`),
-seeded from the PR's threads and its "Declined from local review" section. Another agent is testing the Compact
-through jsbeeb-mcp; the user opens a new session for anything that turns up.
+**Merged** as [mattgodbolt/jsbeeb#2015](https://github.com/mattgodbolt/jsbeeb/pull/2015) (squashed to e5690925,
+2026-12-06), just after #2012 (`.ads`, ff350c4e). `jsbeeb/` now follows upstream `main`; the branch
+`claude/master-compact-model` is finished, kept on the fork as the record of its commits. Another agent is testing
+the Compact through jsbeeb-mcp; the user opens a new session for anything that turns up.
 
-The user starts a fresh session for each item. When one is done:
-
-- Commit it on `claude/master-compact-model` (when the user asks), run the full suite, run the local review loop,
-  and push to the fork.
-- Move it from "Open items" to "Done" here, and update the body in `prs/master-compact-model.md`, with what its tests
-  show under Testing; the user updates the PR's description from it.
-- Commit this repo with the new `jsbeeb` pointer, and push it.
-- Merge `main` into the branch when it has moved on; never rebase the branch, which is pushed.
+New Compact work starts from upstream `main` on a new `claude/` branch, as its own PR, through jsbeeb's local review
+loop (`.claude/skills/local-review`). When an item is done, move it to "Done" here, and commit this repo with the new
+`jsbeeb` pointer.
 
 ## References
 
@@ -257,10 +252,18 @@ None: anything from #2015's review or testing comes in as a new item here.
     decision, 2026-12-06): it was typically the better setting at the time, and the B and Master default was always
     wrong; software that cares sets it.
 
-## Other open upstream PRs (checked 2026-12-06)
+## Other upstream PRs, and how they met the Compact's
 
-Each open PR on mattgodbolt/jsbeeb test-merged into `claude/master-compact-model` (e5b34d93). Nothing done about
-them: #2015 stays as it is (the user's decision); this is warning for when one lands and `main` is merged in.
+**Settled (checked 2026-12-07, on `main` at 1e8f2ab4, whose CI passed).** #2015 landed first, and Matt's stack
+(#1999, #2001 and #2003 to #2009) after it, rebased over it, with #2010 and #2011. The three silent risks below came
+through: `machineOptions` (`src/web/machine-options.js`) keeps a model with `hasEeprom` in `EepromStorageFormat`
+(test "keeps a Master's and a Compact's settings apart in the page's storage"); `Machine` applies `fittingsFor`
+(`src/web/machine.js`; the Compact and Atom rows in `test-web-machine.js`); `updateAdcSources` still gives a model
+with no ADC no inputs. #2000 is fixed on `main` but still open (see Matters arising, below). This repo's tools run
+against the new `main` (`pmfs-mouse-check.mjs` gives the figures under Done).
+
+What was written before, kept for the record: each open PR on mattgodbolt/jsbeeb test-merged into
+`claude/master-compact-model` (e5b34d93).
 
 - **No trouble**: #2010 (Atom snapshots drop the key matrix; shares only `docs/snapshot-format.md`), #2011 (unnamed
   disc downloads), #1981 (release-please), #1999 (layer 1 of the options stack: `KeyLayout`, `DisplayMode`,
@@ -291,6 +294,15 @@ them: #2015 stays as it is (the user's decision); this is warning for when one l
     `takesCoProcessor`; #2015 does not say so.
   - Whichever lands second takes the merge. If #2015 goes first, the stack's rebase does it (Matt's); if the stack
     goes first, merging `main` into the branch does.
+
+## Matters arising from the merge (2026-12-07)
+
+- **#1228**, the Compact issue, is still open: #2015 said "Part of #1228". Of its "What's missing" list, items 1 to 7
+  are done, 9 is done from the circuit diagram (no capture yet), and 8 is half done (the drive stays double-stepped
+  for 40-track images, the user's decision; no 3.5" sounds). The variants it lists are not done.
+- **#2000** (an Atom can be given a co-processor) is fixed on `main`, by #2015's `takesCoProcessor` and #2001's
+  `fittingsFor`, with tests (`test-cpu-state.js`, "takes no co-processor"; `test-web-machine.js`, the Atom-Tape row;
+  `parameters.js` greys the box out), but nobody has closed it.
 
 ## Issues to raise once the PR is merged
 

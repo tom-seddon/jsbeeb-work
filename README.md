@@ -55,7 +55,8 @@ git clone --recurse-submodules https://github.com/tom-seddon/jsbeeb-work.git jsb
 cd jsbeeb-work/jsbeeb
 git remote add upstream https://github.com/mattgodbolt/jsbeeb.git
 git remote set-url --push origin git@github.com:tom-seddon/jsbeeb.git
-git checkout claude/master-compact-model
+git checkout main
+git pull --ff-only upstream main
 npm ci
 ```
 

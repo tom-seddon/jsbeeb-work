@@ -297,6 +297,9 @@ What was written before, kept for the record: each open PR on mattgodbolt/jsbeeb
 
 ## Matters arising from the merge (2026-12-07)
 
+**Settled 2026-12-07**: the user commented on both and closed them as completed (the texts are
+`issues/comment-1228-close.md` and `issues/comment-2000-fixed.md`). What was found:
+
 - **#1228**, the Compact issue, is still open: #2015 said "Part of #1228". Of its "What's missing" list, items 1 to 7
   are done, 9 is done from the circuit diagram (no capture yet), and 8 is half done (the drive stays double-stepped
   for 40-track images, the user's decision; no 3.5" sounds). The variants it lists are not done.

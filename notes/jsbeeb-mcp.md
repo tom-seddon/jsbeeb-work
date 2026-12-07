@@ -21,16 +21,29 @@ to BASIC.
 
 ## Plan
 
-Both need jsbeeb first, as the issues say: models are frozen, and the OS, the idle address and the CMOS defaults
-all come from the model.
+The goal is PRs against upstream (the user, 2026-12-07), in no set order. Both issues need jsbeeb first, as they
+say: models are frozen, and the OS, the idle address and the CMOS defaults all come from the model. Five PRs, each
+on its own `claude/` branch from upstream `main`, each through the local review loop (`.claude/skills/local-review`)
+before it is opened, its title and body in `prs/`:
 
-- jsbeeb: `MachineSession` options (`src/machine-session.js`, its constructor's `opts`) for an OS image, an idle
-  address, and CMOS / EEPROM bytes, passed down to `Cpu6502.loadOs` (`src/6502.js`), `runUntilInput`
-  (`src/test-machine.js`, which waits for `model.idleAddress`), and `Cmos` / `Pcd8572` (`src/machine-spec.js`
-  builds them; `Cmos` takes the model's `cmosOverride`). One jsbeeb PR or two is open.
-- jsbeeb-mcp: the `create_machine` parameters, tests in `test-mcp-client.js`, the README. Developed against
-  `jsbeeb/` through the link; its PR needs the jsbeeb release with those options and the `jsbeeb` dependency raised
-  to it.
+- **jsbeeb, OS image and idle address** (#83's jsbeeb part). `MachineSession` options (its constructor's `opts`,
+  `src/machine-session.js`) for an OS image, 16K or the whole 128K / 64K layout, and an idle address, given or
+  found in the image (an error naming the problem when neither works). They reach `Cpu6502.loadOs` (`src/6502.js`)
+  and `runUntilInput` (`src/test-machine.js`, which waits for `model.idleAddress`). A snapshot without its ROMs
+  restored into a machine with another OS is refused or says so.
+- **jsbeeb, CMOS / EEPROM contents** (#84's jsbeeb part). A `MachineSession` option for bytes, numbered as the
+  MOS's `CMOSBytes`, set before the first reset, for the Master's `Cmos` and the Compact's `Pcd8572`
+  (`src/machine-spec.js` builds them; `Cmos` takes the model's `cmosOverride`). An error for an address out of
+  range or a model with none. Independent of the one above.
+- **jsbeeb-mcp, create a machine without waiting for the prompt** (part of #83). `create_machine` calls
+  `session.boot()` after `initialise()`; a parameter skips it. Needs nothing from jsbeeb, so it can go first.
+- **jsbeeb-mcp, `os` and `idle_address`** (closes #83). `create_machine` parameters, `save_state` /
+  `restore_state` and `reset` on such a machine, tests in `test-mcp-client.js`, the README.
+- **jsbeeb-mcp, `cmos`** (closes #84). Likewise.
+
+The last two need a jsbeeb release with the options, and the `jsbeeb` dependency raised to it: until then they are
+built and tested here through the link, and their PRs wait. A release is Matt's (release-please); say in the jsbeeb
+PRs that jsbeeb-mcp is waiting on them.
 
 ## Testing
 
@@ -60,7 +73,9 @@ change shows:
   (checked 2026-12-07 on jsbeeb's Master and Compact, banks 12 and 14). So the boot stops with the PC at &8000,
   BASIC's bank paged in, and the screen ending "BASIC" with no `>`; with the model's address it would run on to the
   `>` and &E7E6 or &E916. A `reset` (BREAK) stops at &8000 again. This needs no typing and no create-without-waiting
-  option; that option gets its own test (the machine is created and the session kept).
+  option; that option gets its own test (the machine is created and the session kept). As built, a boot runs on
+  `PromptSettleCycles` (10,000) past the idle address, so the test checks the boot ends that long after &8000 ran
+  (within an instruction's overshoot), not that the PC is at &8000.
 - CMOS / EEPROM: values that differ from jsbeeb's defaults (`*STATUS` on the Compact; on the Master, BASIC moved
   to another bank with the language byte to match).
 
@@ -78,4 +93,14 @@ here, the issues' "Done when" cases with `file:` URLs into `acorn_mos_disassembl
 
 ## Done
 
-- Nothing yet.
+- Nothing merged yet.
+
+## In progress
+
+- PR 1 (jsbeeb, OS image and idle address): on `claude/os-image` in `jsbeeb/`, from upstream `main` at 5aee0068,
+  committed as 029a0fea, not pushed. Full suite passed on agentbox. `MachineSession` takes
+  `os` (any ROM reference; the CPU's `loadOs` now loads the OS through the ROM resolver, so `file:` and `github:`
+  work) and `idleAddress`; `findIdleAddress` is in `src/models.js`; `TestMachine` keeps its own idle and vsync
+  addresses (vsync unknown for a given OS); the Atom refuses `os`. Snapshots still leave the OS out (documented);
+  refusing a restore into another OS is left to jsbeeb-mcp's PR, through its fittings check. Next: the local review
+  loop, then `prs/os-image.md`.

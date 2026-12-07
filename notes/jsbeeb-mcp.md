@@ -92,7 +92,7 @@ here, the issues' "Done when" cases with `file:` URLs into `acorn_mos_disassembl
   it stays refused, and the tests expect the refusal. Perhaps only a jsbeeb issue for later.
 - `TestMachine.runUntilVblank()` refuses when given an OS, as it always has on the Masters, because it waits at an
   address in the model's MOS. Waiting on the hardware vsync (the `vsync` breakpoint kind) would work for any OS.
-  Drafted as an issue in `issues/rununtilvblank-hardware-vsync.md`, for the user to raise (2026-12-07).
+  Raised by the user as [mattgodbolt/jsbeeb#2079](https://github.com/mattgodbolt/jsbeeb/issues/2079) (2026-12-07).
 
 ## Done
 
@@ -100,16 +100,15 @@ here, the issues' "Done when" cases with `file:` URLs into `acorn_mos_disassembl
 
 ## In progress
 
-- PR 1 (jsbeeb, OS image and idle address): on `claude/os-image` in `jsbeeb/`, from upstream `main` at 5aee0068,
-  three commits (029a0fea, 11d02b90, 37f41cd3), pushed to the fork; the user approved the PR text (2026-12-07).
-  Local review done: round 2 had nothing blocking; one
-  finding declined (a type check on `os`), recorded in the PR text, `prs/os-image.md`. Full suite passed on
-  agentbox after the last change. `MachineSession` takes `os` (any ROM reference; the CPU's `loadOs` now loads the
-  OS through the ROM resolver, and refuses an image with more ROMs than the model has sockets) and `idleAddress`;
-  `findIdleAddress` is in `src/models.js`; `TestMachine` keeps its own idle and vsync addresses (vsync unknown for
-  a given OS); the Atom refuses `os`. Snapshots and save files still leave the OS out (documented); refusing a
-  restore into another OS is left to jsbeeb-mcp's PR, through its fittings check. Known limit, in the PR text:
-  with a 16K OS, a fitting's ROM (ANFS with Econet) takes bank 15 before `bankRoms`, unless the fitting's ROM is
-  named for another bank. The user is opening the PR from the compare link (title prefilled, body pasted from
-  `prs/os-image.md`, as the whole text makes the link too long). Next: note its number here, then PR 2, 3 or the
-  runUntilVblank issue.
+- PR 1 (jsbeeb, OS image and idle address),
+  [mattgodbolt/jsbeeb#2080](https://github.com/mattgodbolt/jsbeeb/pull/2080): on `claude/os-image` in `jsbeeb/`, from
+  upstream `main` at 5aee0068, three commits (029a0fea, 11d02b90, 37f41cd3), pushed to the fork; the user approved the
+  PR text (2026-12-07). Local review done: round 2 had nothing blocking; one finding declined (a type check on `os`),
+  recorded in the PR text, `prs/os-image.md`. Full suite passed on agentbox after the last change. `MachineSession`
+  takes `os` (any ROM reference; the CPU's `loadOs` now loads the OS through the ROM resolver, and refuses an image
+  with more ROMs than the model has sockets) and `idleAddress`; `findIdleAddress` is in `src/models.js`; `TestMachine`
+  keeps its own idle and vsync addresses (vsync unknown for a given OS); the Atom refuses `os`. Snapshots and save
+  files still leave the OS out (documented); refusing a restore into another OS is left to jsbeeb-mcp's PR, through
+  its fittings check. Known limit, in the PR text: with a 16K OS, a fitting's ROM (ANFS with Econet) takes bank 15
+  before `bankRoms`, unless the fitting's ROM is named for another bank. Opened by the user as #2080, awaiting review.
+  Next: PR 2 or 3.

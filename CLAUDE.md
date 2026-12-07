@@ -12,7 +12,9 @@ This repo holds tools for jsbeeb work, with the fork tom-seddon/jsbeeb as the su
   comments on mattgodbolt/jsbeeb: give them a prefilled compare link
   (`https://github.com/mattgodbolt/jsbeeb/compare/main...tom-seddon:jsbeeb:<branch>?quick_pull=1&title=...&body=...`)
   and draft any comments for them to post. End each drafted comment, on its own line after a blank line, with
-  `🤖 Generated with [Claude Code](https://claude.com/claude-code)`.
+  `🤖 Generated with [Claude Code](https://claude.com/claude-code)`. Leave out the "Claude here, writing on behalf
+  of ..." first line that `jsbeeb/CLAUDE.md` asks for: that rule is for Matt's account, and from the user's the
+  signature line and the posting account make it clear (the user's decision, 2026-12-07).
 - Commit in `jsbeeb/` only when the user asks. When a jsbeeb commit is wanted here too, commit the new submodule
   pointer in this repo as well.
 - `acorn_mos_disassembly/` is a submodule for reference (the MOS's source): read it, but make no changes or commits

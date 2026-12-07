@@ -306,6 +306,14 @@ What was written before, kept for the record: each open PR on mattgodbolt/jsbeeb
 
 ## Issues to raise once the PR is merged
 
+**Drafted 2026-12-07**, for the user to post (the user's choices: all five, the two hardware questions as separate
+issues, and #1228 commented on and closed). In `issues/`: `compact-variants.md`, `35-drive-sounds.md`,
+`pmfs-mouse-test.md` (centred on the test; the AMX option only a line), `35-drive-index-no-disc.md`,
+`compact-sound-measurement.md`; and the comments `comment-2000-fixed.md` and `comment-1228-close.md` (its
+placeholders take the new issues' numbers). Not raised, by recommendation: the auto-boot hold with `cpuMultiplier`
+below about 0.77 (under Done, local review), a URL-only setting where the Master already has it below 0.69. Record
+the numbers here once posted.
+
 Topics not to forget once the Compact PR has landed (the user's decision, 2026-12-06): each wants raising on
 mattgodbolt/jsbeeb, though how they split into issues is left until then. The details are where each points.
 

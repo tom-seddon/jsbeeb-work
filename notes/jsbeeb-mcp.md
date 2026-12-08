@@ -125,7 +125,7 @@ All merged on 2026-12-08:
 
 PR 2 (CMOS) was done by Matt (jsbeeb#2049, jsbeeb-mcp#86). The PR texts are in `prs/`. The branches are deleted
 from both forks and here, and both forks' `main` fast-forwarded to upstream's, so this repo's submodule pointers
-(jsbeeb 025d23ae, jsbeeb-mcp 6520a0f) are reachable from them. `jsbeeb-mcp/node_modules/jsbeeb` is npm's 2.31.0,
+(jsbeeb 025d23ae, jsbeeb-mcp c4dc76c) are reachable from them. `jsbeeb-mcp/node_modules/jsbeeb` is npm's 2.31.0,
 not the link to `../jsbeeb`; README's "jsbeeb-mcp" says how to put the link back.
 
 ## Left

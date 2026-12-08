@@ -1,6 +1,7 @@
 # jsbeeb-mcp: status and open items
 
-The two jsbeeb-mcp issues from the Master Compact work, both opened 2026-12-06 and both open:
+The two jsbeeb-mcp issues from the Master Compact work, both opened 2026-12-06. #83 is done (closed by #91); #84 is
+still open, with its "done when" met (see Left):
 
 - [mattgodbolt/jsbeeb-mcp#83](https://github.com/mattgodbolt/jsbeeb-mcp/issues/83): `create_machine` to boot another
   OS image (an `os` `RomRef`), with the idle address given or found in the image (2 bytes into the only
@@ -110,105 +111,30 @@ here, the issues' "Done when" cases with `file:` URLs into `acorn_mos_disassembl
 
 ## Done
 
-- Nothing merged yet.
+All merged on 2026-12-08:
+- [mattgodbolt/jsbeeb#2084](https://github.com/mattgodbolt/jsbeeb/pull/2084): `MachineSession`'s `os` and
+  `idleAddress` (PR 1; squashed as a47a8b18).
+- [mattgodbolt/jsbeeb#2085](https://github.com/mattgodbolt/jsbeeb/pull/2085): `bankRoms` placed before the fittings'
+  ROMs, closing mattgodbolt/jsbeeb#2081 (PR 5; squashed as 025d23ae).
+- jsbeeb 2.31.0 released with both (and #2058, #2073), on npm.
+- [mattgodbolt/jsbeeb-mcp#90](https://github.com/mattgodbolt/jsbeeb-mcp/pull/90): `create_machine`'s
+  `wait_for_prompt` (PR 3; merge commit ea4950c).
+- [mattgodbolt/jsbeeb-mcp#91](https://github.com/mattgodbolt/jsbeeb-mcp/pull/91): `os` and `idle_address`, on
+  jsbeeb ^2.31.0, closing #83 (PR 4; merge commit c4dc76c). 297 checks; #83's cases pass by hand with
+  `tools/jsbeeb-mcp-issue83.mjs`. jsbeeb-mcp's release PR 4.10.0 (#92) is open, for Matt.
 
-## In progress
+PR 2 (CMOS) was done by Matt (jsbeeb#2049, jsbeeb-mcp#86). The PR texts are in `prs/`. The branches are deleted
+from both forks and here, and both forks' `main` fast-forwarded to upstream's, so this repo's submodule pointers
+(jsbeeb 025d23ae, jsbeeb-mcp 6520a0f) are reachable from them. `jsbeeb-mcp/node_modules/jsbeeb` is npm's 2.31.0,
+not the link to `../jsbeeb`; README's "jsbeeb-mcp" says how to put the link back.
 
-All three remaining PRs are built, through the local review loop, and pushed to the forks (2026-12-08), with
-upstream `main` unchanged since they were brought up to date (jsbeeb 9389a9a4, jsbeeb-mcp aa3d324). The user opened all
-three on 2026-12-08: PR 1 as [mattgodbolt/jsbeeb#2084](https://github.com/mattgodbolt/jsbeeb/pull/2084), PR 3 as
-[mattgodbolt/jsbeeb-mcp#90](https://github.com/mattgodbolt/jsbeeb-mcp/pull/90), and PR 4, whose text names the other
-two, as [mattgodbolt/jsbeeb-mcp#91](https://github.com/mattgodbolt/jsbeeb-mcp/pull/91). PR 4's diff against upstream
-`main` shows PR 3's commits too, as it is stacked on PR 3's branch. Next: the review comments, and #2081 while this
-work is in hand.
+## Left
 
-For the user's testing in another session, from the forks alone: `claude/os-testing` on tom-seddon/jsbeeb (at PR 1's
-8551ebb2, then PR 5 merged in, 0b37e467) and on tom-seddon/jsbeeb-mcp (at PR 4's abffa46, which holds PR 3 too), pushed 2026-12-08. The testing
-session may commit there; the PR branches stay as reviewed. Delete the two once the PRs are in.
-
-- PR 1 (jsbeeb, OS image and idle address): `claude/os-image` in `jsbeeb/`, 029a0fea, 11d02b90, 37f41cd3 and a
-  merge of upstream `main` (8551ebb2), which brought #2049's `cmos` (conflicts kept both sides). Pushed to the fork
-  before the merge, as the closed [mattgodbolt/jsbeeb#2080](https://github.com/mattgodbolt/jsbeeb/pull/2080); open a
-  new PR rather than reopening it. Review: rounds 1 and 2 before #2080, round 3 after the merge (0 blocking, 0
-  should fix, 3 notes: two went into the body, the CMOS default layout and `docs/embedding.md`'s roadmap item; the
-  third, `idleAddress` read before `initialise()` blaming the OS, left as is). The body also gained the #2079 link,
-  the VDFS bank-15 limit, and ANFS named for bank 8 rather than 14 in its example (MOS 3.20 pages bank 14 itself).
-  Full suite passed on agentbox on the merge. PR text `prs/os-image.md`. Opened as mattgodbolt/jsbeeb#2084.
-- PR 3 (jsbeeb-mcp, create without waiting): `claude/create-without-prompt` in `jsbeeb-mcp/`, from upstream `main`
-  aa3d324: 5486a8f, 580f8f0 (rewords only a timeout), 818e7b6 (round 1's findings: `boot_timeout_secs` positive, the
-  stale README "Boot text" limitation dropped, descriptions say no `boot_output`). Round 1: 0 blocking, 4 should
-  fix, all taken. 277 checks pass, also against the published jsbeeb 2.30.0. PR text
-  `prs/create-without-prompt.md`. Opened as mattgodbolt/jsbeeb-mcp#90.
-- PR 4 (jsbeeb-mcp, `os` and `idle_address`, closes #83): `claude/os-and-idle-address`, rebased onto PR 3's 818e7b6:
-  576d632, 2e8f69f (round 1), abffa46 (round 2). Round 1: 1 blocking (a body claim untested), 10 should fix, one
-  declined (the README table row; reason in the body). Round 2: 0 blocking, 5 should fix, all taken (the banks the
-  MOS pages by number, `utilsROM` 15 and `extROM` 14 for 3.20 / 9 for 3.50; ATS and VDFS taking bank 15 like ANFS;
-  `romTitle` reused; two README sentences). 297 checks pass. #83's cases pass by hand with `orig/` through
-  `tools/jsbeeb-mcp-issue83.mjs`. Its `jsbeeb` dependency goes up to the release with PR 1 before it is merged.
-  PR text `prs/os-and-idle-address.md`. Opened as mattgodbolt/jsbeeb-mcp#91.
-- PR 5 (jsbeeb, #2081: `bankRoms` before the fittings): `claude/bank-roms-before-fittings` in `jsbeeb/`, from
-  upstream `main` 9389a9a4: 7d2e7c3b and b0ae14f2 (round 1's test table), pushed to the fork. `loadOs` places
-  `bankRoms` after the model's ROMs, then the fittings' ROMs and the extra ROMs around them; a fitting with no bank
-  left fails naming its ROM. Full suite passed on agentbox at 7d2e7c3b. Review: round 1, 0 blocking, 4 should fix,
-  all taken (the MasterANFS model, whose CMOS boots bank 8, now boots a ROM named for bank 8, said in the body; the
-  jsbeeb-mcp follow-up; the old errors in the body and a second test row; a by-hand check in the page, left to the
-  user's testing session); round 2, 0 blocking, 3 should fix, all in the body (`hasEconet` is the page's parameter;
-  MasterANFS only with Econet; #91's two tests). PR text `prs/bank-roms-before-fittings.md`, with the page check done by hand
-  (2026-12-08). Opened as [mattgodbolt/jsbeeb#2085](https://github.com/mattgodbolt/jsbeeb/pull/2085) (2026-12-08). Merged into the jsbeeb fork's `claude/os-testing` with PR 1 (0b37e467; the one
-  conflict, adjacent JSDoc lines in `src/machine-session.js`, kept both), where a 16K MOS 3.50 with its utilities ROM
-  in bank 15 and a VDFS folder boots, VDFS in bank 14. Once jsbeeb has PR 1 and PR 5, PR 4 (#91) changes: its `os`
-  description and README say a 16K Master OS cannot have VDFS, and its Econet and VDFS refusal checks fail against
-  the testing branch's jsbeeb. jsbeeb-mcp main's README and `bank_roms` description ("its own ROMs or fittings
-  fill") change too.
-
-When raising PR 4's (#91's) `jsbeeb` dependency to a release with PR 1 (#2084), see whether that release also has
-PR 5, #2085 (its CHANGELOG has a `fix:` entry for #2081 or #2085). If it does, in the same push to #91:
-- In `test-mcp-client.js`, the checks "with Econet, ANFS takes bank 15 from a 16K OS's utilities ROM" and "and VDFS
-  takes bank 15 too, with no way to name it elsewhere" become checks that each machine is made, with "XERMINAL"
-  still in bank 15 and ANFS or VDFS in a lower bank. The comment above them changes to match.
-- The `os` description in `server.js` and the README's "Another OS" drop the fittings taking bank 15 and "a 16K
-  Master OS cannot have VDFS".
-- The `bank_roms` description and the README's `bank_roms` text ("its own ROMs or fittings fill") say only the
-  model's own ROMs, and the fittings' ROMs go around the named banks.
-- The PR body drops mattgodbolt/jsbeeb#2081 as a limit.
-If it does not, #91 stands as it is, and all of that is a jsbeeb-mcp follow-up for when the dependency reaches a
-release with PR 5. Either way, jsbeeb-mcp's checks against that release say which applies: the two checks above
-fail with PR 5 in it.
-
-State on 2026-12-08, later: #2084 (PR 1) is merged upstream, squashed as a47a8b18, its tree identical to
-`claude/os-image`'s 8551ebb2 (no review comments). It is in the open release PR 2.31.0 (mattgodbolt/jsbeeb#2060).
-#2085 conflicted with it (the expected `MachineSession` JSDoc lines); upstream `main` is merged into its branch
-(1800b448, the tree identical to `claude/os-testing`'s; full suite passed on agentbox), with 8d6103f0 (round 3: the
-`bankRoms` JSDoc names the OS image's banks as refused too). Review rounds 3 and 4: 0 blocking after the merge was
-committed; the body gained the MOS 3.50 by-hand case, the past tense for the old behaviour, and "the OS image or the
-model's other ROMs"; a note left (the JSDoc does not list a fitting left with no bank among initialise()'s throws).
-Pushed 2026-12-08. The PR's description on GitHub needs the user to paste `prs/bank-roms-before-fittings.md` (the
-`gh` token cannot edit it). `claude/os-image` on the fork can go now #2084 is in. #91's CI fails as expected against jsbeeb 2.30.0 (no `os`). The user's plan:
-#2085 merges next, then a check locally, then a jsbeeb release, then the jsbeeb-mcp PRs (#91's dependency goes up,
-with the PR 5 changes listed above, as that release will have #2085).
-
-2026-12-08, later still: #2085 (PR 5) is merged upstream as 025d23ae, its tree identical to our 8d6103f0, with no
-review comments; #2081 is closed. Release PR 2.31.0 (mattgodbolt/jsbeeb#2060) lists #2084 and #2085 together, so
-when #91's dependency goes up to 2.31.0 it takes the PR 5 changes listed above in the same push. Checked locally on
-upstream `main` 025d23ae: jsbeeb's full suite passed on agentbox; jsbeeb-mcp's `claude/os-and-idle-address` against
-it gives 295 passed, 2 failed (only the two order checks above); `tools/jsbeeb-mcp-issue83.mjs` gives 11 PASS.
-Next: the 2.31.0 release (Matt merges #2060), then #91. Branch clean-up once everything is done (the user,
-2026-12-08): `claude/os-image`, `claude/bank-roms-before-fittings` and both `claude/os-testing`.
-
-jsbeeb 2.31.0 released 2026-12-08 (mattgodbolt/jsbeeb#2060 merged as ea096134; GitHub release v2.31.0 with its
-packages; on npm as `latest`). It holds #2058, #2084, #2085 and #2073. Next: #91's `jsbeeb` dependency to 2.31.0,
-with the PR 5 changes above, through the review loop before the push.
-
-#91 updated for 2.31.0 (2026-12-08): bca9819 (`jsbeeb` ^2.31.0; the order checks now pin ANFS and VDFS in bank 8
-around a 16K Master OS's bank ROMs; the `os` and `bank_roms` descriptions and README say where a fitting's ROM
-goes) and 6520a0f (round 3's fixes: rewrapped text, and naming a fitting's file in `bank_roms` documented again with
-a check). 297 checks pass against the published 2.31.0; #83's cases 11 PASS. Review round 3: 0 blocking, 3 should
-fix taken, one note taken (the named-file case), three left (`teletext_adaptor`'s description still suggests adding
-ATS by hand, from #79, out of scope; the failing-fitting clause pinned by jsbeeb's own test; the `chore:` commit,
-which a squash merge drops). Pushed; the PR's description needs the user to paste `prs/os-and-idle-address.md`.
-`jsbeeb-mcp/node_modules/jsbeeb` is npm's 2.31.0 now, not the link to `../jsbeeb`.
-
-#90 (PR 3) merged 2026-12-08 as a merge commit, ea4950c, its tree identical to 818e7b6. #91 needs no update for it:
-its base now holds #90's commits, so its diff is its own, and GitHub shows it mergeable and clean. Its description
-matches `prs/os-and-idle-address.md`; CI passes (297) against jsbeeb 2.31.0. Waiting on the maintainer.
-
+- **#84** is still open. jsbeeb-mcp#86 gave `create_machine` its `cmos` (its tests read a byte back through OSBYTE
+  161 and refuse one on a B), and #91's by-hand cases boot MOS 5.11 on the Compact straight to BASIC given &B2 in
+  the last EEPROM byte, its last "done when". The first two ("done when": `*STATUS` on the Compact reflecting a
+  setting; a Master booting BASIC from another bank by its language byte) have not been tried by hand here. Check
+  those, then the user can close it with a comment.
+- **mattgodbolt/jsbeeb#2079**, `TestMachine.runUntilVblank()` refusing with a given OS: an open issue, nobody's yet.
+- **`teletext_adaptor`'s description** in jsbeeb-mcp (from #79) says to add ATS through `extra_roms`, though jsbeeb
+  fits it itself; seen in #91's review, out of its scope. A small jsbeeb-mcp fix if wanted.

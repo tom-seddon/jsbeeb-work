@@ -123,10 +123,20 @@ here, the issues' "Done when" cases with `file:` URLs into `acorn_mos_disassembl
   with #2049's `cmos` and #2058) merged into the branch, conflicts resolved by keeping both sides; the full suite
   passed on agentbox.
 - PR 3 (jsbeeb-mcp, create a machine without waiting for the prompt): 5486a8f on `claude/create-without-prompt` in
-  `jsbeeb-mcp/`, from upstream `main` at aa3d324 (4.9.0; the fork's `main` is still 4.8.1), not pushed. After
-  `npm ci` there, jsbeeb was relinked to `../jsbeeb` (at `claude/os-image`, which has upstream's 2.30.0 merged in, as
-  4.9.0 needs). `create_machine` takes `wait_for_prompt` (default true); with false it returns at power-on with no
+  `jsbeeb-mcp/`, from upstream `main` at aa3d324 (4.9.0; the fork's `main` is still 4.8.1), not pushed. After `npm ci`
+  there, jsbeeb was relinked to `../jsbeeb` (at `claude/os-image`, which has upstream's 2.30.0 merged in, as 4.9.0
+  needs). `create_machine` takes `wait_for_prompt` (default true); with false it returns at power-on with no
   `boot_output`; a failed wait says so and points at it. README paragraph after the tool table (a longer table row
-  re-pads every row). `npm test`: 277 passed; waiting regardless fails two of the five new checks and stops the run
-  at a third. PR text in `prs/create-without-prompt.md`. Next: the review loop just
-  before opening, with the rest.
+  re-pads every row). `npm test`: 277 passed; waiting regardless fails two of the five new checks and stops the run at
+  a third. PR text in `prs/create-without-prompt.md`. Then 580f8f0: a failed wait is reworded only for a timeout
+  (jsbeeb's `AssertionError`, as `run_until_address` tells it), so PR 4's idle-address error passes through. Next: the
+  review loop just before opening, with the rest.
+- PR 4 (jsbeeb-mcp, `os` and `idle_address`, closes #83): 9e5bc62 on `claude/os-and-idle-address` in `jsbeeb-mcp/`,
+  from PR 3's branch, not pushed. `create_machine` takes `os` and `idle_address`, passed to `MachineSession`; it fails
+  at once, naming `idle_address`, when waiting for a prompt with no idle address to find; it reports `idle_address`
+  when known. `os` is one of the fittings, so `restore_state` refuses a state from a machine given another. README
+  section "Another OS". `npm test`: 291 passed (14 new). #83's "done when" cases all pass by hand with
+  `acorn_mos_disassembly/orig/` (3.50 on the Master; 5.00 on the Compact; 5.11 stopping without waiting, and booting
+  straight to BASIC with &B2 in EEPROM byte 127), through `tools/jsbeeb-mcp-issue83.mjs` (an MCP client; run it again
+  before opening). PR text in `prs/os-and-idle-address.md`, with `#PR3` and `mattgodbolt/jsbeeb#PR1` to fill in when
+  they are opened. Its `jsbeeb` dependency goes up to the release with PR 1 before it is merged.

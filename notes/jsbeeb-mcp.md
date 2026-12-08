@@ -175,3 +175,15 @@ If it does not, #91 stands as it is, and all of that is a jsbeeb-mcp follow-up f
 release with PR 5. Either way, jsbeeb-mcp's checks against that release say which applies: the two checks above
 fail with PR 5 in it.
 
+State on 2026-12-08, later: #2084 (PR 1) is merged upstream, squashed as a47a8b18, its tree identical to
+`claude/os-image`'s 8551ebb2 (no review comments). It is in the open release PR 2.31.0 (mattgodbolt/jsbeeb#2060).
+#2085 conflicted with it (the expected `MachineSession` JSDoc lines); upstream `main` is merged into its branch
+(1800b448, the tree identical to `claude/os-testing`'s; full suite passed on agentbox), with 8d6103f0 (round 3: the
+`bankRoms` JSDoc names the OS image's banks as refused too). Review rounds 3 and 4: 0 blocking after the merge was
+committed; the body gained the MOS 3.50 by-hand case, the past tense for the old behaviour, and "the OS image or the
+model's other ROMs"; a note left (the JSDoc does not list a fitting left with no bank among initialise()'s throws).
+Pushed 2026-12-08. The PR's description on GitHub needs the user to paste `prs/bank-roms-before-fittings.md` (the
+`gh` token cannot edit it). `claude/os-image` on the fork can go now #2084 is in. #91's CI fails as expected against jsbeeb 2.30.0 (no `os`). The user's plan:
+#2085 merges next, then a check locally, then a jsbeeb release, then the jsbeeb-mcp PRs (#91's dependency goes up,
+with the PR 5 changes listed above, as that release will have #2085).
+

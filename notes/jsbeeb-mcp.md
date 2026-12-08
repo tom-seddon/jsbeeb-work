@@ -208,3 +208,7 @@ ATS by hand, from #79, out of scope; the failing-fitting clause pinned by jsbeeb
 which a squash merge drops). Pushed; the PR's description needs the user to paste `prs/os-and-idle-address.md`.
 `jsbeeb-mcp/node_modules/jsbeeb` is npm's 2.31.0 now, not the link to `../jsbeeb`.
 
+#90 (PR 3) merged 2026-12-08 as a merge commit, ea4950c, its tree identical to 818e7b6. #91 needs no update for it:
+its base now holds #90's commits, so its diff is its own, and GitHub shows it mergeable and clean. Its description
+matches `prs/os-and-idle-address.md`; CI passes (297) against jsbeeb 2.31.0. Waiting on the maintainer.
+

@@ -121,7 +121,7 @@ All merged on 2026-12-08:
   `wait_for_prompt` (PR 3; merge commit ea4950c).
 - [mattgodbolt/jsbeeb-mcp#91](https://github.com/mattgodbolt/jsbeeb-mcp/pull/91): `os` and `idle_address`, on
   jsbeeb ^2.31.0, closing #83 (PR 4; merge commit c4dc76c). 297 checks; #83's cases pass by hand with
-  `tools/jsbeeb-mcp-issue83.mjs`. jsbeeb-mcp's release PR 4.10.0 (#92) is open, for Matt.
+  `tools/jsbeeb-mcp-issue83.mjs`. jsbeeb-mcp 4.10.0 released with #90 and #91 (#92 merged; GitHub release v4.10.0, on npm).
 
 PR 2 (CMOS) was done by Matt (jsbeeb#2049, jsbeeb-mcp#86). The PR texts are in `prs/`. The branches are deleted
 from both forks and here, and both forks' `main` fast-forwarded to upstream's, so this repo's submodule pointers

@@ -199,3 +199,12 @@ jsbeeb 2.31.0 released 2026-12-08 (mattgodbolt/jsbeeb#2060 merged as ea096134; G
 packages; on npm as `latest`). It holds #2058, #2084, #2085 and #2073. Next: #91's `jsbeeb` dependency to 2.31.0,
 with the PR 5 changes above, through the review loop before the push.
 
+#91 updated for 2.31.0 (2026-12-08): bca9819 (`jsbeeb` ^2.31.0; the order checks now pin ANFS and VDFS in bank 8
+around a 16K Master OS's bank ROMs; the `os` and `bank_roms` descriptions and README say where a fitting's ROM
+goes) and 6520a0f (round 3's fixes: rewrapped text, and naming a fitting's file in `bank_roms` documented again with
+a check). 297 checks pass against the published 2.31.0; #83's cases 11 PASS. Review round 3: 0 blocking, 3 should
+fix taken, one note taken (the named-file case), three left (`teletext_adaptor`'s description still suggests adding
+ATS by hand, from #79, out of scope; the failing-fitting clause pinned by jsbeeb's own test; the `chore:` commit,
+which a squash merge drops). Pushed; the PR's description needs the user to paste `prs/os-and-idle-address.md`.
+`jsbeeb-mcp/node_modules/jsbeeb` is npm's 2.31.0 now, not the link to `../jsbeeb`.
+

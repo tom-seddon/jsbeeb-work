@@ -101,6 +101,10 @@ here, the issues' "Done when" cases with `file:` URLs into `acorn_mos_disassembl
 - `TestMachine.runUntilVblank()` refuses when given an OS, as it always has on the Masters, because it waits at an
   address in the model's MOS. Waiting on the hardware vsync (the `vsync` breakpoint kind) would work for any OS.
   Raised by the user as [mattgodbolt/jsbeeb#2079](https://github.com/mattgodbolt/jsbeeb/issues/2079) (2026-12-07).
+- With a 16K Master OS, fittings' ROMs take the highest free bank, 15, before `bankRoms` are placed. ANFS and ATS
+  can be named for another bank, but VDFS's ROM cannot, so a 16K Master OS cannot have a VDFS folder (PR 4's test
+  pins the refusal). Placing `bankRoms` first would fix it, and changes the page's `rom.N=` order too: perhaps a
+  jsbeeb issue once PR 1 is in.
 
 ## Done
 
@@ -108,35 +112,29 @@ here, the issues' "Done when" cases with `file:` URLs into `acorn_mos_disassembl
 
 ## In progress
 
-- PR 1 (jsbeeb, OS image and idle address): on `claude/os-image` in `jsbeeb/`, from upstream `main` at 5aee0068, three
-  commits (029a0fea, 11d02b90, 37f41cd3), pushed to the fork; the user approved the PR text (2026-12-07). Local review
-  done: round 2 had nothing blocking; one finding declined (a type check on `os`), recorded in the PR text,
-  `prs/os-image.md`. Full suite passed on agentbox after the last change. `MachineSession` takes `os` (any ROM
-  reference; the CPU's `loadOs` now loads the OS through the ROM resolver, and refuses an image with more ROMs than
-  the model has sockets) and `idleAddress`; `findIdleAddress` is in `src/models.js`; `TestMachine` keeps its own idle
-  and vsync addresses (vsync unknown for a given OS); the Atom refuses `os`. Snapshots and save files still leave the
-  OS out (documented); refusing a restore into another OS is left to jsbeeb-mcp's PR, through its fittings check.
-  Known limit, in the PR text: with a 16K OS, a fitting's ROM (ANFS with Econet) takes bank 15 before `bankRoms`,
-  unless the fitting's ROM is named for another bank. Opened as
-  [mattgodbolt/jsbeeb#2080](https://github.com/mattgodbolt/jsbeeb/pull/2080), which then conflicted with upstream's
-  #2049 and #2058, and the user closed it (2026-12-07) to open all the PRs together later. Upstream `main` (9389a9a4,
-  with #2049's `cmos` and #2058) merged into the branch, conflicts resolved by keeping both sides; the full suite
-  passed on agentbox.
-- PR 3 (jsbeeb-mcp, create a machine without waiting for the prompt): 5486a8f on `claude/create-without-prompt` in
-  `jsbeeb-mcp/`, from upstream `main` at aa3d324 (4.9.0; the fork's `main` is still 4.8.1), not pushed. After `npm ci`
-  there, jsbeeb was relinked to `../jsbeeb` (at `claude/os-image`, which has upstream's 2.30.0 merged in, as 4.9.0
-  needs). `create_machine` takes `wait_for_prompt` (default true); with false it returns at power-on with no
-  `boot_output`; a failed wait says so and points at it. README paragraph after the tool table (a longer table row
-  re-pads every row). `npm test`: 277 passed; waiting regardless fails two of the five new checks and stops the run at
-  a third. PR text in `prs/create-without-prompt.md`. Then 580f8f0: a failed wait is reworded only for a timeout
-  (jsbeeb's `AssertionError`, as `run_until_address` tells it), so PR 4's idle-address error passes through. Next: the
-  review loop just before opening, with the rest.
-- PR 4 (jsbeeb-mcp, `os` and `idle_address`, closes #83): 9e5bc62 on `claude/os-and-idle-address` in `jsbeeb-mcp/`,
-  from PR 3's branch, not pushed. `create_machine` takes `os` and `idle_address`, passed to `MachineSession`; it fails
-  at once, naming `idle_address`, when waiting for a prompt with no idle address to find; it reports `idle_address`
-  when known. `os` is one of the fittings, so `restore_state` refuses a state from a machine given another. README
-  section "Another OS". `npm test`: 291 passed (14 new). #83's "done when" cases all pass by hand with
-  `acorn_mos_disassembly/orig/` (3.50 on the Master; 5.00 on the Compact; 5.11 stopping without waiting, and booting
-  straight to BASIC with &B2 in EEPROM byte 127), through `tools/jsbeeb-mcp-issue83.mjs` (an MCP client; run it again
-  before opening). PR text in `prs/os-and-idle-address.md`, with `#PR3` and `mattgodbolt/jsbeeb#PR1` to fill in when
-  they are opened. Its `jsbeeb` dependency goes up to the release with PR 1 before it is merged.
+All three remaining PRs are built and through the local review loop (2026-12-08), on branches not yet pushed, with
+upstream `main` unchanged since they were brought up to date (jsbeeb 9389a9a4, jsbeeb-mcp aa3d324). Next: push and
+give the user the compare links, PR 1 first, then PR 3, then PR 4 with the `#PR3` and `mattgodbolt/jsbeeb#PR1`
+placeholders in `prs/os-and-idle-address.md` filled in. Before that, fetch upstream again: if either has moved,
+bring the branches up to date, rerun the suites and `node tools/jsbeeb-mcp-issue83.mjs` (11 PASS), and review again.
+
+- PR 1 (jsbeeb, OS image and idle address): `claude/os-image` in `jsbeeb/`, 029a0fea, 11d02b90, 37f41cd3 and a
+  merge of upstream `main` (8551ebb2), which brought #2049's `cmos` (conflicts kept both sides). Pushed to the fork
+  before the merge, as the closed [mattgodbolt/jsbeeb#2080](https://github.com/mattgodbolt/jsbeeb/pull/2080); open a
+  new PR rather than reopening it. Review: rounds 1 and 2 before #2080, round 3 after the merge (0 blocking, 0
+  should fix, 3 notes: two went into the body, the CMOS default layout and `docs/embedding.md`'s roadmap item; the
+  third, `idleAddress` read before `initialise()` blaming the OS, left as is). The body also gained the #2079 link,
+  the VDFS bank-15 limit, and ANFS named for bank 8 rather than 14 in its example (MOS 3.20 pages bank 14 itself).
+  Full suite passed on agentbox on the merge. PR text `prs/os-image.md`.
+- PR 3 (jsbeeb-mcp, create without waiting): `claude/create-without-prompt` in `jsbeeb-mcp/`, from upstream `main`
+  aa3d324: 5486a8f, 580f8f0 (rewords only a timeout), 818e7b6 (round 1's findings: `boot_timeout_secs` positive, the
+  stale README "Boot text" limitation dropped, descriptions say no `boot_output`). Round 1: 0 blocking, 4 should
+  fix, all taken. 277 checks pass, also against the published jsbeeb 2.30.0. PR text
+  `prs/create-without-prompt.md`.
+- PR 4 (jsbeeb-mcp, `os` and `idle_address`, closes #83): `claude/os-and-idle-address`, rebased onto PR 3's 818e7b6:
+  576d632, 2e8f69f (round 1), abffa46 (round 2). Round 1: 1 blocking (a body claim untested), 10 should fix, one
+  declined (the README table row; reason in the body). Round 2: 0 blocking, 5 should fix, all taken (the banks the
+  MOS pages by number, `utilsROM` 15 and `extROM` 14 for 3.20 / 9 for 3.50; ATS and VDFS taking bank 15 like ANFS;
+  `romTitle` reused; two README sentences). 297 checks pass. #83's cases pass by hand with `orig/` through
+  `tools/jsbeeb-mcp-issue83.mjs`. Its `jsbeeb` dependency goes up to the release with PR 1 before it is merged.
+  PR text `prs/os-and-idle-address.md`.

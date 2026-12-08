@@ -187,3 +187,11 @@ Pushed 2026-12-08. The PR's description on GitHub needs the user to paste `prs/b
 #2085 merges next, then a check locally, then a jsbeeb release, then the jsbeeb-mcp PRs (#91's dependency goes up,
 with the PR 5 changes listed above, as that release will have #2085).
 
+2026-12-08, later still: #2085 (PR 5) is merged upstream as 025d23ae, its tree identical to our 8d6103f0, with no
+review comments; #2081 is closed. Release PR 2.31.0 (mattgodbolt/jsbeeb#2060) lists #2084 and #2085 together, so
+when #91's dependency goes up to 2.31.0 it takes the PR 5 changes listed above in the same push. Checked locally on
+upstream `main` 025d23ae: jsbeeb's full suite passed on agentbox; jsbeeb-mcp's `claude/os-and-idle-address` against
+it gives 295 passed, 2 failed (only the two order checks above); `tools/jsbeeb-mcp-issue83.mjs` gives 11 PASS.
+Next: the 2.31.0 release (Matt merges #2060), then #91. Branch clean-up once everything is done (the user,
+2026-12-08): `claude/os-image`, `claude/bank-roms-before-fittings` and both `claude/os-testing`.
+

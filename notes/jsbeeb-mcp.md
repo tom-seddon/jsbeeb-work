@@ -121,6 +121,10 @@ Next: once the user gives PR 1's and PR 3's numbers, fill in `#PR3` and `mattgod
 `prs/os-and-idle-address.md` and give PR 4's link. Its compare against upstream `main` shows PR 3's commits too, as
 it is stacked on PR 3's branch.
 
+For the user's testing in another session, from the forks alone: `claude/os-testing` on tom-seddon/jsbeeb (at PR 1's
+8551ebb2) and on tom-seddon/jsbeeb-mcp (at PR 4's abffa46, which holds PR 3 too), pushed 2026-12-08. The testing
+session may commit there; the PR branches stay as reviewed. Delete the two once the PRs are in.
+
 - PR 1 (jsbeeb, OS image and idle address): `claude/os-image` in `jsbeeb/`, 029a0fea, 11d02b90, 37f41cd3 and a
   merge of upstream `main` (8551ebb2), which brought #2049's `cmos` (conflicts kept both sides). Pushed to the fork
   before the merge, as the closed [mattgodbolt/jsbeeb#2080](https://github.com/mattgodbolt/jsbeeb/pull/2080); open a

@@ -1,7 +1,7 @@
 # jsbeeb-mcp: status and open items
 
-The two jsbeeb-mcp issues from the Master Compact work, both opened 2026-12-06. #83 is done (closed by #91); #84 is
-still open, with its "done when" met (see Left):
+The two jsbeeb-mcp issues from the Master Compact work, both opened 2026-12-06. #83 is done (closed by #91); #84 waits on
+a PR of checks and README text that closes it (see Left):
 
 - [mattgodbolt/jsbeeb-mcp#83](https://github.com/mattgodbolt/jsbeeb-mcp/issues/83): `create_machine` to boot another
   OS image (an `os` `RomRef`), with the idle address given or found in the image (2 bytes into the only
@@ -130,14 +130,18 @@ not the link to `../jsbeeb`; README's "jsbeeb-mcp" says how to put the link back
 
 ## Left
 
-- **#84** is still open; the user decides whether to close it. Tried by hand on 2026-12-08 through jsbeeb-mcp
-  (upstream `main` c4dc76c, jsbeeb 2.31.0), all as its "done when" asks: the Compact with byte 10 set to &F3 (from
-  &F7) shows "Mode 3" in `*STATUS`, the rest unchanged; MOS 3.50 with BASIC in bank 14 stops at "This is not a
-  language" with the default byte 5 (&C9) and boots to BASIC with &E9; byte 128 on the Compact, byte 50 on the
-  Master, and `cmos` on a B or the Atom fail saying so; MOS 5.11 with &B2 boots (#91's cases). Not met to the
-  letter: the tests cover only a Master byte read back and the B's refusal, and the README lists `cmos` in the
-  table but gives its numbering only in the tool's description. `tools/jsbeeb-mcp-issue84.mjs` repeats the Master
-  and error cases (pass byte 5's value, e.g. 233).
+- **#84**: the PR that closes it is pushed as `claude/cmos-checks` (5 commits, on upstream `main` 705189b) and
+  waits for the user to open it, from the compare link with the text in `prs/cmos-checks.md`. Five local review
+  rounds, 0 blocking at the end. It adds checks to `test-mcp-client.js` (303 passed):
+  - the Compact with byte 10 = &F3 boots in mode 3 (OSBYTE 135 and `*STATUS`);
+  - a Master with BASIC in bank 8 and byte 5 = &89 runs BASIC from bank 8 (`?&F4`);
+  - B, Atom, Master byte 50 and Compact byte 128 refusals, each with its reason;
+  - a byte named twice takes the last value.
+
+  It also adds README's "CMOS settings" section, on the numbering. The by-hand cases from 2026-12-08 stand for the
+  rest: MOS 5.11 with &B2 (#91's cases), and MOS 3.50 with BASIC moved to bank 14 (3.50 shipped it in 12, where the
+  default &C9 finds it). `tools/jsbeeb-mcp-issue84.mjs` repeats the Master and error cases (pass byte 5's value,
+  e.g. 233). Once it merges, delete `claude/cmos-checks`. It needs no release of its own.
 - **mattgodbolt/jsbeeb#2079**, `TestMachine.runUntilVblank()` refusing with a given OS: an open issue, nobody's yet.
 - **`teletext_adaptor`'s description** in jsbeeb-mcp (from #79) says to add ATS through `extra_roms`, though jsbeeb
   fits it itself; seen in #91's review, out of its scope. A small jsbeeb-mcp fix if wanted.

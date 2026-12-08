@@ -115,11 +115,12 @@ here, the issues' "Done when" cases with `file:` URLs into `acorn_mos_disassembl
 ## In progress
 
 All three remaining PRs are built, through the local review loop, and pushed to the forks (2026-12-08), with
-upstream `main` unchanged since they were brought up to date (jsbeeb 9389a9a4, jsbeeb-mcp aa3d324). The user has
-the compare links for PR 1 (title only: its body, pasted from `prs/os-image.md`, makes the link too long) and PR 3.
-Next: once the user gives PR 1's and PR 3's numbers, fill in `#PR3` and `mattgodbolt/jsbeeb#PR1` in
-`prs/os-and-idle-address.md` and give PR 4's link. Its compare against upstream `main` shows PR 3's commits too, as
-it is stacked on PR 3's branch.
+upstream `main` unchanged since they were brought up to date (jsbeeb 9389a9a4, jsbeeb-mcp aa3d324). The user opened
+PR 1 as [mattgodbolt/jsbeeb#2084](https://github.com/mattgodbolt/jsbeeb/pull/2084) and PR 3 as
+[mattgodbolt/jsbeeb-mcp#90](https://github.com/mattgodbolt/jsbeeb-mcp/pull/90) (2026-12-08). PR 4's text now names
+them, and the user has its compare link (title only: its body, pasted from `prs/os-and-idle-address.md`, makes the
+link too long). Its compare against upstream `main` shows PR 3's commits too, as it is stacked on PR 3's branch.
+Next: record PR 4's number once opened; then the review comments, and #2081 while this work is in hand.
 
 For the user's testing in another session, from the forks alone: `claude/os-testing` on tom-seddon/jsbeeb (at PR 1's
 8551ebb2) and on tom-seddon/jsbeeb-mcp (at PR 4's abffa46, which holds PR 3 too), pushed 2026-12-08. The testing
@@ -132,12 +133,12 @@ session may commit there; the PR branches stay as reviewed. Delete the two once 
   should fix, 3 notes: two went into the body, the CMOS default layout and `docs/embedding.md`'s roadmap item; the
   third, `idleAddress` read before `initialise()` blaming the OS, left as is). The body also gained the #2079 link,
   the VDFS bank-15 limit, and ANFS named for bank 8 rather than 14 in its example (MOS 3.20 pages bank 14 itself).
-  Full suite passed on agentbox on the merge. PR text `prs/os-image.md`.
+  Full suite passed on agentbox on the merge. PR text `prs/os-image.md`. Opened as mattgodbolt/jsbeeb#2084.
 - PR 3 (jsbeeb-mcp, create without waiting): `claude/create-without-prompt` in `jsbeeb-mcp/`, from upstream `main`
   aa3d324: 5486a8f, 580f8f0 (rewords only a timeout), 818e7b6 (round 1's findings: `boot_timeout_secs` positive, the
   stale README "Boot text" limitation dropped, descriptions say no `boot_output`). Round 1: 0 blocking, 4 should
   fix, all taken. 277 checks pass, also against the published jsbeeb 2.30.0. PR text
-  `prs/create-without-prompt.md`.
+  `prs/create-without-prompt.md`. Opened as mattgodbolt/jsbeeb-mcp#90.
 - PR 4 (jsbeeb-mcp, `os` and `idle_address`, closes #83): `claude/os-and-idle-address`, rebased onto PR 3's 818e7b6:
   576d632, 2e8f69f (round 1), abffa46 (round 2). Round 1: 1 blocking (a body claim untested), 10 should fix, one
   declined (the README table row; reason in the body). Round 2: 0 blocking, 5 should fix, all taken (the banks the

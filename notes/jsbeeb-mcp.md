@@ -153,8 +153,8 @@ session may commit there; the PR branches stay as reviewed. Delete the two once 
   all taken (the MasterANFS model, whose CMOS boots bank 8, now boots a ROM named for bank 8, said in the body; the
   jsbeeb-mcp follow-up; the old errors in the body and a second test row; a by-hand check in the page, left to the
   user's testing session); round 2, 0 blocking, 3 should fix, all in the body (`hasEconet` is the page's parameter;
-  MasterANFS only with Econet; #91's two tests). PR text `prs/bank-roms-before-fittings.md`; once the page check is
-  done, add a by-hand line saying so. Merged into the jsbeeb fork's `claude/os-testing` with PR 1 (0b37e467; the one
+  MasterANFS only with Econet; #91's two tests). PR text `prs/bank-roms-before-fittings.md`, with the page check done by hand
+  (2026-12-08); ready for the user to open. Merged into the jsbeeb fork's `claude/os-testing` with PR 1 (0b37e467; the one
   conflict, adjacent JSDoc lines in `src/machine-session.js`, kept both), where a 16K MOS 3.50 with its utilities ROM
   in bank 15 and a VDFS folder boots, VDFS in bank 14. Once jsbeeb has PR 1 and PR 5, PR 4 (#91) changes: its `os`
   description and README say a 16K Master OS cannot have VDFS, and its Econet and VDFS refusal checks fail against

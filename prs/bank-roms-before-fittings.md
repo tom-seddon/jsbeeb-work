@@ -14,6 +14,8 @@ Tests (`tests/unit/test-rom-loading.js`):
 - A second table checks the stock B's two ways to run out, named above, each failing with the fitting's ROM named.
 - All five cases fail without the change.
 
+By hand, in the page (`npm start`): `?model=Master&hasEconet&rom.8=ample.rom&autotype=*ROMS%0a` boots, and `*ROMS` lists AMPLE in bank 8, Acorn ANFS 4.25 in bank 3 and the Master's own ROMs in 9 to 15.
+
 Follow-ups:
 - jsbeeb-mcp says a bank "its own ROMs or fittings fill" is refused, in its README and `bank_roms` description, and mattgodbolt/jsbeeb-mcp#91 says a 16K Master OS cannot have VDFS, with two tests that expect a fitting to take bank 15 from the utilities ROM named for it (ANFS with Econet, and VDFS). The text and those tests change when jsbeeb-mcp's `jsbeeb` dependency goes up to a release with this.
 - This and #2084 both change `MachineSession`'s JSDoc, on adjacent lines (`bankRoms` here, `os` and `idleAddress` there). The second to merge needs that one conflict resolved, keeping both.

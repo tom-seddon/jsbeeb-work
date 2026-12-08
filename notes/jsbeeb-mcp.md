@@ -115,10 +115,10 @@ here, the issues' "Done when" cases with `file:` URLs into `acorn_mos_disassembl
 ## In progress
 
 All three remaining PRs are built, through the local review loop, and pushed to the forks (2026-12-08), with
-upstream `main` unchanged since they were brought up to date (jsbeeb 9389a9a4, jsbeeb-mcp aa3d324). The user opened
-PR 1 as [mattgodbolt/jsbeeb#2084](https://github.com/mattgodbolt/jsbeeb/pull/2084) and PR 3 as
-[mattgodbolt/jsbeeb-mcp#90](https://github.com/mattgodbolt/jsbeeb-mcp/pull/90) (2026-12-08). PR 4, which names
-them, as [mattgodbolt/jsbeeb-mcp#91](https://github.com/mattgodbolt/jsbeeb-mcp/pull/91); its diff against upstream
+upstream `main` unchanged since they were brought up to date (jsbeeb 9389a9a4, jsbeeb-mcp aa3d324). The user opened all
+three on 2026-12-08: PR 1 as [mattgodbolt/jsbeeb#2084](https://github.com/mattgodbolt/jsbeeb/pull/2084), PR 3 as
+[mattgodbolt/jsbeeb-mcp#90](https://github.com/mattgodbolt/jsbeeb-mcp/pull/90), and PR 4, whose text names the other
+two, as [mattgodbolt/jsbeeb-mcp#91](https://github.com/mattgodbolt/jsbeeb-mcp/pull/91). PR 4's diff against upstream
 `main` shows PR 3's commits too, as it is stacked on PR 3's branch. Next: the review comments, and #2081 while this
 work is in hand.
 

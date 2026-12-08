@@ -160,3 +160,18 @@ session may commit there; the PR branches stay as reviewed. Delete the two once 
   description and README say a 16K Master OS cannot have VDFS, and its Econet and VDFS refusal checks fail against
   the testing branch's jsbeeb. jsbeeb-mcp main's README and `bank_roms` description ("its own ROMs or fittings
   fill") change too.
+
+When raising PR 4's (#91's) `jsbeeb` dependency to a release with PR 1 (#2084), see whether that release also has
+PR 5 (its CHANGELOG has a `fix:` entry for #2081). If it does, in the same push to #91:
+- In `test-mcp-client.js`, the checks "with Econet, ANFS takes bank 15 from a 16K OS's utilities ROM" and "and VDFS
+  takes bank 15 too, with no way to name it elsewhere" become checks that each machine is made, with "XERMINAL"
+  still in bank 15 and ANFS or VDFS in a lower bank. The comment above them changes to match.
+- The `os` description in `server.js` and the README's "Another OS" drop the fittings taking bank 15 and "a 16K
+  Master OS cannot have VDFS".
+- The `bank_roms` description and the README's `bank_roms` text ("its own ROMs or fittings fill") say only the
+  model's own ROMs, and the fittings' ROMs go around the named banks.
+- The PR body drops mattgodbolt/jsbeeb#2081 as a limit.
+If it does not, #91 stands as it is, and all of that is a jsbeeb-mcp follow-up for when the dependency reaches a
+release with PR 5. Either way, jsbeeb-mcp's checks against that release say which applies: the two checks above
+fail with PR 5 in it.
+

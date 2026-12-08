@@ -103,8 +103,10 @@ here, the issues' "Done when" cases with `file:` URLs into `acorn_mos_disassembl
   Raised by the user as [mattgodbolt/jsbeeb#2079](https://github.com/mattgodbolt/jsbeeb/issues/2079) (2026-12-07).
 - With a 16K Master OS, fittings' ROMs take the highest free bank, 15, before `bankRoms` are placed. ANFS and ATS
   can be named for another bank, but VDFS's ROM cannot, so a 16K Master OS cannot have a VDFS folder (PR 4's test
-  pins the refusal). Placing `bankRoms` first would fix it, and changes the page's `rom.N=` order too: perhaps a
-  jsbeeb issue once PR 1 is in.
+  pins the refusal). The user's view (2026-12-08): a ROM in `bankRoms` is there because it needs that bank, so
+  `bankRoms` should go before the fittings, which fit in around them. Raised by the user as
+  [mattgodbolt/jsbeeb#2081](https://github.com/mattgodbolt/jsbeeb/issues/2081). Left for now, but the user would like
+  it done while this work is in hand (2026-12-08): a candidate for after the three PRs, or alongside them.
 
 ## Done
 

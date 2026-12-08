@@ -195,3 +195,7 @@ it gives 295 passed, 2 failed (only the two order checks above); `tools/jsbeeb-m
 Next: the 2.31.0 release (Matt merges #2060), then #91. Branch clean-up once everything is done (the user,
 2026-12-08): `claude/os-image`, `claude/bank-roms-before-fittings` and both `claude/os-testing`.
 
+jsbeeb 2.31.0 released 2026-12-08 (mattgodbolt/jsbeeb#2060 merged as ea096134; GitHub release v2.31.0 with its
+packages; on npm as `latest`). It holds #2058, #2084, #2085 and #2073. Next: #91's `jsbeeb` dependency to 2.31.0,
+with the PR 5 changes above, through the review loop before the push.
+

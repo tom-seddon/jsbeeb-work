@@ -105,8 +105,8 @@ here, the issues' "Done when" cases with `file:` URLs into `acorn_mos_disassembl
   can be named for another bank, but VDFS's ROM cannot, so a 16K Master OS cannot have a VDFS folder (PR 4's test
   pins the refusal). The user's view (2026-12-08): a ROM in `bankRoms` is there because it needs that bank, so
   `bankRoms` should go before the fittings, which fit in around them. Raised by the user as
-  [mattgodbolt/jsbeeb#2081](https://github.com/mattgodbolt/jsbeeb/issues/2081). Left for now, but the user would like
-  it done while this work is in hand (2026-12-08): a candidate for after the three PRs, or alongside them.
+  [mattgodbolt/jsbeeb#2081](https://github.com/mattgodbolt/jsbeeb/issues/2081). Being done as PR 5 (below,
+  2026-12-08).
 
 ## Done
 
@@ -123,7 +123,7 @@ two, as [mattgodbolt/jsbeeb-mcp#91](https://github.com/mattgodbolt/jsbeeb-mcp/pu
 work is in hand.
 
 For the user's testing in another session, from the forks alone: `claude/os-testing` on tom-seddon/jsbeeb (at PR 1's
-8551ebb2) and on tom-seddon/jsbeeb-mcp (at PR 4's abffa46, which holds PR 3 too), pushed 2026-12-08. The testing
+8551ebb2, then PR 5 merged in, 0b37e467) and on tom-seddon/jsbeeb-mcp (at PR 4's abffa46, which holds PR 3 too), pushed 2026-12-08. The testing
 session may commit there; the PR branches stay as reviewed. Delete the two once the PRs are in.
 
 - PR 1 (jsbeeb, OS image and idle address): `claude/os-image` in `jsbeeb/`, 029a0fea, 11d02b90, 37f41cd3 and a
@@ -146,3 +146,17 @@ session may commit there; the PR branches stay as reviewed. Delete the two once 
   `romTitle` reused; two README sentences). 297 checks pass. #83's cases pass by hand with `orig/` through
   `tools/jsbeeb-mcp-issue83.mjs`. Its `jsbeeb` dependency goes up to the release with PR 1 before it is merged.
   PR text `prs/os-and-idle-address.md`. Opened as mattgodbolt/jsbeeb-mcp#91.
+- PR 5 (jsbeeb, #2081: `bankRoms` before the fittings): `claude/bank-roms-before-fittings` in `jsbeeb/`, from
+  upstream `main` 9389a9a4: 7d2e7c3b and b0ae14f2 (round 1's test table), pushed to the fork. `loadOs` places
+  `bankRoms` after the model's ROMs, then the fittings' ROMs and the extra ROMs around them; a fitting with no bank
+  left fails naming its ROM. Full suite passed on agentbox at 7d2e7c3b. Review: round 1, 0 blocking, 4 should fix,
+  all taken (the MasterANFS model, whose CMOS boots bank 8, now boots a ROM named for bank 8, said in the body; the
+  jsbeeb-mcp follow-up; the old errors in the body and a second test row; a by-hand check in the page, left to the
+  user's testing session); round 2, 0 blocking, 3 should fix, all in the body (`hasEconet` is the page's parameter;
+  MasterANFS only with Econet; #91's two tests). PR text `prs/bank-roms-before-fittings.md`; once the page check is
+  done, add a by-hand line saying so. Merged into the jsbeeb fork's `claude/os-testing` with PR 1 (0b37e467; the one
+  conflict, adjacent JSDoc lines in `src/machine-session.js`, kept both), where a 16K MOS 3.50 with its utilities ROM
+  in bank 15 and a VDFS folder boots, VDFS in bank 14. Once jsbeeb has PR 1 and PR 5, PR 4 (#91) changes: its `os`
+  description and README say a 16K Master OS cannot have VDFS, and its Econet and VDFS refusal checks fail against
+  the testing branch's jsbeeb. jsbeeb-mcp main's README and `bank_roms` description ("its own ROMs or fittings
+  fill") change too.

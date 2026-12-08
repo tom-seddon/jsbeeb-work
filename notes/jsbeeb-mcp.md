@@ -117,10 +117,10 @@ here, the issues' "Done when" cases with `file:` URLs into `acorn_mos_disassembl
 All three remaining PRs are built, through the local review loop, and pushed to the forks (2026-12-08), with
 upstream `main` unchanged since they were brought up to date (jsbeeb 9389a9a4, jsbeeb-mcp aa3d324). The user opened
 PR 1 as [mattgodbolt/jsbeeb#2084](https://github.com/mattgodbolt/jsbeeb/pull/2084) and PR 3 as
-[mattgodbolt/jsbeeb-mcp#90](https://github.com/mattgodbolt/jsbeeb-mcp/pull/90) (2026-12-08). PR 4's text now names
-them, and the user has its compare link (title only: its body, pasted from `prs/os-and-idle-address.md`, makes the
-link too long). Its compare against upstream `main` shows PR 3's commits too, as it is stacked on PR 3's branch.
-Next: record PR 4's number once opened; then the review comments, and #2081 while this work is in hand.
+[mattgodbolt/jsbeeb-mcp#90](https://github.com/mattgodbolt/jsbeeb-mcp/pull/90) (2026-12-08). PR 4, which names
+them, as [mattgodbolt/jsbeeb-mcp#91](https://github.com/mattgodbolt/jsbeeb-mcp/pull/91); its diff against upstream
+`main` shows PR 3's commits too, as it is stacked on PR 3's branch. Next: the review comments, and #2081 while this
+work is in hand.
 
 For the user's testing in another session, from the forks alone: `claude/os-testing` on tom-seddon/jsbeeb (at PR 1's
 8551ebb2) and on tom-seddon/jsbeeb-mcp (at PR 4's abffa46, which holds PR 3 too), pushed 2026-12-08. The testing
@@ -145,4 +145,4 @@ session may commit there; the PR branches stay as reviewed. Delete the two once 
   MOS pages by number, `utilsROM` 15 and `extROM` 14 for 3.20 / 9 for 3.50; ATS and VDFS taking bank 15 like ANFS;
   `romTitle` reused; two README sentences). 297 checks pass. #83's cases pass by hand with `orig/` through
   `tools/jsbeeb-mcp-issue83.mjs`. Its `jsbeeb` dependency goes up to the release with PR 1 before it is merged.
-  PR text `prs/os-and-idle-address.md`.
+  PR text `prs/os-and-idle-address.md`. Opened as mattgodbolt/jsbeeb-mcp#91.

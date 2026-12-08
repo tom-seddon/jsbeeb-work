@@ -130,11 +130,14 @@ not the link to `../jsbeeb`; README's "jsbeeb-mcp" says how to put the link back
 
 ## Left
 
-- **#84** is still open. jsbeeb-mcp#86 gave `create_machine` its `cmos` (its tests read a byte back through OSBYTE
-  161 and refuse one on a B), and #91's by-hand cases boot MOS 5.11 on the Compact straight to BASIC given &B2 in
-  the last EEPROM byte, its last "done when". The first two ("done when": `*STATUS` on the Compact reflecting a
-  setting; a Master booting BASIC from another bank by its language byte) have not been tried by hand here. Check
-  those, then the user can close it with a comment.
+- **#84** is still open; the user decides whether to close it. Tried by hand on 2026-12-08 through jsbeeb-mcp
+  (upstream `main` c4dc76c, jsbeeb 2.31.0), all as its "done when" asks: the Compact with byte 10 set to &F3 (from
+  &F7) shows "Mode 3" in `*STATUS`, the rest unchanged; MOS 3.50 with BASIC in bank 14 stops at "This is not a
+  language" with the default byte 5 (&C9) and boots to BASIC with &E9; byte 128 on the Compact, byte 50 on the
+  Master, and `cmos` on a B or the Atom fail saying so; MOS 5.11 with &B2 boots (#91's cases). Not met to the
+  letter: the tests cover only a Master byte read back and the B's refusal, and the README lists `cmos` in the
+  table but gives its numbering only in the tool's description. `tools/jsbeeb-mcp-issue84.mjs` repeats the Master
+  and error cases (pass byte 5's value, e.g. 233).
 - **mattgodbolt/jsbeeb#2079**, `TestMachine.runUntilVblank()` refusing with a given OS: an open issue, nobody's yet.
 - **`teletext_adaptor`'s description** in jsbeeb-mcp (from #79) says to add ATS through `extra_roms`, though jsbeeb
   fits it itself; seen in #91's review, out of its scope. A small jsbeeb-mcp fix if wanted.

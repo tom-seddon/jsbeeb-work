@@ -114,11 +114,12 @@ here, the issues' "Done when" cases with `file:` URLs into `acorn_mos_disassembl
 
 ## In progress
 
-All three remaining PRs are built and through the local review loop (2026-12-08), on branches not yet pushed, with
-upstream `main` unchanged since they were brought up to date (jsbeeb 9389a9a4, jsbeeb-mcp aa3d324). Next: push and
-give the user the compare links, PR 1 first, then PR 3, then PR 4 with the `#PR3` and `mattgodbolt/jsbeeb#PR1`
-placeholders in `prs/os-and-idle-address.md` filled in. Before that, fetch upstream again: if either has moved,
-bring the branches up to date, rerun the suites and `node tools/jsbeeb-mcp-issue83.mjs` (11 PASS), and review again.
+All three remaining PRs are built, through the local review loop, and pushed to the forks (2026-12-08), with
+upstream `main` unchanged since they were brought up to date (jsbeeb 9389a9a4, jsbeeb-mcp aa3d324). The user has
+the compare links for PR 1 (title only: its body, pasted from `prs/os-image.md`, makes the link too long) and PR 3.
+Next: once the user gives PR 1's and PR 3's numbers, fill in `#PR3` and `mattgodbolt/jsbeeb#PR1` in
+`prs/os-and-idle-address.md` and give PR 4's link. Its compare against upstream `main` shows PR 3's commits too, as
+it is stacked on PR 3's branch.
 
 - PR 1 (jsbeeb, OS image and idle address): `claude/os-image` in `jsbeeb/`, 029a0fea, 11d02b90, 37f41cd3 and a
   merge of upstream `main` (8551ebb2), which brought #2049's `cmos` (conflicts kept both sides). Pushed to the fork
